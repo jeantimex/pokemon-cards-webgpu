@@ -90,30 +90,19 @@ fn overlayBlend(base: vec3f, blend: vec3f) -> vec3f {
 
 fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> vec3f {
     var c = color * brightness;
-    c = (c - 0.5) * contrast + 0.5;
+    c = clamp((c - 0.5) * contrast + 0.5, vec3f(0), vec3f(1));
     let gray = dot(c, vec3f(0.2126, 0.7152, 0.0722));
     c = mix(vec3f(gray), c, saturate);
     return clamp(c, vec3f(0.0), vec3f(1.0));
 }
 
-// Grayscale bar pattern for criss-cross effect
-// Creates stepped gradient: 10% -> 20% -> 35% -> 42.5% -> 50% -> 42.5% -> 35% -> 20% -> 10% -> 0%
+// Each 1.2% step has a 0.01% transition, except at the repeat seam.
 fn barPattern(t: f32) -> f32 {
-    let barwidth = 0.012; // 1.2%
-    let cycleLen = barwidth * 10.0;
-    let pos = fract(t / cycleLen) * 10.0;
-
-    // Step function matching CSS gradient stops
-    if (pos < 1.0) { return 0.10; }
-    if (pos < 2.0) { return 0.20; }
-    if (pos < 3.0) { return 0.35; }
-    if (pos < 4.0) { return 0.425; }
-    if (pos < 5.0) { return 0.50; }
-    if (pos < 6.0) { return 0.425; }
-    if (pos < 7.0) { return 0.35; }
-    if (pos < 8.0) { return 0.20; }
-    if (pos < 9.0) { return 0.10; }
-    return 0.0;
+    let bars = array<f32, 10>(0.10, 0.20, 0.35, 0.425, 0.50, 0.425, 0.35, 0.20, 0.10, 0.0);
+    let pos = fract(t / 0.12) * 10.0;
+    let index = min(u32(pos), 9u);
+    if (index == 0u) { return bars[0]; }
+    return mix(bars[index - 1u], bars[index], min(fract(pos) * 120.0, 1.0));
 }
 
 // Project the two 210% backgrounds onto the CSS gradient axes in card pixels.
@@ -149,7 +138,7 @@ fn rainbowGradient(uv: vec2f) -> vec3f {
         vec3f(1, 0.845, 0.7), vec3f(0.72, 1, 0.907), vec3f(0.992, 0.748, 0.956),
         vec3f(0.708, 0.955, 0.993));
     let t = fract((pixels / 200.0 - 1.0) / 6.0) * 6.0;
-    return mix(stops[u32(t)], stops[(u32(t)+1u)%6u], fract(t));
+    return mix(stops[u32(t) % 6u], stops[(u32(t) + 1u) % 6u], fract(t));
 }
 
 // Check if UV is within artwork clip area (--clip: inset(9.85% 8% 52.85% 8%))
@@ -163,6 +152,24 @@ fn isInArtworkArea(uv: vec2f) -> f32 {
     let inY = step(top, uv.y) * step(uv.y, 1.0 - bottom);
 
     return inX * inY;
+}
+
+// The parent shine uses inset(2.8% 4% round 2.55% / 1.5%).
+fn insideShine(uv: vec2f) -> bool {
+    let radius = vec2f(0.0255, 0.015);
+    let corner = max(abs(uv - 0.5) - vec2f(0.46, 0.472) + radius, vec2f(0));
+    return length(corner / radius) <= 1.0;
+}
+
+// The opaque glitter covers a translucent radial background. CSS color-dodge
+// blends only where the background has coverage.
+fn glitterBackdrop(uv: vec2f) -> vec4f {
+    let t = ellipseFraction((uv - 0.5) / 3.5 + 0.5);
+    let mid = vec4f(0.2, 0.2, 0.2, 0.9);
+    if (t < 0.2) {
+        return gradientMix(vec4f(0.58, 0.58, 0.58, 0.8), mid, clamp((t - 0.1) / 0.1, 0.0, 1.0));
+    }
+    return gradientMix(mid, vec4f(0.2, 0.2, 0.2, 0.5), clamp((t - 0.2) / 0.3, 0.0, 1.0));
 }
 
 @fragment
@@ -189,38 +196,64 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = sampleCard(cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
+    var card: vec4f;
+    if (uniforms.opacity == 0.0) {
+        card = sampleCard(cardUV);
+    } else {
+        let opacity = uniforms.opacity * cardMask;
+        let glare = gradientMix(vec4f(1, 1, 1, 0.33), vec4f(0.25, 0.25, 0.25, 1),
+                                circleRadiusFraction(cardUV, uniforms.pointer) / 1.1);
+        let glareRgb = applyFilter(glare.rgb, 0.92, 1.35, 1.0);
+        let radial = mix(vec3f(0.95), cardGlow(), clamp((ellipseFraction(cardUV) - 0.2) / 1.1, 0.0, 1.0));
+        let backdrop = glitterBackdrop(cardUV);
+        let rainbow = rainbowGradient(cardUV);
 
-    let radial = mix(vec3f(0.95), cardGlow(), clamp((ellipseFraction(cardUV)-0.2)/1.1, 0.0, 1.0));
-    var shine = exclusionBlend(vec3f(crissCrossPattern(cardUV)), radial);
+        // Reconstruct the browser's flat artwork grid before projecting it.
+        let size = floor(cardSize * uniforms.resolution.y / uniforms.dpr + 0.5) * uniforms.dpr;
+        let pixel = paintedUv(cardUV) * size - 0.5;
+        let origin = floor(pixel) + 0.5;
+        let f = fract(pixel);
+        let footprint = vec2f(textureDimensions(cardTexture)) / size;
+        let lod = max(0.0, log2(max(footprint.x, footprint.y)) - 0.4);
+        // CSS centers both tiles. The artwork texture keeps its aspect ratio.
+        let dims = vec2f(textureDimensions(trainerTexture));
+        let tile = dims * (0.25 * size.x / dims.x);
+        let foilLod = max(0.0, log2(dims.x / tile.x));
+        let glitterSize = size * 0.15;
+        let ratio = vec2f(textureDimensions(glitterTexture)) / glitterSize;
+        // Preserve fine highlights through the second bilinear filter at projection.
+        let glitterLod = max(0.0, log2(min(ratio.x, ratio.y)) - 1.5);
 
-    // Radiant cards have no etch asset. The CSS fallback repeats trainerbg at 25% width.
-    let dims = vec2f(textureDimensions(trainerTexture));
-    let tile = vec2f(0.25, 0.25 * 0.718 * dims.y / dims.x);
-    let foil = textureSample(trainerTexture, repeatSampler, (cardUV-0.5)/tile+0.5);
-    let rainbow = rainbowGradient(cardUV);
-    let artworkLayer = applyFilter(mix(rainbow, abs(rainbow-foil.rgb), foil.a), 0.52, 2.6, 1.8);
-    shine = mix(shine, colorDodgeBlend(shine, artworkLayer), isInArtworkArea(cardUV));
+        card = vec4f(0);
+        for (var i = 0u; i < 4u; i++) {
+            let corner = vec2f(f32(i & 1u), f32(i >> 1u));
+            let weight = mix(1.0 - f, f, corner);
+            let pos = origin + corner;
+            let point = pos / size;
+            let art = textureSampleLevel(cardTexture, linearSampler, point, lod);
+            var rgb = mix(art.rgb, hardLightBlend(art.rgb, glareRgb), glare.a * opacity);
+            if (insideShine(point)) {
+                var shine = exclusionBlend(vec3f(crissCrossPattern(point)), radial);
+                let centered = pos - size * 0.5;
+                if (isInArtworkArea(point) > 0.0) {
+                    let foil = textureSampleLevel(trainerTexture, repeatSampler, centered / tile + 0.5, foilLod);
+                    let artwork = applyFilter(abs(rainbow - foil.rgb), 0.52, 2.6, 1.8);
+                    shine = colorDodgeBlend(shine, artwork);
+                }
 
-    let glitterUv = (cardUV-0.5)/0.15+0.5;
-    let glitter = textureSample(glitterTexture, repeatSampler, glitterUv);
-    let f = ellipseFraction((cardUV-0.5)/3.5+0.5);
-    let glitterBase = gradientMix(vec4f(0.58,0.58,0.58,0.8), vec4f(0.2,0.2,0.2,0.9),
-                                  clamp((f-0.1)/0.1, 0.0, 1.0));
-    let glitterLayer = applyFilter(colorDodgeBlend(glitterBase.rgb, glitter.rgb), 0.56, 1.75, 0.45);
-    shine = overlayBlend(shine, glitterLayer);
-    shine = applyFilter(shine, 0.44, 1.85, 1.5);
-    let inset = abs(cardUV-0.5) - vec2f(0.46,0.472);
-    let clip = 1.0-step(0.0, max(inset.x,inset.y));
-    var cardRgb = mix(textureColor.rgb, colorDodgeBlend(textureColor.rgb, shine), uniforms.opacity*clip*cardMask);
-
-    let glare = gradientMix(vec4f(1,1,1,0.33), vec4f(0.25,0.25,0.25,1),
-                            circleRadiusFraction(cardUV, uniforms.pointer)/1.1);
-    let filtered = applyFilter(glare.rgb, 0.92, 1.35, 1.0);
-    cardRgb = mix(cardRgb, hardLightBlend(cardRgb, filtered), glare.a * uniforms.opacity * cardMask);
-
-    let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
+                // ::before has z-index 2 and overlays the artwork-only ::after.
+                let glitterUv = centered / glitterSize + 0.5;
+                let glitter = textureSampleLevel(glitterTexture, repeatSampler, glitterUv, glitterLod).rgb;
+                let grain = mix(glitter, colorDodgeBlend(backdrop.rgb, glitter), backdrop.a);
+                let overlay = applyFilter(grain, 0.56, 1.75, 0.45);
+                shine = applyFilter(overlayBlend(shine, overlay), 0.44, 1.85, 1.5);
+                rgb = mix(rgb, colorDodgeBlend(rgb, shine), opacity);
+            }
+            card += weight.x * weight.y * vec4f(rgb, art.a);
+        }
+    }
+    let finalCard = vec4f(card.rgb, card.a * cardMask);
     let finalColor = vec4f(
         mix(shadowColor.rgb, finalCard.rgb, finalCard.a),
         max(shadowColor.a, finalCard.a)

@@ -31,32 +31,40 @@ Cards in this section render with:
 data-rarity="radiant rare"
 ```
 
-## Assets
+## Assets and compositing
 
-The local resolver maps Radiant cards to the etched radiant holo family in
-`public/foils`.
+All three current cards use the CSS fallback for unmasked cards. The artwork
+uses `public/img/trainerbg.png` at 25% of the card width with its original
+aspect ratio. The centered `public/img/glitter.png` tile covers 15% of the
+card width and height.
 
-## CSS Behavior
+The shader applies hard-light glare to the artwork. The shine combines
+crossing diagonal gradients with the type-specific glow. The artwork-only
+layer blends the repeating rainbow and trainer texture by difference.
+The glitter layer overlays that result, accounting for the translucent
+radial background under the glitter. The rounded inset clips the whole shine.
 
-The effect is built from:
+During tilt the shader composites four neighboring card pixels before
+interpolating their colors. The glitter mip level follows the flat card
+size so rotation does not change texture detail. The chosen mip bias
+preserves small highlights that disappeared under stronger filtering.
 
-- a bright radiant shine stack
-- a glitter or sparkle overlay
-- a strong outer glow
-- a glare layer that follows the pointer
+## Focused comparison
 
-The original implementation uses very strong highlights, but the art still has
-to remain visible. In practice, this means the effect is mostly about tuning
-brightness and blend modes.
+Mean absolute RGB error against Chrome 158 on NVIDIA hardware, in 8-bit
+channel levels. Active scores average nine pointer positions and exclude
+shadows.
 
-## WebGPU Notes
+| Card | Active before | Active after |
+| --- | ---: | ---: |
+| Radiant Alakazam | 5.58 | 1.53 |
+| Radiant Charizard | 6.45 | 1.27 |
+| Radiant Jirachi | 4.93 | 1.53 |
 
-The GPU version should preserve:
+All 27 active comparisons improved. Mean idle error fell from 2.27 to 0.44
+in the paired captures. Chrome sometimes rasterized the first idle CSS
+card differently on reload, while the WebGPU idle image stayed identical.
 
-1. the bright radiant core
-2. the textured overlay
-3. the pointer-driven glare
-4. the softer art preservation compared to a standard holo
-
-If the effect feels too strong, the art wash is usually the first thing to
-reduce.
+In an 11-frame slow drag per card, one WebGPU pixel in the central crop
+exceeded both adjacent frames by more than 15 mean RGB levels before the
+change and zero did afterward. The test covers one drag path.

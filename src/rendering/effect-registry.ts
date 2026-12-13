@@ -1,3 +1,4 @@
+import sunpillar from './sunpillar.wgsl?raw';
 import glareShaderCode from '../effects/common-and-uncommon/webgpu.wgsl?raw';
 import galaxyCosmosHoloShaderCode from '../effects/galaxy-cosmos-holofoil/webgpu.wgsl?raw';
 import holofoilRareShaderCode from '../effects/holofoil-rare/webgpu.wgsl?raw';
@@ -72,7 +73,7 @@ const TRAINER_GALLERY_HOLO_EFFECT: CardEffect = {
 
 const TRAINER_GALLERY_V_EFFECT: CardEffect = {
   id: 'trainer-gallery-v',
-  shaderCode: pokemonVFullArtShaderCode + trainerGalleryVGlare,
+  shaderCode: sunpillar + pokemonVFullArtShaderCode + trainerGalleryVGlare,
   auxiliaryTextureUrl: 'img/illusion.png',
 };
 
@@ -97,7 +98,7 @@ const POKEMON_V_EFFECT: CardEffect = {
 // rare ultra); the visual difference comes from each card's foil texture.
 const POKEMON_V_FULL_ART_EFFECT: CardEffect = {
   id: 'pokemon-v-full-art',
-  shaderCode: pokemonVFullArtShaderCode + fullArtGlare,
+  shaderCode: sunpillar + pokemonVFullArtShaderCode + fullArtGlare,
   auxiliaryTextureUrl: 'img/illusion.png',
 };
 
@@ -120,7 +121,7 @@ const V_MAX_EFFECT: CardEffect = {
 
 const SHINY_VAULT_EFFECT: CardEffect = {
   id: 'shiny-vault',
-  shaderCode: shinyVaultShaderCode,
+  shaderCode: sunpillar + shinyVaultShaderCode,
   auxiliaryTextureUrls: ['img/glitter.png', 'img/illusion.png'],
 };
 
