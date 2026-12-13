@@ -8,7 +8,7 @@ interface CardLibraryGuiOptions {
   initialCategory: string;
   initialCardId: string;
   onShowCssChange: (visible: boolean) => void;
-  onCardChange: (card: Card, categoryName: string) => Promise<void> | void;
+  onCardChange: (card: Card, categoryName: string, upscale: boolean) => Promise<void> | void;
   onSelectionChange?: (card: Card, categoryName: string) => void;
 }
 
@@ -28,15 +28,20 @@ export function setupCardLibraryGui({
     category: cardLibrary.categoryNames.includes(initialCategory)
       ? initialCategory
       : cardLibrary.initialCategory,
-    showCss: false,
+    showCss: import.meta.env.DEV,
+    upscale: true,
     activeId: initialCardId,
   };
+
+  onShowCssChange(guiState.showCss);
 
   const descEl = document.createElement('div');
   descEl.className = 'gui-description';
 
   const getCardMap = (cat: string) => {
-    return Object.fromEntries(cardLibrary.categories[cat].map((c) => [c.name, c.id]));
+    return Object.fromEntries(
+      cardLibrary.categories[cat].map((c) => [`${c.name} (${c.id})`, c.id]),
+    );
   };
 
   const setSelection = async (card: Card, categoryName: string) => {
@@ -46,7 +51,8 @@ export function setupCardLibraryGui({
     cardDropdown.options(getCardMap(categoryName));
     cardDropdown.updateDisplay();
     onSelectionChange?.(card, categoryName);
-    await onCardChange(card, categoryName);
+    upscaleController.enable(!!card.images.upscaled);
+    await onCardChange(card, categoryName, guiState.upscale);
   };
 
   const typeController = gui
@@ -73,6 +79,14 @@ export function setupCardLibraryGui({
     });
 
   gui.add(guiState, 'showCss').name('Show CSS').onChange(onShowCssChange);
+
+  const upscaleController = gui
+    .add(guiState, 'upscale')
+    .name('4\u00d7 AI Upscale')
+    .onChange(async () => {
+      const card = cards.find((c) => c.id === guiState.activeId);
+      if (card) await onCardChange(card, guiState.category, guiState.upscale);
+    });
 
   const initialCard =
     cardLibrary.categories[guiState.category].find((card) => card.id === initialCardId) ??

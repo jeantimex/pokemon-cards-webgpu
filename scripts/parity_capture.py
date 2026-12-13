@@ -56,6 +56,8 @@ with sync_playwright() as pw:
     }""")
     items = page.evaluate("""()=>Object.entries(audit.cardLibrary.categories).flatMap(
         ([category,cards])=>cards.map(({name,id},index)=>({category,name,id,index})))""")
+    if os.getenv('PARITY_4X')=='1' and not os.getenv('PARITY_OUT'):
+        raise ValueError('Set PARITY_OUT for an upscaled run')
     meta = dict(browser=browser.version, hardware=page.evaluate('hardware'),items=items,poses=poses,
                 unused=page.evaluate('audit.cards.map(c=>c.id)').copy())
     meta['unused']=[x for x in meta['unused'] if x not in {i['id'] for i in items}]
@@ -67,15 +69,16 @@ with sync_playwright() as pw:
         if os.getenv('PARITY_IDS') and str(i) not in os.environ['PARITY_IDS'].split(','):
             continue
         print(i,item['category'],item['id'],flush=True)
-        page.evaluate("""async ({category,index})=>{
+        page.evaluate("""async ({category,index,upscaled})=>{
           const card=audit.cardLibrary.categories[category][index];
           if(category==='Radiant Holofoil') audit.webgpuRenderer.setPatternParams?.(.2,.4);
-          await audit.updateCard(card,category);
+          if(upscaled && !card.images.upscaled) throw Error('No 4x image for '+card.id);
+          await audit.updateCard(card,category,upscaled);
           await document.querySelector('#css-card-image').decode();
           audit.cssCardController.handleBlur();
           audit.webgpuRenderer.resetPointer();
           await new Promise(r=>setTimeout(r,10));
-        }""",item)
+        }""",dict(item,upscaled=os.getenv("PARITY_4X")=="1"))
         drag = {}
         if os.getenv('PARITY_DRAG') == '1':
             drag = {f'drag{j}': [.645 + j * .0025, .32] for j in range(11)}

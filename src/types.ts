@@ -1,5 +1,6 @@
 export interface Card {
   id: string;
+  categories: string[];
   set: string;
   name: string;
   supertype: string;
@@ -9,5 +10,6 @@ export interface Card {
   rarity: string;
   images: {
     large: string;
+    upscaled?: string;
   };
 }

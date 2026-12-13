@@ -1,19 +1,12 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-const cardsPath = path.resolve('public/cards.json');
-const outputRoot = path.resolve('public/cards');
-const cards = JSON.parse(await readFile(cardsPath, 'utf8'));
+import { collectAssets } from './card-assets.mjs';
 
-function getLocalPath(imageUrl) {
-  const url = new URL(imageUrl);
-  return path.join(outputRoot, url.pathname);
-}
-
-for (const card of cards) {
-  const imageUrl = card.images.large;
-  const outputPath = getLocalPath(imageUrl);
+const { images } = await collectAssets();
+for (const [file, imageUrl] of images) {
+  const outputPath = path.resolve('public', file);
 
   if (existsSync(outputPath)) {
     continue;

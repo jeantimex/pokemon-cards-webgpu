@@ -84,8 +84,11 @@ async function init() {
     element.addEventListener('blur', syncFocus);
   }
 
-  const updateCard = async (card: Card, categoryName: string) => {
-    const imageUrl = getLocalCardImageUrl(card.images.large);
+  const updateCard = async (card: Card, categoryName: string, upscale = false) => {
+    const imageUrl =
+      upscale && card.images.upscaled
+        ? appUrl(card.images.upscaled)
+        : getLocalCardImageUrl(card.images.large);
     cssCardController.updateCard(card, imageUrl, categoryName, cardLibrary.variants[categoryName]);
     syncFocus();
     await webgpuRenderer.updateTexture(

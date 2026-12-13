@@ -43,11 +43,6 @@ function getArtworkClipMode(card: Card) {
 }
 
 function getEffectKind(categoryName: string, card: Card) {
-  if (categoryName === 'Radiant Holofoil') {
-    if (card.types?.includes('Fire')) return 1;
-    if (card.types?.includes('Psychic')) return 2;
-    if (card.types?.includes('Metal')) return 3;
-  }
   if (categoryName === 'Secret Rare (Gold)' && card.number.match(/^[tg]g/i)) return 1;
   if (categoryName !== 'Shiny Vault' || !card.number.toLowerCase().startsWith('sv')) return 0;
   const subtypes = new Set((card.subtypes ?? []).map((subtype) => subtype.toLowerCase()));
@@ -412,22 +407,33 @@ export async function createWebGpuCardRenderer({
     return tex;
   }
 
+  let textureRequest = 0;
+
   async function updateTexture(
     url: string,
     categoryName: string,
     card: Card,
     variant: EffectVariant,
   ) {
+    const request = ++textureRequest;
     const effect = getEffect(categoryName);
     const nextPipeline = getPipeline(effect);
     const foilUrl = getLocalFoilImageUrl(card, 'foils', categoryName, variant);
     const maskUrl = getLocalFoilImageUrl(card, 'masks', categoryName, variant);
-    const [nextCardTexture, nextFoilTexture, nextMaskTexture] = await Promise.all([
+    const [nextCardTexture, nextFoilTexture, nextMaskTexture, nextAuxiliary] = await Promise.all([
       createTextureFromUrl(url),
       foilUrl ? createTextureFromUrl(foilUrl) : Promise.resolve(createSolidTexture([0, 0, 0, 255])),
       maskUrl ? createTextureFromUrl(maskUrl) : Promise.resolve(createSolidTexture([0, 0, 0, 0])),
+      getAuxiliaryTextures(effect),
     ]);
 
+    // Decoding a 4x card can finish after a later selection.
+    if (request !== textureRequest) {
+      nextCardTexture.destroy();
+      nextFoilTexture.destroy();
+      nextMaskTexture.destroy();
+      return;
+    }
     const previousCardTexture = cardTexture;
     const previousFoilTexture = foilTexture;
     const previousMaskTexture = maskTexture;
@@ -435,7 +441,7 @@ export async function createWebGpuCardRenderer({
     foilTexture = nextFoilTexture;
     maskTexture = nextMaskTexture;
     activePipeline = nextPipeline;
-    activeAuxiliaryTextures = await getAuxiliaryTextures(effect);
+    activeAuxiliaryTextures = nextAuxiliary;
     foilBrightness = getReverseHoloFoilBrightness(card);
     const patternSeed = getCardPatternSeed(card);
     cosmosOffsetX = patternSeed.cosmosPixels.x;
@@ -458,7 +464,7 @@ export async function createWebGpuCardRenderer({
   function setFocus(focused: boolean, color: string) {
     // The reference card resolves the type-specific --card-glow to sRGB.
     const channels = color.match(/[\d.]+/g);
-    if (focused && channels && channels.length >= 3) {
+    if (channels && channels.length >= 3) {
       glow = channels.slice(0, 3).map((v) => Number(v) / 255);
     }
     if (focusTarget === Number(focused)) return;

@@ -7,5 +7,10 @@ export function createCategory(
   cards: Card[],
   variant: EffectVariant = 'standard',
 ): EffectCategory {
-  return { name, description, cards, variant };
+  return {
+    name,
+    description,
+    cards: cards.filter((card) => card.categories.includes(name)),
+    variant,
+  };
 }

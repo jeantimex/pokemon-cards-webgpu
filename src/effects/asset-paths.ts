@@ -2,14 +2,22 @@ import type { Card } from '../types';
 import type { EffectVariant } from './category-types';
 import { appUrl } from '../app/asset-url';
 
-export function getLocalCardImageUrl(imageUrl: string) {
+export function cardImagePath(imageUrl: string) {
   const url = new URL(imageUrl);
-  return appUrl(`cards${url.pathname}`);
+  return `cards${url.pathname}`;
+}
+
+export function getLocalCardImageUrl(imageUrl: string) {
+  return appUrl(cardImagePath(imageUrl));
 }
 
 export function getDisplayRarity(card: Card, categoryName: string, variant: EffectVariant) {
   const rarity = card.rarity.toLowerCase();
   const isShiny = card.number.toLowerCase().startsWith('sv');
+
+  if (categoryName === 'Trainer Gallery Holofoil' && rarity === 'illustration rare') {
+    return 'trainer gallery rare holo';
+  }
 
   if (variant === 'reverse-holo') {
     return `${rarity} reverse holo`;
@@ -80,12 +88,14 @@ function resolveFoil(card: Card, rarity: string): FoilResolution | null {
   return BASE_FOIL_RESOLUTIONS[rarity] ?? null;
 }
 
-export function getLocalFoilImageUrl(
+export function foilImagePath(
   card: Card,
   type: 'foils' | 'masks',
   categoryName: string,
   variant: EffectVariant,
 ) {
+  // The 151 illustrations share the gallery finish without a per-card SWSH mask.
+  if (card.rarity.toLowerCase() === 'illustration rare') return '';
   const rarity = getDisplayRarity(card, categoryName, variant);
   const assetRarity = rarity === 'trainer gallery rare holo' ? 'rare holo' : rarity;
   const isTrainerGalleryHolo = rarity === 'trainer gallery rare holo';
@@ -102,9 +112,14 @@ export function getLocalFoilImageUrl(
   const foilSet = card.set
     .toString()
     .toLowerCase()
-    .replace(/(tg|gg|sv)/, '');
+    .replace(/(tg|gg|sv)$/, '');
   const etch = resolution?.etch ?? 'holo';
   const style = resolution?.style ?? 'cosmos';
 
-  return appUrl(`foils/${foilSet}/${type}/upscaled/${foilNumber}_foil_${etch}_${style}_2x.webp`);
+  return `foils/${foilSet}/${type}/upscaled/${foilNumber}_foil_${etch}_${style}_2x.webp`;
+}
+
+export function getLocalFoilImageUrl(...args: Parameters<typeof foilImagePath>) {
+  const path = foilImagePath(...args);
+  return path ? appUrl(path) : '';
 }

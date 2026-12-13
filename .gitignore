@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 pokemon-cards-css/
+
+# Local capture and enhancement intermediates
+__pycache__/
+public/cards-4x/*.partial

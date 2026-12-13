@@ -100,16 +100,6 @@ fn ellipseFraction(uv: vec2f) -> f32 {
     return length((uv - center) / max(center, 1.0-center)) / sqrt(2.0);
 }
 
-// Type-specific --card-glow colors from base.css.
-fn cardGlow() -> vec3f {
-    switch u32(uniforms.shinyKind) {
-        case 1u: { return vec3f(0.922, 0.358, 0.258); }
-        case 2u: { return vec3f(0.675, 0.32, 0.84); }
-        case 3u: { return vec3f(0.64, 0.752, 0.76); }
-        default: { return vec3f(0.8, 1, 0.983); }
-    }
-}
-
 fn rainbowGradient(uv: vec2f) -> vec3f {
     let size = getCardSize() * uniforms.resolution.y / uniforms.dpr;
     let pos = 0.5 - (uniforms.pointer.x - 0.5) * 0.26 * 2.5;
@@ -172,7 +162,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         let glare = gradientMix(vec4f(1, 1, 1, 0.33), vec4f(0.25, 0.25, 0.25, 1),
                                 circleRadiusFraction(cardUV, uniforms.pointer) / 1.1);
         let glareRgb = applyFilter(glare.rgb, 0.92, 1.35, 1.0);
-        let radial = mix(vec3f(0.95), cardGlow(), clamp((ellipseFraction(cardUV) - 0.2) / 1.1, 0.0, 1.0));
+        let radial = mix(vec3f(0.95), uniforms.focusGlow.rgb, clamp((ellipseFraction(cardUV) - 0.2) / 1.1, 0.0, 1.0));
         let backdrop = glitterBackdrop(cardUV);
         let rainbow = rainbowGradient(cardUV);
 

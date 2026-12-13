@@ -2,7 +2,13 @@
 
 A **WebGPU / WGSL** port of the holographic card effects from [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css) by [@simeydotme](https://github.com/simeydotme).
 
-WebGPU fills the viewport by default. Open **Card Library** and check **Show CSS** to compare both renderers.
+The library includes **169 cards across 19 effects**. Development starts with CSS and WebGPU side by side. Production starts with WebGPU alone. Toggle **Card Library > Show CSS** to switch views.
+
+Explore the [new cards and import guide](docs/card-expansion.md), including three 151 illustrations under **Trainer Gallery Holofoil**. The [new card measurements](docs/expansion-parity.csv) cover 85 added card and effect combinations at ten poses each.
+
+Both renderers default to the 4× card artwork. Turn off **4× AI Upscale** to inspect the original lettering. Small print and fine lines can change during enhancement.
+
+The [4× comparison](docs/upscaled-parity.csv) covers all 173 card and effect combinations. Across 1,557 active views, the mean absolute RGB difference was **0.814** on a 0 to 255 scale. See [the import and measurement notes](docs/card-expansion.md#comparison-results).
 
 ## CSS vs. WebGPU in motion
 
@@ -22,7 +28,7 @@ CSS appears on the left and WebGPU on the right. Both follow the same tilt path 
 
 ## [CSS and WebGPU comparison report](reports/parity/final/README.md)
 
-All **88 cards across 19 categories** averaged less than one 8-bit RGB level of error over nine active poses. The overall mean fell from **18.16 to 0.692**. Of 792 active views, 13 exceeded 1, with a maximum of 1.138. Four idle captures exceeded 1, with a maximum of 3.487.
+In the original benchmark, all **88 cards across 19 categories** averaged less than one 8-bit RGB level of error over nine active poses. The overall mean fell from **18.16 to 0.692**. Of 792 active views, 13 exceeded 1, with a maximum of 1.138. Four idle captures exceeded 1, with a maximum of 3.487.
 
 The [per-card results](reports/parity/final/results.md) exclude the outer edge and shadow. The [separate shadow test](reports/parity/final/shadows.csv) covers resting, tilted and focused cards. Its highest mean error for any view was 0.667.
 
