@@ -187,7 +187,7 @@ fn hueStripeGradient(tRaw: f32) -> vec3f {
 
 // background-size: 25% 25% tiling with background-position: center.
 fn sampleGlitter(uv: vec2f) -> vec4f {
-    return textureSampleLevel(glitterTexture, linearSampler, fract((uv - vec2f(0.375)) / 0.25), 0.0);
+    return textureSample(glitterTexture, repeatSampler, (uv - vec2f(0.375)) / 0.25);
 }
 
 // Shine element background: 0.75-alpha hue stripes (luminosity) over

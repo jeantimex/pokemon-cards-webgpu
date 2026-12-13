@@ -198,13 +198,13 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     // Radiant cards have no etch asset. The CSS fallback repeats trainerbg at 25% width.
     let dims = vec2f(textureDimensions(trainerTexture));
     let tile = vec2f(0.25, 0.25 * 0.718 * dims.y / dims.x);
-    let foil = textureSampleLevel(trainerTexture, linearSampler, fract((cardUV-0.5)/tile+0.5), 0.0);
+    let foil = textureSample(trainerTexture, repeatSampler, (cardUV-0.5)/tile+0.5);
     let rainbow = rainbowGradient(cardUV);
     let artworkLayer = applyFilter(mix(rainbow, abs(rainbow-foil.rgb), foil.a), 0.52, 2.6, 1.8);
     shine = mix(shine, colorDodgeBlend(shine, artworkLayer), isInArtworkArea(cardUV));
 
-    let glitterUv = fract((cardUV-0.5)/0.15+0.5);
-    let glitter = textureSampleLevel(glitterTexture, linearSampler, glitterUv, 0.0);
+    let glitterUv = (cardUV-0.5)/0.15+0.5;
+    let glitter = textureSample(glitterTexture, repeatSampler, glitterUv);
     let f = ellipseFraction((cardUV-0.5)/3.5+0.5);
     let glitterBase = gradientMix(vec4f(0.58,0.58,0.58,0.8), vec4f(0.2,0.2,0.2,0.9),
                                   clamp((f-0.1)/0.1, 0.0, 1.0));

@@ -303,7 +303,7 @@ fn sampleFoilOrIllusion(uv: vec2f) -> vec4f {
     if (uniforms.hasMask > 0.5) {
         return sampleCover(foilTexture, uv);
     }
-    return textureSampleLevel(illusionTexture, linearSampler, fract(uv / 0.33), 0.0);
+    return textureSample(illusionTexture, repeatSampler, uv / 0.33);
 }
 
 fn shinyRareLayer(uv: vec2f, afterLayer: bool) -> vec4f {
@@ -377,8 +377,8 @@ fn vmaxBeforeRadial(uv: vec2f) -> vec4f {
 
 fn vmaxMainLayer(uv: vec2f) -> vec4f {
     let bg = cssBackgroundPosition() * 1.5;
-    let glitterA = textureSampleLevel(glitterTexture, linearSampler, fract((uv - vec2f(0.4, 0.45)) / 0.28), 0.0);
-    let glitterB = textureSampleLevel(glitterTexture, linearSampler, fract((uv - vec2f(0.55, 0.55)) / 0.28), 0.0);
+    let glitterA = textureSample(glitterTexture, repeatSampler, (uv - vec2f(0.4, 0.45)) / 0.28);
+    let glitterB = textureSample(glitterTexture, repeatSampler, (uv - vec2f(0.55, 0.55)) / 0.28);
     let rawRainbow = vmaxRainbowGradient(backgroundSampleUv(uv, vec2f(4.0, 4.0), bg));
     let rainbowLuma = dot(rawRainbow, vec3f(0.2126, 0.7152, 0.0722));
     let rainbow = vec4f(mix(vec3f(rainbowLuma), rawRainbow, 0.42), 1.0);

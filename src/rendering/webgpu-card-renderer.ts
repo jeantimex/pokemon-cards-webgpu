@@ -90,10 +90,16 @@ export async function createWebGpuCardRenderer({
 
   context.configure(canvasConfiguration);
 
-  const sampler = device.createSampler({
+  const filtering = {
     magFilter: 'linear',
     minFilter: 'linear',
     mipmapFilter: 'linear',
+  } satisfies GPUSamplerDescriptor;
+  const sampler = device.createSampler(filtering);
+  const repeatSampler = device.createSampler({
+    ...filtering,
+    addressModeU: 'repeat',
+    addressModeV: 'repeat',
   });
   const generateMipmaps = createMipmapGenerator(device, sampler);
 
@@ -148,6 +154,7 @@ export async function createWebGpuCardRenderer({
       { binding: 5, visibility: GPUShaderStage.FRAGMENT, texture: {} },
       { binding: 6, visibility: GPUShaderStage.FRAGMENT, texture: {} },
       { binding: 7, visibility: GPUShaderStage.FRAGMENT, texture: {} },
+      { binding: 8, visibility: GPUShaderStage.FRAGMENT, sampler: {} },
     ],
   });
 
@@ -201,12 +208,16 @@ export async function createWebGpuCardRenderer({
     return pipeline;
   }
 
-  const auxiliaryTextureCache = new Map<string, GPUTexture>();
+  const auxiliaryTextureCache = new Map<string, Promise<GPUTexture>>();
 
-  async function getCachedTexture(textureUrl: string) {
+  function getCachedTexture(textureUrl: string) {
     let texture = auxiliaryTextureCache.get(textureUrl);
     if (!texture) {
-      texture = await createTextureFromUrl(appUrl(textureUrl));
+      // Several slots can request the same tile during a single card change.
+      texture = createTextureFromUrl(appUrl(textureUrl)).catch((error) => {
+        auxiliaryTextureCache.delete(textureUrl);
+        throw error;
+      });
       auxiliaryTextureCache.set(textureUrl, texture);
     }
     return texture;
@@ -241,6 +252,7 @@ export async function createWebGpuCardRenderer({
         { binding: 5, resource: auxiliaryTextures[0].createView() },
         { binding: 6, resource: auxiliaryTextures[1].createView() },
         { binding: 7, resource: auxiliaryTextures[2].createView() },
+        { binding: 8, resource: repeatSampler },
       ],
     });
   }
@@ -350,16 +362,14 @@ export async function createWebGpuCardRenderer({
     return tex;
   }
 
-  async function createTextureFromUrl(url: string, mipmapped = false) {
+  async function createTextureFromUrl(url: string) {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Unable to load texture: ${url}`);
     const blob = await response.blob();
     const source = await createImageBitmap(blob);
     const tex = device.createTexture({
       size: [source.width, source.height, 1],
-      mipLevelCount: mipmapped
-        ? 1 + Math.floor(Math.log2(Math.max(source.width, source.height)))
-        : 1,
+      mipLevelCount: 1 + Math.floor(Math.log2(Math.max(source.width, source.height))),
       format: 'rgba8unorm',
       usage:
         GPUTextureUsage.TEXTURE_BINDING |
@@ -371,7 +381,7 @@ export async function createWebGpuCardRenderer({
       source.height,
     ]);
     source.close();
-    if (mipmapped) generateMipmaps(tex);
+    generateMipmaps(tex);
     return tex;
   }
 
@@ -386,13 +396,9 @@ export async function createWebGpuCardRenderer({
     const foilUrl = getLocalFoilImageUrl(card, 'foils', categoryName, variant);
     const maskUrl = getLocalFoilImageUrl(card, 'masks', categoryName, variant);
     const [nextCardTexture, nextFoilTexture, nextMaskTexture] = await Promise.all([
-      createTextureFromUrl(url, true),
-      foilUrl
-        ? createTextureFromUrl(foilUrl, true)
-        : Promise.resolve(createSolidTexture([0, 0, 0, 255])),
-      maskUrl
-        ? createTextureFromUrl(maskUrl, true)
-        : Promise.resolve(createSolidTexture([0, 0, 0, 0])),
+      createTextureFromUrl(url),
+      foilUrl ? createTextureFromUrl(foilUrl) : Promise.resolve(createSolidTexture([0, 0, 0, 255])),
+      maskUrl ? createTextureFromUrl(maskUrl) : Promise.resolve(createSolidTexture([0, 0, 0, 0])),
     ]);
 
     const previousCardTexture = cardTexture;

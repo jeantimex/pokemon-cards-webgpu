@@ -276,7 +276,7 @@ fn sampleFoilOrAncient(uv: vec2f) -> vec4f {
     if (uniforms.hasMask > 0.5) {
         return sampleCover(foilTexture, uv);
     }
-    return textureSampleLevel(ancientTexture, linearSampler, fract(uv / vec2f(0.18, 0.15)), 0.0);
+    return textureSample(ancientTexture, repeatSampler, uv / vec2f(0.18, 0.15));
 }
 
 // Raw (unfiltered) VStar shine stack. Unlike v-full-art, the diagonal stripe

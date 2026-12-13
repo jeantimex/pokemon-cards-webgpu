@@ -1,3 +1,7 @@
+// Let the sampler wrap continuous coordinates. Wrapping with fract() before
+// sampling creates derivative spikes and picks the wrong mip at tile seams.
+@group(0) @binding(8) var repeatSampler: sampler;
+
 // CSS paints the image into a CSS-pixel-aligned rectangle before the card tilts.
 fn paintedUv(uv: vec2f) -> vec2f {
     let size = getCardSize() * uniforms.resolution.y / uniforms.dpr;

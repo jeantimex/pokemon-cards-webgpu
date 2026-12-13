@@ -252,7 +252,7 @@ fn sampleFoilOrTrainerBg(uv: vec2f) -> vec4f {
     if (uniforms.hasMask > 0.5) {
         return sampleCover(foilTexture, uv);
     }
-    return textureSampleLevel(trainerBgTexture, linearSampler, fract(uv / 0.2), 0.0);
+    return textureSample(trainerBgTexture, repeatSampler, uv / 0.2);
 }
 
 // Raw (unfiltered) v-full-art shine stack shared by the element and :after.

@@ -231,8 +231,8 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     let diag = diagonalGradient(cardUV, bgPos1);
 
     // Layer 2: Glitter (fixed position) - sample directly, let soft-light do the work
-    let glitterUv = fract(cardUV / 0.25 + 0.5);
-    let glitterSample = textureSampleLevel(glitterTexture, linearSampler, glitterUv, 0.0).rgb;
+    let glitterUv = cardUV / 0.25 + 0.5;
+    let glitterSample = textureSample(glitterTexture, repeatSampler, glitterUv).rgb;
 
     // Layer 3: -30deg rainbow gradient (400% scale)
     let rainbow30 = rainbowGradient(cardUV, -30.0, bgPos3, vec2f(4.0));

@@ -337,7 +337,7 @@ fn sampleFoil(uv: vec2f) -> vec4f {
         return sampleCover(foilTexture, uv);
     }
     // No-mask fallback: vmaxbg tiled at 60% x 30%.
-    return textureSampleLevel(vmaxBgTexture, linearSampler, fract(uv / vec2f(0.6, 0.3)), 0.0);
+    return textureSample(vmaxBgTexture, repeatSampler, uv / vec2f(0.6, 0.3));
 }
 
 // Shine element background: foil (difference) over rainbow (luminosity) over

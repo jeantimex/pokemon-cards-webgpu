@@ -110,17 +110,9 @@ fn lightenBlend(base: vec3f, blend: vec3f) -> vec3f {
     return max(base, blend);
 }
 
-fn screenBlend(base: vec3f, blend: vec3f) -> vec3f {
-    return 1.0 - (1.0 - base) * (1.0 - blend);
-}
-
 fn colorDodgeBlend(base: vec3f, blend: vec3f) -> vec3f {
     let dodged = min(base / max(vec3f(1.0) - blend, vec3f(0.0001)), vec3f(1.0));
     return select(dodged, vec3f(1.0), blend >= vec3f(1.0));
-}
-
-fn luminosity(color: vec3f) -> f32 {
-    return dot(color, vec3f(0.299, 0.587, 0.114));
 }
 
 fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> vec3f {
@@ -137,17 +129,15 @@ fn alphaOver(bottom: vec4f, top: vec4f) -> vec4f {
     return vec4f(rgb, a);
 }
 
-const SUNPILLAR_1: vec3f = vec3f(0.973, 0.459, 0.459);
-const SUNPILLAR_2: vec3f = vec3f(1.000, 0.927, 0.380);
-const SUNPILLAR_3: vec3f = vec3f(0.721, 1.000, 0.380);
-const SUNPILLAR_4: vec3f = vec3f(0.518, 1.0, 0.835);
-const SUNPILLAR_5: vec3f = vec3f(0.478, 0.569, 0.969);
-const SUNPILLAR_6: vec3f = vec3f(0.780, 0.459, 0.973);
+const SUNPILLAR_1: vec3f = vec3f(1.0, 0.478, 0.46);
+const SUNPILLAR_4: vec3f = vec3f(0.52, 1.0, 0.968);
+const SUNPILLAR_5: vec3f = vec3f(0.48, 0.584, 1.0);
+const SUNPILLAR_6: vec3f = vec3f(0.847, 0.46, 1.0);
 
 fn secretConicGradient(uv: vec2f) -> vec3f {
-    let delta = uv - vec2f(0.5);
-    var t = atan2(delta.y, delta.x) / 6.28318531 + 0.5;
-    t = fract(t + 0.125);
+    // CSS conic gradients start at twelve o'clock and rotate clockwise.
+    let delta = (uv - 0.5) * getCardSize();
+    let t = fract(atan2(delta.x, -delta.y) / 6.28318531);
 
     if (t < 0.25) {
         return mix(SUNPILLAR_4, SUNPILLAR_5, t * 4.0);
@@ -159,30 +149,6 @@ fn secretConicGradient(uv: vec2f) -> vec3f {
         return mix(SUNPILLAR_6, SUNPILLAR_1, (t - 0.5) * 4.0);
     }
     return mix(SUNPILLAR_1, SUNPILLAR_4, (t - 0.75) * 4.0);
-}
-
-fn trainerGalleryConicGradient(uv: vec2f) -> vec3f {
-    // CSS conic-gradient starts at 12 o'clock and advances clockwise in
-    // top-left-origin image coordinates.
-    let delta = uv - vec2f(0.5);
-    let t = fract(atan2(delta.x, -delta.y) / 6.28318531);
-
-    if (t < 0.16666667) {
-        return mix(SUNPILLAR_4, SUNPILLAR_5, t * 6.0);
-    }
-    if (t < 0.33333334) {
-        return mix(SUNPILLAR_5, SUNPILLAR_6, (t - 0.16666667) * 6.0);
-    }
-    if (t < 0.5) {
-        return mix(SUNPILLAR_6, SUNPILLAR_1, (t - 0.33333334) * 6.0);
-    }
-    if (t < 0.66666669) {
-        return mix(SUNPILLAR_1, SUNPILLAR_2, (t - 0.5) * 6.0);
-    }
-    if (t < 0.83333331) {
-        return mix(SUNPILLAR_2, SUNPILLAR_3, (t - 0.66666669) * 6.0);
-    }
-    return mix(SUNPILLAR_3, SUNPILLAR_4, (t - 0.83333331) * 6.0);
 }
 
 // CSS radial-gradient uses LINEAR interpolation between color stops
@@ -222,29 +188,16 @@ fn glareGradient(uv: vec2f) -> vec4f {
 }
 
 fn goldLinearGradient(uv: vec2f) -> vec3f {
-    let dir = normalize(vec2f(1.0, 1.0));
-    let t = clamp(dot(uv - vec2f(0.5), dir) + 0.5, 0.0, 1.0);
-    return mix(vec3f(0.902, 0.718, 0.078), vec3f(0.969, 0.878, 0.376), t);
+    let size = getCardSize();
+    let t = dot(vec2f(uv.x, 1.0 - uv.y), size) / (size.x + size.y);
+    return mix(vec3f(0.975, 0.7533, 0.025), vec3f(1.0, 0.9173, 0.38), t);
 }
 
-fn sampleGlitter(uv: vec2f, offset: vec2f) -> vec3f {
-    let tile = fract((uv - offset * 0.75) / 0.25);
-    return textureSampleLevel(glitterTexture, linearSampler, tile, 0.0).rgb;
-}
+const GLITTER_SIZE = 0.25;
 
-fn cssBackgroundImageUv(uv: vec2f, size: vec2f, position: vec2f) -> vec2f {
-    let origin = (vec2f(1.0) - size) * position;
-    return fract((uv - origin) / size);
-}
-
-fn sampleSecretGlitterField(uv: vec2f, positionA: vec2f, positionB: vec2f) -> vec4f {
-    let tileSize = vec2f(0.25);
-    let rawA = textureSampleLevel(glitterTexture, linearSampler, cssBackgroundImageUv(uv, tileSize, positionA), 0.0).rgb;
-    let rawB = textureSampleLevel(glitterTexture, linearSampler, cssBackgroundImageUv(uv, tileSize, positionB), 0.0).rgb;
-    let luma = max(dot(rawA, vec3f(0.2126, 0.7152, 0.0722)), dot(rawB, vec3f(0.2126, 0.7152, 0.0722)));
-    let sparkle = pow(smoothstep(0.62, 0.97, luma), 2.05);
-    let hue = trainerGalleryConicGradient(uv);
-    return vec4f(hue, sparkle);
+fn sampleGlitter(uv: vec2f, position: f32, lod: f32) -> vec3f {
+    let tile = (uv - position * (1.0 - GLITTER_SIZE)) / GLITTER_SIZE;
+    return textureSampleLevel(glitterTexture, repeatSampler, tile, lod).rgb;
 }
 
 @fragment
@@ -280,13 +233,8 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     var cardRgb = textureColor.rgb;
 
     let baseShine = baseRadialGradient(cardUV);
-    var baseShineRgb = baseShine.rgb;
     let conic = secretConicGradient(cardUV);
-    let glitterA = sampleGlitter(cardUV, vec2f(0.45, 0.45));
-    let glitterB = sampleGlitter(cardUV, vec2f(0.55, 0.55));
-    baseShineRgb = overlayBlend(baseShineRgb, conic);
-    baseShineRgb = hardLightBlend(baseShineRgb, glitterB);
-    baseShineRgb = softLightBlend(baseShineRgb, glitterA);
+    let baseShineRgb = mix(conic, overlayBlend(baseShine.rgb, conic), baseShine.a);
     let beforeLayer = beforeRadialGradient(cardUV);
     var beforeLayerRgb = beforeLayer.rgb;
     let gold = goldLinearGradient(cardUV);
@@ -295,58 +243,38 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     beforeLayerRgb = hardLightBlend(beforeLayerRgb, foilColor);
     // CSS filter applies AFTER all background blending
     beforeLayerRgb = applyFilter(beforeLayerRgb, 1.25, 1.25, 0.35);
-    // Blend both pseudo-elements into the shine group before its filter and mask.
-    baseShineRgb = mix(baseShineRgb, lightenBlend(baseShineRgb, beforeLayerRgb), 0.8);
-
-    let shiftedUv = cardUV + (uniforms.pointer * 2.0 - 1.0) * uniforms.dpr / (cardSize * uniforms.resolution.y);
-    var afterGlitter = sampleGlitter(shiftedUv, vec2f(0.50, 0.50));
-    // CSS: filter brightness varies with pointer position (0.6 at center, 1.2 at edge)
-    afterGlitter = applyFilter(afterGlitter, pointerFromCenter * 0.6 + 0.6, 1.5, 1.0);
-    baseShineRgb = overlayBlend(baseShineRgb, afterGlitter);
-    baseShineRgb = applyFilter(baseShineRgb, 0.4 + pointerFromCenter * 0.2, 1.0, 2.7);
-    cardRgb = mix(cardRgb, colorDodgeBlend(cardRgb, baseShineRgb), uniforms.opacity * foilMask * cardMask);
+    // Paint the shine at card-local pixel centers before projecting it. This keeps
+    // bright texels attached to the artwork as the card moves between screen pixels.
+    let size = floor(cardSize * uniforms.resolution.y / uniforms.dpr + 0.5) * uniforms.dpr;
+    // Keep one extra level of detail for the nonlinear blends. Filter the
+    // composited result below, so isolated highlights survive minification.
+    let footprint = vec2f(textureDimensions(glitterTexture)) / (size * GLITTER_SIZE);
+    let lod = max(0.0, log2(min(footprint.x, footprint.y)) - 1.0);
+    let pixel = paintedUv(cardUV) * size - 0.5;
+    let origin = floor(pixel) + 0.5;
+    let f = fract(pixel);
+    // CSS offsets the centered ::after tile by +1 to -1 CSS pixels.
+    let shift = (uniforms.pointer * 2.0 - 1.0) * uniforms.dpr;
+    var shine = vec3f(0);
+    for (var i = 0u; i < 4u; i++) {
+        let corner = vec2f(f32(i & 1u), f32(i >> 1u));
+        let weight = mix(1.0 - f, f, corner);
+        let pos = origin + corner;
+        let glitterA = sampleGlitter(pos / size, 0.45, lod);
+        let glitterB = sampleGlitter(pos / size, 0.55, lod);
+        var layer = softLightBlend(hardLightBlend(baseShineRgb, glitterB), glitterA);
+        layer = mix(layer, lightenBlend(layer, beforeLayerRgb), 0.8);
+        let moving = sampleGlitter((pos + shift) / size, 0.5, lod);
+        let top = applyFilter(moving, pointerFromCenter * 0.6 + 0.6, 1.5, 1.0);
+        layer = overlayBlend(layer, top);
+        shine += weight.x * weight.y * applyFilter(layer, 0.4 + pointerFromCenter * 0.2, 1.0, 2.7);
+    }
+    cardRgb = mix(cardRgb, colorDodgeBlend(cardRgb, shine), uniforms.opacity * foilMask * cardMask);
 
     let glare = glareGradient(cardUV);
     let glareFiltered = select(applyFilter(glare.rgb, 1.3, 1.5, 1.0), glare.rgb, uniforms.shinyKind > 0.5);
     let glareBlended = hardLightBlend(cardRgb, glareFiltered);
     cardRgb = mix(cardRgb, glareBlended, glare.a * uniforms.opacity * cardMask);
-
-    if (uniforms.shinyKind > 0.5) {
-        let glareT = circleRadiusFraction(cardUV, uniforms.pointer);
-        let localGlare = 1.0 - linearStep(0.04, 0.42, glareT);
-        let blackArea = 1.0 - smoothstep(0.05, 0.24, luminosity(textureColor.rgb));
-
-        let ambientGlitter = sampleSecretGlitterField(cardUV, vec2f(0.40, 0.45), vec2f(0.55, 0.55));
-        let ambientGlitterBlend = screenBlend(cardRgb, ambientGlitter.rgb);
-        cardRgb = mix(
-            cardRgb,
-            ambientGlitterBlend,
-            ambientGlitter.a * blackArea * uniforms.opacity * cardMask * 0.14
-        );
-
-        let movingGlitter = sampleSecretGlitterField(
-            cardUV + (vec2f(0.5) - uniforms.pointer) * 0.018,
-            vec2f(0.42, 0.46),
-            vec2f(0.57, 0.53)
-        );
-        let sparkle = movingGlitter.a;
-
-        let warmGlitter = mix(vec3f(0.95, 0.58, 0.14), vec3f(1.0, 0.92, 0.55), sparkle);
-        let glitterGlow = screenBlend(cardRgb, warmGlitter);
-        cardRgb = mix(
-            cardRgb,
-            glitterGlow,
-            localGlare * sparkle * blackArea * uniforms.opacity * cardMask * 0.26
-        );
-
-        let localGlareColor = vec3f(0.82, 0.66, 0.40);
-        let localGlareBlend = screenBlend(cardRgb, localGlareColor);
-        cardRgb = mix(
-            cardRgb,
-            localGlareBlend,
-            localGlare * blackArea * uniforms.opacity * cardMask * 0.10
-        );
-    }
 
     let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
     let finalColor = alphaOver(shadowColor, finalCard);

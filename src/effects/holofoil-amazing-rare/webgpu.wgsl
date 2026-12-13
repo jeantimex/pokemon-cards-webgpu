@@ -323,10 +323,10 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
 
     // Sample glitter at two positions (--glittersize: 25%, positions: 40% 45% and 55% 55%)
-    let glitterUv1 = fract(cardUV * 4.0 + vec2f(0.4, 0.45));
-    let glitterUv2 = fract(cardUV * 4.0 + vec2f(0.55, 0.55));
-    let glitter1 = textureSampleLevel(glitterTexture, linearSampler, glitterUv1, 0.0).rgb;
-    let glitter2 = textureSampleLevel(glitterTexture, linearSampler, glitterUv2, 0.0).rgb;
+    let glitterUv1 = cardUV * 4.0 + vec2f(0.4, 0.45);
+    let glitterUv2 = cardUV * 4.0 + vec2f(0.55, 0.55);
+    let glitter1 = textureSample(glitterTexture, repeatSampler, glitterUv1).rgb;
+    let glitter2 = textureSample(glitterTexture, repeatSampler, glitterUv2).rgb;
 
     var cardRgb = textureColor.rgb;
 
@@ -347,9 +347,6 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
 
     // Combine glitter textures - soft-light blend between the two glitter layers
     let glitterCombined = softLightBlend(glitter1, glitter2);
-
-    // Extract sparkle intensity - bright spots in glitter become sparkles
-    let sparkleIntensity = max(max(glitterCombined.r, glitterCombined.g), glitterCombined.b);
 
     // Start with radial as base for the shine
     var shineMain = shineRadial.rgb;
@@ -392,13 +389,6 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     let shineOutsideBlended = colorDodgeBlend(cardRgb, shineOutsideWithSat);
     let outsideMask = (1.0 - foilMask) * cardMask;
     cardRgb = mix(cardRgb, shineOutsideBlended, uniforms.opacity * outsideMask * shineAlpha);
-
-    // Add stable glitter sparkles overlay (fixed positions, not affected by pointer)
-    // This creates the visible sparkle dots that stay in place
-    let sparkleThreshold = 0.65;  // Only show brightest spots as sparkles
-    let sparkle = smoothstep(sparkleThreshold, 0.9, sparkleIntensity);
-    let sparkleColor = glitterCombined * sparkle;
-    cardRgb = mix(cardRgb, cardRgb + sparkleColor * 0.4, uniforms.opacity * foilMask * cardMask);
 
     // === card__glare compositing group ===
     var glare = glareGradient(cardUV);

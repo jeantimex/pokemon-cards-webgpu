@@ -297,7 +297,7 @@ fn sampleFoilOrIllusion(uv: vec2f) -> vec4f {
     if (uniforms.hasMask > 0.5) {
         return sampleCover(foilTexture, uv);
     }
-    return textureSampleLevel(illusionTexture, linearSampler, fract(uv / 0.33), 0.0);
+    return textureSample(illusionTexture, repeatSampler, uv / 0.33);
 }
 
 // Raw (unfiltered) shine background stack:

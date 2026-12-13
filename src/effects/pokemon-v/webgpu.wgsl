@@ -271,7 +271,7 @@ fn sampleGrain(uv: vec2f) -> vec4f {
     let cardWidthPx = max(cardSize.x * uniforms.resolution.y / uniforms.dpr, 1.0);
     let grainWidth = 500.0 / cardWidthPx;
     let grainUv = backgroundSampleUv(uv, vec2f(grainWidth, 1.0), vec2f(0.5, 0.5));
-    return textureSampleLevel(grainTexture, linearSampler, fract(grainUv), 0.0);
+    return textureSample(grainTexture, repeatSampler, grainUv);
 }
 
 // Raw (unfiltered) v-regular shine stack: grain (screen) over sunpillar (hue)

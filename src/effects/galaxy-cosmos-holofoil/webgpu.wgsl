@@ -203,7 +203,7 @@ fn rainbow82(uv: vec2f, pos: vec2f, cardBox: vec2f) -> vec3f {
 // The galaxy textures tile with a per-card pixel offset (--cosmosbg).
 fn cosmosUv(uv: vec2f) -> vec2f {
     let offset = vec2f(uniforms.cosmosOffsetX, uniforms.cosmosOffsetY) / vec2f(734.0, 1024.0);
-    return fract(uv - offset);
+    return uv - offset;
 }
 
 // Element bottom layer: radial with per-stop alpha (0.5 / 0.3 / 1.0).
@@ -243,21 +243,21 @@ fn combinedShine(uv: vec2f, cardBox: vec2f) -> vec3f {
     let pft = clamp(uniforms.pointer.y, 0.0, 1.0);
 
     // Element: cosmos-bottom (color-burn) over rainbow (multiply) over radial.
-    let bottomTex = textureSampleLevel(cosmosBottomTexture, linearSampler, galaxyUv, 0.0);
+    let bottomTex = textureSample(cosmosBottomTexture, repeatSampler, galaxyUv);
     var layer = shineRadial(uv);
     let rainbowA = rainbow82(uv, vec2f(0.10 + pfl * 0.80, 0.10 + pft * 0.80), cardBox);
     layer = compositeBackgroundLayer(layer, vec4f(rainbowA, 1.0), 0);
     layer = compositeBackgroundLayer(layer, bottomTex, 1);
 
     // :before — cosmos-middle (lighten) over rainbow, overlay into the group.
-    let middleTex = textureSampleLevel(cosmosMiddleTexture, linearSampler, galaxyUv, 0.0);
+    let middleTex = textureSample(cosmosMiddleTexture, repeatSampler, galaxyUv);
     let rainbowB = rainbow82(uv, vec2f(0.15 + pfl * 0.70, 0.15 + pft * 0.70), cardBox);
     var before = compositeBackgroundLayer(vec4f(rainbowB, 1.0), middleTex, 2);
     let beforeFiltered = applyFilter(before.rgb, 1.25, 1.75, 0.8);
     var group = overlayBlend(layer.rgb, beforeFiltered);
 
     // :after — cosmos-top (multiply) over rainbow, multiply into the group.
-    let topTex = textureSampleLevel(cosmosTopTexture, linearSampler, galaxyUv, 0.0);
+    let topTex = textureSample(cosmosTopTexture, repeatSampler, galaxyUv);
     let rainbowC = rainbow82(uv, vec2f(0.20 + pfl * 0.60, 0.20 + pft * 0.60), cardBox);
     var after = compositeBackgroundLayer(vec4f(rainbowC, 1.0), topTex, 0);
     let afterFiltered = applyFilter(after.rgb, 1.25, 1.75, 0.8);
