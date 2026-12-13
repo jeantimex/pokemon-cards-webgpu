@@ -1,0 +1,881 @@
+category,card,id,pose,original,updated,change
+Common & Uncommon,Bulbasaur,sm35-1,idle,5.7612,0.2403,-5.5209
+Common & Uncommon,Bulbasaur,sm35-1,center,17.215,1.6584,-15.5566
+Common & Uncommon,Bulbasaur,sm35-1,left,11.0912,1.6445,-9.4467
+Common & Uncommon,Bulbasaur,sm35-1,right,11.1293,1.6393,-9.49
+Common & Uncommon,Bulbasaur,sm35-1,top,8.3322,1.663,-6.6692
+Common & Uncommon,Bulbasaur,sm35-1,bottom,8.6197,1.6898,-6.9299
+Common & Uncommon,Bulbasaur,sm35-1,TL,11.1522,1.6364,-9.5158
+Common & Uncommon,Bulbasaur,sm35-1,TR,10.7936,1.6415,-9.1521
+Common & Uncommon,Bulbasaur,sm35-1,BL,10.9618,1.7164,-9.2454
+Common & Uncommon,Bulbasaur,sm35-1,BR,10.9132,1.6719,-9.2413
+Common & Uncommon,Charmander,sm115-7,idle,5.0393,1.587,-3.4523
+Common & Uncommon,Charmander,sm115-7,center,17.1798,1.6602,-15.5196
+Common & Uncommon,Charmander,sm115-7,left,11.3024,1.706,-9.5964
+Common & Uncommon,Charmander,sm115-7,right,11.2565,1.649,-9.6075
+Common & Uncommon,Charmander,sm115-7,top,8.4667,1.7101,-6.7566
+Common & Uncommon,Charmander,sm115-7,bottom,9.055,1.7885,-7.2665
+Common & Uncommon,Charmander,sm115-7,TL,11.3046,1.7171,-9.5875
+Common & Uncommon,Charmander,sm115-7,TR,11.328,1.7099,-9.6181
+Common & Uncommon,Charmander,sm115-7,BL,11.2949,1.8361,-9.4588
+Common & Uncommon,Charmander,sm115-7,BR,11.1972,1.7844,-9.4128
+Common & Uncommon,Squirtle,sm10-33,idle,8.0139,2.5432,-5.4707
+Common & Uncommon,Squirtle,sm10-33,center,17.691,2.5704,-15.1206
+Common & Uncommon,Squirtle,sm10-33,left,12.8234,2.6147,-10.2087
+Common & Uncommon,Squirtle,sm10-33,right,13.0923,2.5757,-10.5166
+Common & Uncommon,Squirtle,sm10-33,top,10.2386,2.5348,-7.7038
+Common & Uncommon,Squirtle,sm10-33,bottom,11.2112,2.7105,-8.5007
+Common & Uncommon,Squirtle,sm10-33,TL,12.4933,2.5097,-9.9836
+Common & Uncommon,Squirtle,sm10-33,TR,12.2923,2.5152,-9.7771
+Common & Uncommon,Squirtle,sm10-33,BL,13.0045,2.7547,-10.2498
+Common & Uncommon,Squirtle,sm10-33,BR,13.0733,2.7056,-10.3677
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,idle,7.4004,2.3722,-5.0282
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,center,9.9032,5.2647,-4.6385
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,left,14.2878,10.4275,-3.8603
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,right,14.215,10.2605,-3.9545
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,top,14.1924,11.5384,-2.654
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,bottom,12.5469,7.8188,-4.7281
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,TL,14.8771,14.6022,-0.2749
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,TR,15.0469,14.2503,-0.7966
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,BL,14.2495,9.1726,-5.0769
+Galaxy/Cosmos Holofoil,Eevee,swshp-SWSH127,BR,14.4783,9.2501,-5.2282
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,idle,6.5232,1.9556,-4.5676
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,center,8.9152,4.8608,-4.0544
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,left,14.4054,10.444,-3.9614
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,right,13.8033,10.0422,-3.7611
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,top,13.6293,11.2555,-2.3738
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,bottom,12.3055,7.4213,-4.8842
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,TL,15.0827,14.4407,-0.642
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,TR,14.2904,13.8231,-0.4673
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,BL,14.2661,8.8312,-5.4349
+Galaxy/Cosmos Holofoil,Morpeko,swshp-SWSH012,BR,14.4382,8.958,-5.4802
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,idle,7.6629,2.4248,-5.2381
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,center,9.1346,4.2653,-4.8693
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,left,11.8904,6.5546,-5.3358
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,right,12.1929,6.7412,-5.4517
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,top,10.3652,6.6721,-3.6931
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,bottom,10.7309,6.1739,-4.557
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,TL,11.4469,8.1911,-3.2558
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,TR,11.2136,7.708,-3.5056
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,BL,11.9292,6.9207,-5.0085
+Galaxy/Cosmos Holofoil,Professor's Research,swsh45-60,BR,12.0943,6.9275,-5.1668
+Holofoil Amazing Rare,Celebi,swsh4-9,idle,13.4405,8.8588,-4.5817
+Holofoil Amazing Rare,Celebi,swsh4-9,center,15.8465,11.2754,-4.5711
+Holofoil Amazing Rare,Celebi,swsh4-9,left,17.4436,10.5314,-6.9122
+Holofoil Amazing Rare,Celebi,swsh4-9,right,16.5826,10.3175,-6.2651
+Holofoil Amazing Rare,Celebi,swsh4-9,top,14.5241,7.7217,-6.8024
+Holofoil Amazing Rare,Celebi,swsh4-9,bottom,17.7613,13.2142,-4.5471
+Holofoil Amazing Rare,Celebi,swsh4-9,TL,14.0415,8.1336,-5.9079
+Holofoil Amazing Rare,Celebi,swsh4-9,TR,13.7224,8.1788,-5.5436
+Holofoil Amazing Rare,Celebi,swsh4-9,BL,17.2642,12.4741,-4.7901
+Holofoil Amazing Rare,Celebi,swsh4-9,BR,17.1253,12.5306,-4.5947
+Holofoil Amazing Rare,Jirachi,swsh4-119,idle,15.3396,8.5846,-6.755
+Holofoil Amazing Rare,Jirachi,swsh4-119,center,17.7716,10.4789,-7.2927
+Holofoil Amazing Rare,Jirachi,swsh4-119,left,18.5073,9.6914,-8.8159
+Holofoil Amazing Rare,Jirachi,swsh4-119,right,18.2693,9.8275,-8.4418
+Holofoil Amazing Rare,Jirachi,swsh4-119,top,17.5326,8.0052,-9.5274
+Holofoil Amazing Rare,Jirachi,swsh4-119,bottom,18.4851,11.3767,-7.1084
+Holofoil Amazing Rare,Jirachi,swsh4-119,TL,16.7781,8.1384,-8.6397
+Holofoil Amazing Rare,Jirachi,swsh4-119,TR,16.8969,8.4033,-8.4936
+Holofoil Amazing Rare,Jirachi,swsh4-119,BL,18.1802,10.9836,-7.1966
+Holofoil Amazing Rare,Jirachi,swsh4-119,BR,18.3415,11.2274,-7.1141
+Holofoil Amazing Rare,Kyogre,swsh45-21,idle,15.5316,8.5315,-7.0001
+Holofoil Amazing Rare,Kyogre,swsh45-21,center,17.0228,10.4505,-6.5723
+Holofoil Amazing Rare,Kyogre,swsh45-21,left,18.0214,9.7386,-8.2828
+Holofoil Amazing Rare,Kyogre,swsh45-21,right,17.4902,9.3041,-8.1861
+Holofoil Amazing Rare,Kyogre,swsh45-21,top,16.1599,8.1302,-8.0297
+Holofoil Amazing Rare,Kyogre,swsh45-21,bottom,17.2074,10.7314,-6.476
+Holofoil Amazing Rare,Kyogre,swsh45-21,TL,16.4179,8.3805,-8.0374
+Holofoil Amazing Rare,Kyogre,swsh45-21,TR,16.4033,8.7704,-7.6329
+Holofoil Amazing Rare,Kyogre,swsh45-21,BL,17.6948,10.5705,-7.1243
+Holofoil Amazing Rare,Kyogre,swsh45-21,BR,16.7986,10.1767,-6.6219
+Holofoil Amazing Rare,Raikou,swsh4-50,idle,12.5135,8.4696,-4.0439
+Holofoil Amazing Rare,Raikou,swsh4-50,center,13.295,9.2804,-4.0146
+Holofoil Amazing Rare,Raikou,swsh4-50,left,13.998,8.5624,-5.4356
+Holofoil Amazing Rare,Raikou,swsh4-50,right,14.4017,8.5303,-5.8714
+Holofoil Amazing Rare,Raikou,swsh4-50,top,12.071,6.9066,-5.1644
+Holofoil Amazing Rare,Raikou,swsh4-50,bottom,13.9443,9.7781,-4.1662
+Holofoil Amazing Rare,Raikou,swsh4-50,TL,12.1854,7.1443,-5.0411
+Holofoil Amazing Rare,Raikou,swsh4-50,TR,12.444,7.3604,-5.0836
+Holofoil Amazing Rare,Raikou,swsh4-50,BL,14.0838,9.532,-4.5518
+Holofoil Amazing Rare,Raikou,swsh4-50,BR,13.7296,9.2586,-4.471
+Holofoil Amazing Rare,Rayquaza,swsh4-138,idle,17.9185,12.1585,-5.76
+Holofoil Amazing Rare,Rayquaza,swsh4-138,center,18.9158,12.5592,-6.3566
+Holofoil Amazing Rare,Rayquaza,swsh4-138,left,19.5743,11.5346,-8.0397
+Holofoil Amazing Rare,Rayquaza,swsh4-138,right,18.8073,11.6107,-7.1966
+Holofoil Amazing Rare,Rayquaza,swsh4-138,top,18.9563,9.0956,-9.8607
+Holofoil Amazing Rare,Rayquaza,swsh4-138,bottom,19.2466,13.558,-5.6886
+Holofoil Amazing Rare,Rayquaza,swsh4-138,TL,17.351,9.2975,-8.0535
+Holofoil Amazing Rare,Rayquaza,swsh4-138,TR,16.9375,9.2169,-7.7206
+Holofoil Amazing Rare,Rayquaza,swsh4-138,BL,18.9419,12.9895,-5.9524
+Holofoil Amazing Rare,Rayquaza,swsh4-138,BR,18.9428,13.0135,-5.9293
+Holofoil Amazing Rare,Reshiram,swsh45-17,idle,12.3662,8.3345,-4.0317
+Holofoil Amazing Rare,Reshiram,swsh45-17,center,13.922,10.3797,-3.5423
+Holofoil Amazing Rare,Reshiram,swsh45-17,left,15.2266,9.1572,-6.0694
+Holofoil Amazing Rare,Reshiram,swsh45-17,right,14.7584,9.0014,-5.757
+Holofoil Amazing Rare,Reshiram,swsh45-17,top,13.0875,7.3605,-5.727
+Holofoil Amazing Rare,Reshiram,swsh45-17,bottom,14.9269,11.3045,-3.6224
+Holofoil Amazing Rare,Reshiram,swsh45-17,TL,13.0794,7.8246,-5.2548
+Holofoil Amazing Rare,Reshiram,swsh45-17,TR,13.1528,8.0254,-5.1274
+Holofoil Amazing Rare,Reshiram,swsh45-17,BL,15.1823,11.0674,-4.1149
+Holofoil Amazing Rare,Reshiram,swsh45-17,BR,14.4836,10.6471,-3.8365
+Holofoil Amazing Rare,Yveltal,swsh45-46,idle,12.9213,6.6822,-6.2391
+Holofoil Amazing Rare,Yveltal,swsh45-46,center,12.9553,8.1995,-4.7558
+Holofoil Amazing Rare,Yveltal,swsh45-46,left,14.9659,8.1178,-6.8481
+Holofoil Amazing Rare,Yveltal,swsh45-46,right,13.7258,7.5244,-6.2014
+Holofoil Amazing Rare,Yveltal,swsh45-46,top,12.6862,6.8538,-5.8324
+Holofoil Amazing Rare,Yveltal,swsh45-46,bottom,14.8462,9.0097,-5.8365
+Holofoil Amazing Rare,Yveltal,swsh45-46,TL,13.698,7.3185,-6.3795
+Holofoil Amazing Rare,Yveltal,swsh45-46,TR,12.7662,7.0738,-5.6924
+Holofoil Amazing Rare,Yveltal,swsh45-46,BL,15.1438,8.8756,-6.2682
+Holofoil Amazing Rare,Yveltal,swsh45-46,BR,14.576,8.5446,-6.0314
+Holofoil Amazing Rare,Zacian,swsh4-82,idle,13.262,8.7323,-4.5297
+Holofoil Amazing Rare,Zacian,swsh4-82,center,16.167,11.7931,-4.3739
+Holofoil Amazing Rare,Zacian,swsh4-82,left,17.3401,10.7198,-6.6203
+Holofoil Amazing Rare,Zacian,swsh4-82,right,17.6262,10.8916,-6.7346
+Holofoil Amazing Rare,Zacian,swsh4-82,top,14.1309,8.2969,-5.834
+Holofoil Amazing Rare,Zacian,swsh4-82,bottom,18.1679,13.7864,-4.3815
+Holofoil Amazing Rare,Zacian,swsh4-82,TL,14.0186,8.4338,-5.5848
+Holofoil Amazing Rare,Zacian,swsh4-82,TR,14.4689,8.6591,-5.8098
+Holofoil Amazing Rare,Zacian,swsh4-82,BL,17.5288,12.987,-4.5418
+Holofoil Amazing Rare,Zacian,swsh4-82,BR,17.9584,13.1312,-4.8272
+Holofoil Amazing Rare,Zamazenta,swsh4-102,idle,13.1163,7.9994,-5.1169
+Holofoil Amazing Rare,Zamazenta,swsh4-102,center,14.9787,10.207,-4.7717
+Holofoil Amazing Rare,Zamazenta,swsh4-102,left,16.1283,9.1709,-6.9574
+Holofoil Amazing Rare,Zamazenta,swsh4-102,right,16.4196,9.3913,-7.0283
+Holofoil Amazing Rare,Zamazenta,swsh4-102,top,14.3629,7.9376,-6.4253
+Holofoil Amazing Rare,Zamazenta,swsh4-102,bottom,15.9779,11.0398,-4.9381
+Holofoil Amazing Rare,Zamazenta,swsh4-102,TL,14.3504,8.0396,-6.3108
+Holofoil Amazing Rare,Zamazenta,swsh4-102,TR,14.4846,8.1247,-6.3599
+Holofoil Amazing Rare,Zamazenta,swsh4-102,BL,15.6541,10.5097,-5.1444
+Holofoil Amazing Rare,Zamazenta,swsh4-102,BR,16.0131,10.6538,-5.3593
+Holofoil Rare,Articuno,pgo-24,idle,9.8064,3.184,-6.6224
+Holofoil Rare,Articuno,pgo-24,center,15.0578,9.4935,-5.5643
+Holofoil Rare,Articuno,pgo-24,left,14.8265,9.8679,-4.9586
+Holofoil Rare,Articuno,pgo-24,right,15.0964,10.2337,-4.8627
+Holofoil Rare,Articuno,pgo-24,top,16.6543,10.1432,-6.5111
+Holofoil Rare,Articuno,pgo-24,bottom,16.5889,8.6256,-7.9633
+Holofoil Rare,Articuno,pgo-24,TL,15.3468,10.2279,-5.1189
+Holofoil Rare,Articuno,pgo-24,TR,15.3406,10.3311,-5.0095
+Holofoil Rare,Articuno,pgo-24,BL,16.6947,9.1254,-7.5693
+Holofoil Rare,Articuno,pgo-24,BR,16.6117,9.1961,-7.4156
+Holofoil Rare,Boss's Orders,swsh9-132,idle,7.5373,2.3376,-5.1997
+Holofoil Rare,Boss's Orders,swsh9-132,center,10.8799,4.2834,-6.5965
+Holofoil Rare,Boss's Orders,swsh9-132,left,11.1556,5.3705,-5.7851
+Holofoil Rare,Boss's Orders,swsh9-132,right,10.7064,4.8718,-5.8346
+Holofoil Rare,Boss's Orders,swsh9-132,top,12.9214,5.1459,-7.7755
+Holofoil Rare,Boss's Orders,swsh9-132,bottom,10.1172,4.3868,-5.7304
+Holofoil Rare,Boss's Orders,swsh9-132,TL,12.4636,5.7837,-6.6799
+Holofoil Rare,Boss's Orders,swsh9-132,TR,11.5557,4.866,-6.6897
+Holofoil Rare,Boss's Orders,swsh9-132,BL,10.1807,4.1701,-6.0106
+Holofoil Rare,Boss's Orders,swsh9-132,BR,10.0323,4.1505,-5.8818
+Holofoil Rare,Gengar,swsh1-85,idle,6.7022,2.105,-4.5972
+Holofoil Rare,Gengar,swsh1-85,center,11.8008,5.9183,-5.8825
+Holofoil Rare,Gengar,swsh1-85,left,11.5847,5.942,-5.6427
+Holofoil Rare,Gengar,swsh1-85,right,11.8417,6.0531,-5.7886
+Holofoil Rare,Gengar,swsh1-85,top,13.5627,6.4616,-7.1011
+Holofoil Rare,Gengar,swsh1-85,bottom,13.1607,5.6971,-7.4636
+Holofoil Rare,Gengar,swsh1-85,TL,12.5414,6.8758,-5.6656
+Holofoil Rare,Gengar,swsh1-85,TR,12.253,6.4798,-5.7732
+Holofoil Rare,Gengar,swsh1-85,BL,12.5728,5.0866,-7.4862
+Holofoil Rare,Gengar,swsh1-85,BR,12.1597,5.017,-7.1427
+Holofoil Rare,Moltres,pgo-12,idle,7.7382,2.5175,-5.2207
+Holofoil Rare,Moltres,pgo-12,center,15.2508,10.2038,-5.047
+Holofoil Rare,Moltres,pgo-12,left,15.0146,10.8206,-4.194
+Holofoil Rare,Moltres,pgo-12,right,14.6276,10.8907,-3.7369
+Holofoil Rare,Moltres,pgo-12,top,16.8818,10.9308,-5.951
+Holofoil Rare,Moltres,pgo-12,bottom,15.6663,8.8127,-6.8536
+Holofoil Rare,Moltres,pgo-12,TL,15.9201,11.5123,-4.4078
+Holofoil Rare,Moltres,pgo-12,TR,15.3506,10.8784,-4.4722
+Holofoil Rare,Moltres,pgo-12,BL,15.8669,9.3841,-6.4828
+Holofoil Rare,Moltres,pgo-12,BR,15.6968,9.3523,-6.3445
+Holofoil Rare,Tyranitar,pgo-43,idle,12.3932,4.0173,-8.3759
+Holofoil Rare,Tyranitar,pgo-43,center,14.5263,5.5843,-8.942
+Holofoil Rare,Tyranitar,pgo-43,left,15.7177,6.0853,-9.6324
+Holofoil Rare,Tyranitar,pgo-43,right,14.9453,5.5541,-9.3912
+Holofoil Rare,Tyranitar,pgo-43,top,16.1765,6.341,-9.8355
+Holofoil Rare,Tyranitar,pgo-43,bottom,16.5746,6.0393,-10.5353
+Holofoil Rare,Tyranitar,pgo-43,TL,16.1517,6.8978,-9.2539
+Holofoil Rare,Tyranitar,pgo-43,TR,15.5099,6.073,-9.4369
+Holofoil Rare,Tyranitar,pgo-43,BL,16.3705,5.8285,-10.542
+Holofoil Rare,Tyranitar,pgo-43,BR,16.039,5.5963,-10.4427
+Holofoil Rare,Zapdos,pgo-29,idle,8.7832,2.9225,-5.8607
+Holofoil Rare,Zapdos,pgo-29,center,13.0382,7.3336,-5.7046
+Holofoil Rare,Zapdos,pgo-29,left,13.594,8.5208,-5.0732
+Holofoil Rare,Zapdos,pgo-29,right,12.963,7.7254,-5.2376
+Holofoil Rare,Zapdos,pgo-29,top,15.0232,7.8598,-7.1634
+Holofoil Rare,Zapdos,pgo-29,bottom,14.1279,7.2405,-6.8874
+Holofoil Rare,Zapdos,pgo-29,TL,14.1598,8.3679,-5.7919
+Holofoil Rare,Zapdos,pgo-29,TR,13.7117,7.8513,-5.8604
+Holofoil Rare,Zapdos,pgo-29,BL,13.8209,7.3042,-6.5167
+Holofoil Rare,Zapdos,pgo-29,BR,13.6925,7.1903,-6.5022
+Pokemon V,Dragonite V,pgo-49,idle,8.0142,2.2935,-5.7207
+Pokemon V,Dragonite V,pgo-49,center,12.8806,8.0451,-4.8355
+Pokemon V,Dragonite V,pgo-49,left,12.3665,8.2079,-4.1586
+Pokemon V,Dragonite V,pgo-49,right,12.3235,8.3158,-4.0077
+Pokemon V,Dragonite V,pgo-49,top,15.856,9.5344,-6.3216
+Pokemon V,Dragonite V,pgo-49,bottom,17.1752,10.4292,-6.746
+Pokemon V,Dragonite V,pgo-49,TL,14.0234,8.9307,-5.0927
+Pokemon V,Dragonite V,pgo-49,TR,14.0795,9.0608,-5.0187
+Pokemon V,Dragonite V,pgo-49,BL,14.6524,9.0561,-5.5963
+Pokemon V,Dragonite V,pgo-49,BR,14.4035,9.0901,-5.3134
+Pokemon V,Lugia V,swsh12-138,idle,11.0373,3.3775,-7.6598
+Pokemon V,Lugia V,swsh12-138,center,15.7768,9.3183,-6.4585
+Pokemon V,Lugia V,swsh12-138,left,15.6349,9.8324,-5.8025
+Pokemon V,Lugia V,swsh12-138,right,15.4114,9.9599,-5.4515
+Pokemon V,Lugia V,swsh12-138,top,17.7817,10.3279,-7.4538
+Pokemon V,Lugia V,swsh12-138,bottom,19.2422,11.533,-7.7092
+Pokemon V,Lugia V,swsh12-138,TL,16.014,9.8916,-6.1224
+Pokemon V,Lugia V,swsh12-138,TR,16.5787,10.2831,-6.2956
+Pokemon V,Lugia V,swsh12-138,BL,17.2989,10.5678,-6.7311
+Pokemon V,Lugia V,swsh12-138,BR,16.7509,10.1518,-6.5991
+Pokemon V,Rayquaza V,swsh7-110,idle,10.4802,3.0241,-7.4561
+Pokemon V,Rayquaza V,swsh7-110,center,14.5633,7.9812,-6.5821
+Pokemon V,Rayquaza V,swsh7-110,left,14.6948,9.0534,-5.6414
+Pokemon V,Rayquaza V,swsh7-110,right,14.7379,9.0381,-5.6998
+Pokemon V,Rayquaza V,swsh7-110,top,19.5382,10.9812,-8.557
+Pokemon V,Rayquaza V,swsh7-110,bottom,17.6955,9.6334,-8.0621
+Pokemon V,Rayquaza V,swsh7-110,TL,16.9497,10.156,-6.7937
+Pokemon V,Rayquaza V,swsh7-110,TR,17.3162,10.4126,-6.9036
+Pokemon V,Rayquaza V,swsh7-110,BL,16.0697,9.4075,-6.6622
+Pokemon V,Rayquaza V,swsh7-110,BR,15.4292,8.8499,-6.5793
+Pokemon V (Alternate Art),Celebi V,swsh8-245,idle,10.6535,3.0471,-7.6064
+Pokemon V (Alternate Art),Celebi V,swsh8-245,center,10.3429,4.264,-6.0789
+Pokemon V (Alternate Art),Celebi V,swsh8-245,left,14.2309,7.2161,-7.0148
+Pokemon V (Alternate Art),Celebi V,swsh8-245,right,13.3658,6.2154,-7.1504
+Pokemon V (Alternate Art),Celebi V,swsh8-245,top,13.5591,8.3977,-5.1614
+Pokemon V (Alternate Art),Celebi V,swsh8-245,bottom,12.0724,6.9186,-5.1538
+Pokemon V (Alternate Art),Celebi V,swsh8-245,TL,17.4175,11.1645,-6.253
+Pokemon V (Alternate Art),Celebi V,swsh8-245,TR,15.1219,8.7219,-6.4
+Pokemon V (Alternate Art),Celebi V,swsh8-245,BL,14.7647,8.7759,-5.9888
+Pokemon V (Alternate Art),Celebi V,swsh8-245,BR,13.9462,7.7029,-6.2433
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,idle,12.3894,3.6838,-8.7056
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,center,11.6969,4.6052,-7.0917
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,left,14.7037,6.8062,-7.8975
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,right,15.3418,7.3619,-7.9799
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,top,16.7522,10.4257,-6.3265
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,bottom,12.8398,6.8126,-6.0272
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,TL,18.3436,11.4232,-6.9204
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,TR,18.9908,11.8851,-7.1057
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,BL,14.442,7.7909,-6.6511
+Pokemon V (Alternate Art),Flareon V,swshp-SWSH179,BR,15.295,8.266,-7.029
+Pokemon V (Alternate Art),Giratina V,swsh11-186,idle,20.4841,6.4327,-14.0514
+Pokemon V (Alternate Art),Giratina V,swsh11-186,center,18.2143,6.7474,-11.4669
+Pokemon V (Alternate Art),Giratina V,swsh11-186,left,21.5626,9.0538,-12.5088
+Pokemon V (Alternate Art),Giratina V,swsh11-186,right,22.3233,9.908,-12.4153
+Pokemon V (Alternate Art),Giratina V,swsh11-186,top,22.5845,12.1842,-10.4003
+Pokemon V (Alternate Art),Giratina V,swsh11-186,bottom,20.3495,9.15,-11.1995
+Pokemon V (Alternate Art),Giratina V,swsh11-186,TL,24.8206,14.0415,-10.7791
+Pokemon V (Alternate Art),Giratina V,swsh11-186,TR,26.7043,15.7739,-10.9304
+Pokemon V (Alternate Art),Giratina V,swsh11-186,BL,22.5965,11.0755,-11.521
+Pokemon V (Alternate Art),Giratina V,swsh11-186,BR,23.1337,11.2398,-11.8939
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,idle,11.6078,3.3636,-8.2442
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,center,11.1834,4.3008,-6.8826
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,left,15.4556,7.4094,-8.0462
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,right,14.6687,6.9606,-7.7081
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,top,15.62,9.8757,-5.7443
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,bottom,13.1154,7.4472,-5.6682
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,TL,18.512,11.9462,-6.5658
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,TR,17.0832,10.8124,-6.2708
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,BL,15.799,9.1632,-6.6358
+Pokemon V (Alternate Art),Jolteon V,swshp-SWSH183,BR,15.2467,8.5986,-6.6481
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,idle,8.7943,2.6465,-6.1478
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,center,9.416,4.3695,-5.0465
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,left,13.1474,6.8885,-6.2589
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,right,13.9424,7.8745,-6.0679
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,top,15.0067,10.0767,-4.93
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,bottom,12.4011,7.6465,-4.7546
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,TL,15.9443,10.6322,-5.3121
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,TR,17.4144,12.3057,-5.1087
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,BL,14.2551,9.0148,-5.2403
+Pokemon V (Alternate Art),Origin Forme Dialga V,swsh10-177,BR,15.5198,9.9606,-5.5592
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,idle,9.8961,2.9294,-6.9667
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,center,10.0754,4.5294,-5.546
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,left,13.7561,7.3911,-6.365
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,right,13.5144,7.0463,-6.4681
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,top,13.4177,8.3158,-5.1019
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,bottom,12.8286,8.1611,-4.6675
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,TL,15.5001,10.0889,-5.4112
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,TR,14.6046,8.8709,-5.7337
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,BL,14.0827,8.6767,-5.406
+Pokemon V (Alternate Art),Vaporeon V,swshp-SWSH181,BR,14.758,9.1372,-5.6208
+Pokemon V (Full Art),Mew V,swsh8-250,idle,8.3282,2.4616,-5.8666
+Pokemon V (Full Art),Mew V,swsh8-250,center,8.3176,3.4218,-4.8958
+Pokemon V (Full Art),Mew V,swsh8-250,left,10.8796,4.8315,-6.0481
+Pokemon V (Full Art),Mew V,swsh8-250,right,11.1002,4.9508,-6.1494
+Pokemon V (Full Art),Mew V,swsh8-250,top,10.9545,6.0333,-4.9212
+Pokemon V (Full Art),Mew V,swsh8-250,bottom,9.9467,5.8319,-4.1148
+Pokemon V (Full Art),Mew V,swsh8-250,TL,12.7128,7.0869,-5.6259
+Pokemon V (Full Art),Mew V,swsh8-250,TR,12.659,7.175,-5.484
+Pokemon V (Full Art),Mew V,swsh8-250,BL,11.3865,6.5316,-4.8549
+Pokemon V (Full Art),Mew V,swsh8-250,BR,12.1103,7.0578,-5.0525
+Pokemon V (Full Art),Scizor V,swsh3-183,idle,7.6923,2.2393,-5.453
+Pokemon V (Full Art),Scizor V,swsh3-183,center,7.8147,3.2932,-4.5215
+Pokemon V (Full Art),Scizor V,swsh3-183,left,11.1166,5.4048,-5.7118
+Pokemon V (Full Art),Scizor V,swsh3-183,right,10.9111,5.039,-5.8721
+Pokemon V (Full Art),Scizor V,swsh3-183,top,11.4004,6.5474,-4.853
+Pokemon V (Full Art),Scizor V,swsh3-183,bottom,9.9507,5.7668,-4.1839
+Pokemon V (Full Art),Scizor V,swsh3-183,TL,13.0338,8.0419,-4.9919
+Pokemon V (Full Art),Scizor V,swsh3-183,TR,13.4959,8.1616,-5.3343
+Pokemon V (Full Art),Scizor V,swsh3-183,BL,11.0999,6.5305,-4.5694
+Pokemon V (Full Art),Scizor V,swsh3-183,BR,11.4274,6.6453,-4.7821
+Pokemon V (Full Art),Unown V,swsh12-176,idle,7.7279,2.3704,-5.3575
+Pokemon V (Full Art),Unown V,swsh12-176,center,7.7956,3.2982,-4.4974
+Pokemon V (Full Art),Unown V,swsh12-176,left,10.8791,5.1593,-5.7198
+Pokemon V (Full Art),Unown V,swsh12-176,right,10.8308,5.0349,-5.7959
+Pokemon V (Full Art),Unown V,swsh12-176,top,12.0372,7.5506,-4.4866
+Pokemon V (Full Art),Unown V,swsh12-176,bottom,8.9707,5.4178,-3.5529
+Pokemon V (Full Art),Unown V,swsh12-176,TL,13.6581,8.5492,-5.1089
+Pokemon V (Full Art),Unown V,swsh12-176,TR,13.7443,8.5929,-5.1514
+Pokemon V (Full Art),Unown V,swsh12-176,BL,10.5828,6.1708,-4.412
+Pokemon V (Full Art),Unown V,swsh12-176,BR,10.9493,6.3566,-4.5927
+Radiant Holofoil,Radiant Alakazam,swsh12-59,idle,9.221,3.0136,-6.2074
+Radiant Holofoil,Radiant Alakazam,swsh12-59,center,31.9539,7.2666,-24.6873
+Radiant Holofoil,Radiant Alakazam,swsh12-59,left,32.0722,6.9846,-25.0876
+Radiant Holofoil,Radiant Alakazam,swsh12-59,right,31.4619,6.8623,-24.5996
+Radiant Holofoil,Radiant Alakazam,swsh12-59,top,27.7307,6.6007,-21.13
+Radiant Holofoil,Radiant Alakazam,swsh12-59,bottom,28.0139,7.1888,-20.8251
+Radiant Holofoil,Radiant Alakazam,swsh12-59,TL,27.9908,6.8145,-21.1763
+Radiant Holofoil,Radiant Alakazam,swsh12-59,TR,27.2156,6.7236,-20.492
+Radiant Holofoil,Radiant Alakazam,swsh12-59,BL,29.1054,7.074,-22.0314
+Radiant Holofoil,Radiant Alakazam,swsh12-59,BR,28.6265,7.1225,-21.504
+Radiant Holofoil,Radiant Charizard,pgo-11,idle,8.7014,2.8866,-5.8148
+Radiant Holofoil,Radiant Charizard,pgo-11,center,36.0688,7.9414,-28.1274
+Radiant Holofoil,Radiant Charizard,pgo-11,left,35.9052,7.2469,-28.6583
+Radiant Holofoil,Radiant Charizard,pgo-11,right,35.7281,7.0505,-28.6776
+Radiant Holofoil,Radiant Charizard,pgo-11,top,30.7296,7.119,-23.6106
+Radiant Holofoil,Radiant Charizard,pgo-11,bottom,29.8299,6.5259,-23.304
+Radiant Holofoil,Radiant Charizard,pgo-11,TL,31.0961,7.5908,-23.5053
+Radiant Holofoil,Radiant Charizard,pgo-11,TR,31.052,7.3697,-23.6823
+Radiant Holofoil,Radiant Charizard,pgo-11,BL,30.8277,6.8404,-23.9873
+Radiant Holofoil,Radiant Charizard,pgo-11,BR,30.2774,7.0124,-23.265
+Radiant Holofoil,Radiant Jirachi,swsh12-120,idle,11.2585,3.6056,-7.6529
+Radiant Holofoil,Radiant Jirachi,swsh12-120,center,33.1625,6.3975,-26.765
+Radiant Holofoil,Radiant Jirachi,swsh12-120,left,31.4785,6.1644,-25.3141
+Radiant Holofoil,Radiant Jirachi,swsh12-120,right,31.4008,6.0313,-25.3695
+Radiant Holofoil,Radiant Jirachi,swsh12-120,top,28.0782,5.6274,-22.4508
+Radiant Holofoil,Radiant Jirachi,swsh12-120,bottom,27.0843,6.3894,-20.6949
+Radiant Holofoil,Radiant Jirachi,swsh12-120,TL,28.3008,5.9358,-22.365
+Radiant Holofoil,Radiant Jirachi,swsh12-120,TR,26.9823,5.8628,-21.1195
+Radiant Holofoil,Radiant Jirachi,swsh12-120,BL,29.2286,6.581,-22.6476
+Radiant Holofoil,Radiant Jirachi,swsh12-120,BR,27.6367,6.4338,-21.2029
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,idle,11.0018,3.3514,-7.6504
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,center,15.0263,4.1998,-10.8265
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,left,23.2172,5.4608,-17.7564
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,right,21.7017,5.1863,-16.5154
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,top,25.8039,5.227,-20.5769
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,bottom,22.4921,5.8752,-16.6169
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,TL,29.6374,5.3801,-24.2573
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,TR,29.7599,7.3796,-22.3803
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,BL,25.9015,7.2629,-18.6386
+Rainbow Rare,Alolan Vulpix VSTAR,swsh12-197,BR,25.1314,5.0526,-20.0788
+Rainbow Rare,Furisode Girl,swsh12-205,idle,6.1937,2.0241,-4.1696
+Rainbow Rare,Furisode Girl,swsh12-205,center,10.3098,2.9539,-7.3559
+Rainbow Rare,Furisode Girl,swsh12-205,left,20.0208,4.7173,-15.3035
+Rainbow Rare,Furisode Girl,swsh12-205,right,18.646,4.6409,-14.0051
+Rainbow Rare,Furisode Girl,swsh12-205,top,21.5542,4.5408,-17.0134
+Rainbow Rare,Furisode Girl,swsh12-205,bottom,19.2775,4.899,-14.3785
+Rainbow Rare,Furisode Girl,swsh12-205,TL,25.4571,4.6945,-20.7626
+Rainbow Rare,Furisode Girl,swsh12-205,TR,26.5327,6.4297,-20.103
+Rainbow Rare,Furisode Girl,swsh12-205,BL,23.2539,7.1332,-16.1207
+Rainbow Rare,Furisode Girl,swsh12-205,BR,23.0546,4.1758,-18.8788
+Rainbow Rare,Irida,swsh10-204,idle,6.2538,1.9507,-4.3031
+Rainbow Rare,Irida,swsh10-204,center,10.6643,3.0101,-7.6542
+Rainbow Rare,Irida,swsh10-204,left,20.6339,4.6767,-15.9572
+Rainbow Rare,Irida,swsh10-204,right,18.2982,4.7283,-13.5699
+Rainbow Rare,Irida,swsh10-204,top,21.5442,4.4061,-17.1381
+Rainbow Rare,Irida,swsh10-204,bottom,19.614,5.2951,-14.3189
+Rainbow Rare,Irida,swsh10-204,TL,25.0026,4.7019,-20.3007
+Rainbow Rare,Irida,swsh10-204,TR,26.5519,6.2452,-20.3067
+Rainbow Rare,Irida,swsh10-204,BL,23.896,7.1111,-16.7849
+Rainbow Rare,Irida,swsh10-204,BR,22.8982,4.5848,-18.3134
+Rainbow Rare,Mew VMAX,swsh8-268,idle,8.2534,2.5064,-5.747
+Rainbow Rare,Mew VMAX,swsh8-268,center,12.9548,3.6977,-9.2571
+Rainbow Rare,Mew VMAX,swsh8-268,left,22.511,5.6671,-16.8439
+Rainbow Rare,Mew VMAX,swsh8-268,right,20.2149,5.393,-14.8219
+Rainbow Rare,Mew VMAX,swsh8-268,top,23.6441,5.4233,-18.2208
+Rainbow Rare,Mew VMAX,swsh8-268,bottom,21.4184,5.9745,-15.4439
+Rainbow Rare,Mew VMAX,swsh8-268,TL,26.1457,5.4396,-20.7061
+Rainbow Rare,Mew VMAX,swsh8-268,TR,28.7998,7.2118,-21.588
+Rainbow Rare,Mew VMAX,swsh8-268,BL,25.7574,7.9219,-17.8355
+Rainbow Rare,Mew VMAX,swsh8-268,BR,25.2097,5.4069,-19.8028
+Rainbow Rare,Pikachu VMAX,swsh4-188,idle,6.5756,1.9961,-4.5795
+Rainbow Rare,Pikachu VMAX,swsh4-188,center,12.0004,2.8176,-9.1828
+Rainbow Rare,Pikachu VMAX,swsh4-188,left,20.3766,4.331,-16.0456
+Rainbow Rare,Pikachu VMAX,swsh4-188,right,19.6666,4.0696,-15.597
+Rainbow Rare,Pikachu VMAX,swsh4-188,top,22.2828,4.1357,-18.1471
+Rainbow Rare,Pikachu VMAX,swsh4-188,bottom,21.2077,4.5033,-16.7044
+Rainbow Rare,Pikachu VMAX,swsh4-188,TL,25.8011,4.2919,-21.5092
+Rainbow Rare,Pikachu VMAX,swsh4-188,TR,26.6347,6.0871,-20.5476
+Rainbow Rare,Pikachu VMAX,swsh4-188,BL,24.776,6.4818,-18.2942
+Rainbow Rare,Pikachu VMAX,swsh4-188,BR,24.6631,3.7016,-20.9615
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,idle,9.6269,3.0549,-6.572
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,center,14.4575,3.9436,-10.5139
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,left,22.7441,5.1802,-17.5639
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,right,21.1262,4.6889,-16.4373
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,top,26.1472,5.044,-21.1032
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,bottom,21.9816,5.345,-16.6366
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,TL,30.007,5.1783,-24.8287
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,TR,29.4264,7.15,-22.2764
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,BL,25.948,6.6122,-19.3358
+Rainbow Rare,Whimsicott VSTAR,swsh9-175,BR,24.4784,4.5539,-19.9245
+Reverse Holo non-rares,Bidoof,swsh9-120,idle,7.0914,2.4307,-4.6607
+Reverse Holo non-rares,Bidoof,swsh9-120,center,23.325,3.4387,-19.8863
+Reverse Holo non-rares,Bidoof,swsh9-120,left,18.6984,3.3847,-15.3137
+Reverse Holo non-rares,Bidoof,swsh9-120,right,19.6024,3.4644,-16.138
+Reverse Holo non-rares,Bidoof,swsh9-120,top,12.7352,3.7427,-8.9925
+Reverse Holo non-rares,Bidoof,swsh9-120,bottom,18.3608,3.2343,-15.1265
+Reverse Holo non-rares,Bidoof,swsh9-120,TL,14.5088,3.44,-11.0688
+Reverse Holo non-rares,Bidoof,swsh9-120,TR,13.7154,3.2973,-10.4181
+Reverse Holo non-rares,Bidoof,swsh9-120,BL,15.6188,2.9565,-12.6623
+Reverse Holo non-rares,Bidoof,swsh9-120,BR,16.3769,3.0852,-13.2917
+Reverse Holo non-rares,Dedenne,swsh12-85,idle,6.7258,2.2187,-4.5071
+Reverse Holo non-rares,Dedenne,swsh12-85,center,40.3061,4.6033,-35.7028
+Reverse Holo non-rares,Dedenne,swsh12-85,left,32.4201,5.2679,-27.1522
+Reverse Holo non-rares,Dedenne,swsh12-85,right,33.3334,4.5232,-28.8102
+Reverse Holo non-rares,Dedenne,swsh12-85,top,27.0443,7.0147,-20.0296
+Reverse Holo non-rares,Dedenne,swsh12-85,bottom,26.1209,5.5006,-20.6203
+Reverse Holo non-rares,Dedenne,swsh12-85,TL,26.2432,5.1573,-21.0859
+Reverse Holo non-rares,Dedenne,swsh12-85,TR,25.3859,4.9575,-20.4284
+Reverse Holo non-rares,Dedenne,swsh12-85,BL,21.8608,4.1771,-17.6837
+Reverse Holo non-rares,Dedenne,swsh12-85,BR,24.1142,4.2958,-19.8184
+Reverse Holo non-rares,Morpeko,swsh12-116,idle,10.9076,3.4724,-7.4352
+Reverse Holo non-rares,Morpeko,swsh12-116,center,28.9354,4.0808,-24.8546
+Reverse Holo non-rares,Morpeko,swsh12-116,left,25.1948,4.4537,-20.7411
+Reverse Holo non-rares,Morpeko,swsh12-116,right,26.051,4.0294,-22.0216
+Reverse Holo non-rares,Morpeko,swsh12-116,top,19.6139,4.3395,-15.2744
+Reverse Holo non-rares,Morpeko,swsh12-116,bottom,25.6629,5.6189,-20.044
+Reverse Holo non-rares,Morpeko,swsh12-116,TL,21.1048,4.0025,-17.1023
+Reverse Holo non-rares,Morpeko,swsh12-116,TR,18.6841,3.8444,-14.8397
+Reverse Holo non-rares,Morpeko,swsh12-116,BL,22.0098,4.942,-17.0678
+Reverse Holo non-rares,Morpeko,swsh12-116,BR,27.2868,4.9822,-22.3046
+Reverse Holo non-rares,Onix,swsh8-138,idle,7.2596,2.4594,-4.8002
+Reverse Holo non-rares,Onix,swsh8-138,center,35.49,4.1148,-31.3752
+Reverse Holo non-rares,Onix,swsh8-138,left,28.4614,4.4101,-24.0513
+Reverse Holo non-rares,Onix,swsh8-138,right,28.9149,3.9825,-24.9324
+Reverse Holo non-rares,Onix,swsh8-138,top,22.9586,5.749,-17.2096
+Reverse Holo non-rares,Onix,swsh8-138,bottom,24.8149,4.3095,-20.5054
+Reverse Holo non-rares,Onix,swsh8-138,TL,22.7226,4.6163,-18.1063
+Reverse Holo non-rares,Onix,swsh8-138,TR,21.8319,4.317,-17.5149
+Reverse Holo non-rares,Onix,swsh8-138,BL,20.8251,3.6443,-17.1808
+Reverse Holo non-rares,Onix,swsh8-138,BR,22.108,3.7231,-18.3849
+Reverse Holo non-rares,Pikachu,swsh12-49,idle,7.1612,2.2465,-4.9147
+Reverse Holo non-rares,Pikachu,swsh12-49,center,21.9359,3.1775,-18.7584
+Reverse Holo non-rares,Pikachu,swsh12-49,left,18.3182,3.2841,-15.0341
+Reverse Holo non-rares,Pikachu,swsh12-49,right,18.9723,3.2398,-15.7325
+Reverse Holo non-rares,Pikachu,swsh12-49,top,14.4587,3.3878,-11.0709
+Reverse Holo non-rares,Pikachu,swsh12-49,bottom,17.0032,3.0916,-13.9116
+Reverse Holo non-rares,Pikachu,swsh12-49,TL,15.0853,3.0765,-12.0088
+Reverse Holo non-rares,Pikachu,swsh12-49,TR,14.4866,3.0863,-11.4003
+Reverse Holo non-rares,Pikachu,swsh12-49,BL,15.5843,3.0039,-12.5804
+Reverse Holo non-rares,Pikachu,swsh12-49,BR,16.3007,2.9017,-13.399
+Reverse Holo non-rares,Poké Kid,swsh1-173,idle,6.8776,2.0652,-4.8124
+Reverse Holo non-rares,Poké Kid,swsh1-173,center,22.8696,3.1522,-19.7174
+Reverse Holo non-rares,Poké Kid,swsh1-173,left,18.6357,3.2346,-15.4011
+Reverse Holo non-rares,Poké Kid,swsh1-173,right,20.3698,3.2589,-17.1109
+Reverse Holo non-rares,Poké Kid,swsh1-173,top,13.687,3.5896,-10.0974
+Reverse Holo non-rares,Poké Kid,swsh1-173,bottom,16.2245,2.8997,-13.3248
+Reverse Holo non-rares,Poké Kid,swsh1-173,TL,14.322,2.9982,-11.3238
+Reverse Holo non-rares,Poké Kid,swsh1-173,TR,14.6742,3.2038,-11.4704
+Reverse Holo non-rares,Poké Kid,swsh1-173,BL,14.6927,2.6734,-12.0193
+Reverse Holo non-rares,Poké Kid,swsh1-173,BR,15.0314,2.6983,-12.3331
+Reverse Holo non-rares,PokéStop,pgo-69,idle,8.8789,2.7694,-6.1095
+Reverse Holo non-rares,PokéStop,pgo-69,center,25.4859,3.7053,-21.7806
+Reverse Holo non-rares,PokéStop,pgo-69,left,20.81,3.919,-16.891
+Reverse Holo non-rares,PokéStop,pgo-69,right,22.6919,3.9696,-18.7223
+Reverse Holo non-rares,PokéStop,pgo-69,top,15.7576,4.2592,-11.4984
+Reverse Holo non-rares,PokéStop,pgo-69,bottom,18.9775,3.6124,-15.3651
+Reverse Holo non-rares,PokéStop,pgo-69,TL,16.3843,3.7051,-12.6792
+Reverse Holo non-rares,PokéStop,pgo-69,TR,16.5186,3.7974,-12.7212
+Reverse Holo non-rares,PokéStop,pgo-69,BL,17.1485,3.4002,-13.7483
+Reverse Holo non-rares,PokéStop,pgo-69,BR,17.771,3.5251,-14.2459
+Reverse Holo non-rares,Togedemaru,swsh12-127,idle,9.1482,2.8254,-6.3228
+Reverse Holo non-rares,Togedemaru,swsh12-127,center,28.3073,4.4345,-23.8728
+Reverse Holo non-rares,Togedemaru,swsh12-127,left,23.3971,4.7583,-18.6388
+Reverse Holo non-rares,Togedemaru,swsh12-127,right,24.8424,4.5885,-20.2539
+Reverse Holo non-rares,Togedemaru,swsh12-127,top,17.0136,5.4363,-11.5773
+Reverse Holo non-rares,Togedemaru,swsh12-127,bottom,21.2446,4.7441,-16.5005
+Reverse Holo non-rares,Togedemaru,swsh12-127,TL,18.9859,4.7626,-14.2233
+Reverse Holo non-rares,Togedemaru,swsh12-127,TR,17.8807,4.3811,-13.4996
+Reverse Holo non-rares,Togedemaru,swsh12-127,BL,18.3979,3.9458,-14.4521
+Reverse Holo non-rares,Togedemaru,swsh12-127,BR,19.7395,4.1215,-15.618
+Reverse Holo non-rares,Ultra Ball,swsh9-150,idle,6.6513,2.0265,-4.6248
+Reverse Holo non-rares,Ultra Ball,swsh9-150,center,22.4249,3.1998,-19.2251
+Reverse Holo non-rares,Ultra Ball,swsh9-150,left,18.2776,3.2529,-15.0247
+Reverse Holo non-rares,Ultra Ball,swsh9-150,right,19.5495,3.3115,-16.238
+Reverse Holo non-rares,Ultra Ball,swsh9-150,top,12.946,3.6644,-9.2816
+Reverse Holo non-rares,Ultra Ball,swsh9-150,bottom,16.0693,2.8477,-13.2216
+Reverse Holo non-rares,Ultra Ball,swsh9-150,TL,14.0163,2.9442,-11.0721
+Reverse Holo non-rares,Ultra Ball,swsh9-150,TR,14.1298,3.1414,-10.9884
+Reverse Holo non-rares,Ultra Ball,swsh9-150,BL,14.7297,2.7286,-12.0011
+Reverse Holo non-rares,Ultra Ball,swsh9-150,BR,14.937,2.6651,-12.2719
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,idle,10.8284,3.2789,-7.5495
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,center,28.3077,4.3223,-23.9854
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,left,30.4118,5.0489,-25.3629
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,right,29.3154,5.048,-24.2674
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,top,28.8122,5.1705,-23.6417
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,bottom,29.5724,5.0431,-24.5293
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,TL,29.6911,5.4858,-24.2053
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,TR,28.6393,5.624,-23.0153
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,BL,31.0139,5.5603,-25.4536
+Secret Rare (Gold),Arceus VSTAR,swsh9-184,BR,29.9627,5.5111,-24.4516
+Secret Rare (Gold),Flaaffy,swsh8-280,idle,7.0262,2.1992,-4.827
+Secret Rare (Gold),Flaaffy,swsh8-280,center,23.3434,3.281,-20.0624
+Secret Rare (Gold),Flaaffy,swsh8-280,left,25.2013,4.1151,-21.0862
+Secret Rare (Gold),Flaaffy,swsh8-280,right,26.562,3.9129,-22.6491
+Secret Rare (Gold),Flaaffy,swsh8-280,top,25.1927,4.1921,-21.0006
+Secret Rare (Gold),Flaaffy,swsh8-280,bottom,27.1329,4.1977,-22.9352
+Secret Rare (Gold),Flaaffy,swsh8-280,TL,27.0093,4.5662,-22.4431
+Secret Rare (Gold),Flaaffy,swsh8-280,TR,26.6933,4.6169,-22.0764
+Secret Rare (Gold),Flaaffy,swsh8-280,BL,27.7212,4.6923,-23.0289
+Secret Rare (Gold),Flaaffy,swsh8-280,BR,28.0345,4.6027,-23.4318
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,idle,11.1441,3.2773,-7.8668
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,center,35.9418,8.9854,-26.9564
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,left,33.2756,10.2503,-23.0253
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,right,32.7248,10.8902,-21.8346
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,top,31.5875,10.7066,-20.8809
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,bottom,32.5071,11.1771,-21.33
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,TL,30.8278,11.0329,-19.7949
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,TR,31.6485,11.4138,-20.2347
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,BL,32.0518,11.2829,-20.7689
+Secret Rare (Gold),Mew VMAX,swsh11tg-TG30,BR,32.8398,12.1244,-20.7154
+Secret Rare (Gold),Path to the Peak,swsh10-213,idle,8.985,2.8936,-6.0914
+Secret Rare (Gold),Path to the Peak,swsh10-213,center,21.7489,3.5065,-18.2424
+Secret Rare (Gold),Path to the Peak,swsh10-213,left,23.0578,3.7443,-19.3135
+Secret Rare (Gold),Path to the Peak,swsh10-213,right,22.8017,3.7166,-19.0851
+Secret Rare (Gold),Path to the Peak,swsh10-213,top,23.0253,3.5982,-19.4271
+Secret Rare (Gold),Path to the Peak,swsh10-213,bottom,22.0877,3.6854,-18.4023
+Secret Rare (Gold),Path to the Peak,swsh10-213,TL,22.614,3.7658,-18.8482
+Secret Rare (Gold),Path to the Peak,swsh10-213,TR,22.6631,3.9008,-18.7623
+Secret Rare (Gold),Path to the Peak,swsh10-213,BL,22.4657,3.9715,-18.4942
+Secret Rare (Gold),Path to the Peak,swsh10-213,BR,22.5165,3.9816,-18.5349
+Secret Rare (Gold),Pikachu,swsh12pt5-160,idle,8.483,2.6268,-5.8562
+Secret Rare (Gold),Pikachu,swsh12pt5-160,center,26.9792,3.6937,-23.2855
+Secret Rare (Gold),Pikachu,swsh12pt5-160,left,27.6565,3.9687,-23.6878
+Secret Rare (Gold),Pikachu,swsh12pt5-160,right,28.1623,3.9464,-24.2159
+Secret Rare (Gold),Pikachu,swsh12pt5-160,top,28.6632,4.0521,-24.6111
+Secret Rare (Gold),Pikachu,swsh12pt5-160,bottom,28.5406,3.7623,-24.7783
+Secret Rare (Gold),Pikachu,swsh12pt5-160,TL,27.7902,4.2921,-23.4981
+Secret Rare (Gold),Pikachu,swsh12pt5-160,TR,27.1284,4.3033,-22.8251
+Secret Rare (Gold),Pikachu,swsh12pt5-160,BL,27.5567,4.1385,-23.4182
+Secret Rare (Gold),Pikachu,swsh12pt5-160,BR,27.9491,4.0716,-23.8775
+Secret Rare (Gold),Twin Energy,swsh2-209,idle,7.3637,2.1295,-5.2342
+Secret Rare (Gold),Twin Energy,swsh2-209,center,30.0483,3.1788,-26.8695
+Secret Rare (Gold),Twin Energy,swsh2-209,left,29.7822,3.7646,-26.0176
+Secret Rare (Gold),Twin Energy,swsh2-209,right,28.7575,3.4422,-25.3153
+Secret Rare (Gold),Twin Energy,swsh2-209,top,28.2998,3.7839,-24.5159
+Secret Rare (Gold),Twin Energy,swsh2-209,bottom,29.2015,3.7328,-25.4687
+Secret Rare (Gold),Twin Energy,swsh2-209,TL,27.9909,3.9997,-23.9912
+Secret Rare (Gold),Twin Energy,swsh2-209,TR,28.2743,3.9725,-24.3018
+Secret Rare (Gold),Twin Energy,swsh2-209,BL,28.3134,3.9473,-24.3661
+Secret Rare (Gold),Twin Energy,swsh2-209,BR,30.0783,3.9605,-26.1178
+Secret Rare (Gold),Ultra Ball,swsh9-186,idle,6.1161,1.776,-4.3401
+Secret Rare (Gold),Ultra Ball,swsh9-186,center,26.2096,3.2611,-22.9485
+Secret Rare (Gold),Ultra Ball,swsh9-186,left,27.7834,4.3273,-23.4561
+Secret Rare (Gold),Ultra Ball,swsh9-186,right,26.8748,4.0996,-22.7752
+Secret Rare (Gold),Ultra Ball,swsh9-186,top,25.7369,4.4524,-21.2845
+Secret Rare (Gold),Ultra Ball,swsh9-186,bottom,26.9728,4.099,-22.8738
+Secret Rare (Gold),Ultra Ball,swsh9-186,TL,27.4407,4.8212,-22.6195
+Secret Rare (Gold),Ultra Ball,swsh9-186,TR,27.0196,4.7681,-22.2515
+Secret Rare (Gold),Ultra Ball,swsh9-186,BL,28.8016,4.7015,-24.1001
+Secret Rare (Gold),Ultra Ball,swsh9-186,BR,28.8502,4.4438,-24.4064
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,idle,9.1895,2.6775,-6.512
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,center,19.909,13.491,-6.418
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,left,20.3545,12.8645,-7.49
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,right,18.8899,11.3998,-7.4901
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,top,19.0407,11.3194,-7.7213
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,bottom,20.2722,11.7099,-8.5623
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,TL,18.8023,11.0176,-7.7847
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,TR,19.3966,12.011,-7.3856
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,BL,20.479,12.8003,-7.6787
+Shiny Vault,Charizard VMAX,swsh45sv-SV107,BR,18.4318,11.0083,-7.4235
+Shiny Vault,Cinccino,swsh45sv-SV094,idle,8.6483,2.7966,-5.8517
+Shiny Vault,Cinccino,swsh45sv-SV094,center,11.3773,3.1593,-8.218
+Shiny Vault,Cinccino,swsh45sv-SV094,left,23.0209,4.1009,-18.92
+Shiny Vault,Cinccino,swsh45sv-SV094,right,22.4697,4.3828,-18.0869
+Shiny Vault,Cinccino,swsh45sv-SV094,top,21.6291,4.2613,-17.3678
+Shiny Vault,Cinccino,swsh45sv-SV094,bottom,19.6589,4.0516,-15.6073
+Shiny Vault,Cinccino,swsh45sv-SV094,TL,27.4539,5.4177,-22.0362
+Shiny Vault,Cinccino,swsh45sv-SV094,TR,26.8951,5.5606,-21.3345
+Shiny Vault,Cinccino,swsh45sv-SV094,BL,24.773,4.606,-20.167
+Shiny Vault,Cinccino,swsh45sv-SV094,BR,24.4292,4.5891,-19.8401
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,idle,7.6219,2.4533,-5.1686
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,center,10.3488,2.8978,-7.451
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,left,19.4844,4.0491,-15.4353
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,right,18.6223,4.0167,-14.6056
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,top,17.6141,4.3288,-13.2853
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,bottom,17.1658,3.7766,-13.3892
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,TL,22.5792,5.2627,-17.3165
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,TR,21.984,5.2319,-16.7521
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,BL,21.9112,4.3631,-17.5481
+Shiny Vault,Galarian Darumaka,swsh45sv-SV023,BR,21.5845,4.3297,-17.2548
+Shiny Vault,Koffing,swsh45sv-SV076,idle,9.0577,2.9588,-6.0989
+Shiny Vault,Koffing,swsh45sv-SV076,center,13.0645,3.4479,-9.6166
+Shiny Vault,Koffing,swsh45sv-SV076,left,18.5473,4.8837,-13.6636
+Shiny Vault,Koffing,swsh45sv-SV076,right,17.7027,5.0193,-12.6834
+Shiny Vault,Koffing,swsh45sv-SV076,top,15.3046,6.0518,-9.2528
+Shiny Vault,Koffing,swsh45sv-SV076,bottom,18.3612,4.1505,-14.2107
+Shiny Vault,Koffing,swsh45sv-SV076,TL,19.5933,7.3554,-12.2379
+Shiny Vault,Koffing,swsh45sv-SV076,TR,18.9606,7.9628,-10.9978
+Shiny Vault,Koffing,swsh45sv-SV076,BL,21.0415,4.8158,-16.2257
+Shiny Vault,Koffing,swsh45sv-SV076,BR,20.7093,4.9866,-15.7227
+Shiny Vault,Lapras V,swsh45sv-SV110,idle,8.2451,2.2132,-6.0319
+Shiny Vault,Lapras V,swsh45sv-SV110,center,11.768,2.8523,-8.9157
+Shiny Vault,Lapras V,swsh45sv-SV110,left,21.5876,6.8386,-14.749
+Shiny Vault,Lapras V,swsh45sv-SV110,right,21.3098,7.0144,-14.2954
+Shiny Vault,Lapras V,swsh45sv-SV110,top,21.0757,7.7043,-13.3714
+Shiny Vault,Lapras V,swsh45sv-SV110,bottom,23.7109,7.2771,-16.4338
+Shiny Vault,Lapras V,swsh45sv-SV110,TL,27.2423,10.4948,-16.7475
+Shiny Vault,Lapras V,swsh45sv-SV110,TR,26.0255,11.7787,-14.2468
+Shiny Vault,Lapras V,swsh45sv-SV110,BL,30.0304,9.6686,-20.3618
+Shiny Vault,Lapras V,swsh45sv-SV110,BR,29.8025,9.0609,-20.7416
+Shiny Vault,Minccino,swsh45sv-SV093,idle,7.4263,2.3959,-5.0304
+Shiny Vault,Minccino,swsh45sv-SV093,center,10.6139,2.7452,-7.8687
+Shiny Vault,Minccino,swsh45sv-SV093,left,22.2927,4.1326,-18.1601
+Shiny Vault,Minccino,swsh45sv-SV093,right,21.8248,4.5579,-17.2669
+Shiny Vault,Minccino,swsh45sv-SV093,top,21.1091,4.2546,-16.8545
+Shiny Vault,Minccino,swsh45sv-SV093,bottom,18.1359,3.7764,-14.3595
+Shiny Vault,Minccino,swsh45sv-SV093,TL,26.6463,5.3324,-21.3139
+Shiny Vault,Minccino,swsh45sv-SV093,TR,26.758,5.7063,-21.0517
+Shiny Vault,Minccino,swsh45sv-SV093,BL,23.6174,4.4607,-19.1567
+Shiny Vault,Minccino,swsh45sv-SV093,BR,23.5235,4.4249,-19.0986
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,idle,12.5303,3.8825,-8.6478
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,center,14.3354,6.0702,-8.2652
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,left,15.2507,7.3047,-7.946
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,right,15.2903,7.4447,-7.8456
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,top,19.6839,9.5942,-10.0897
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,bottom,18.8221,8.5673,-10.2548
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,TL,18.6746,9.7013,-8.9733
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,TR,18.7208,9.7955,-8.9253
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,BL,17.0848,8.0446,-9.0402
+Trainer Gallery (V),Mimikyu V,swsh9tg-TG16,BR,17.3189,8.371,-8.9479
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,idle,8.5155,2.4558,-6.0597
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,center,11.3867,5.3783,-6.0084
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,left,12.5008,6.3784,-6.1224
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,right,13.1046,7.0167,-6.0879
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,top,16.0103,8.6887,-7.3216
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,bottom,15.6432,7.7522,-7.891
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,TL,15.4331,8.2156,-7.2175
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,TR,16.0664,8.9557,-7.1107
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,BL,14.6596,7.4411,-7.2185
+Trainer Gallery (V),Pikachu V,swsh11tg-TG16,BR,14.9779,7.6112,-7.3667
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,idle,13.0413,4.0554,-8.9859
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,center,15.4854,6.841,-8.6444
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,left,16.2161,7.5619,-8.6542
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,right,16.2639,7.5419,-8.722
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,top,18.0798,8.1789,-9.9009
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,bottom,19.6095,9.1505,-10.459
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,TL,17.3431,8.0971,-9.246
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,TR,17.9256,8.2709,-9.6547
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,BL,18.2412,8.9209,-9.3203
+Trainer Gallery (V),Single Strike Urshifu V,swsh9tg-TG18,BR,18.5917,8.876,-9.7157
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,idle,10.9597,3.2805,-7.6792
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,center,11.0485,3.3812,-7.6673
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,left,15.7909,10.2399,-5.551
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,right,15.7413,9.872,-5.8693
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,top,16.767,9.1358,-7.6312
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,bottom,17.8925,9.7592,-8.1333
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,TL,18.5463,11.9916,-6.5547
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,TR,19.3479,13.2893,-6.0586
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,BL,18.7782,12.5301,-6.2481
+Trainer Gallery (VMax),Mimikyu VMAX,swsh9tg-TG17,BR,18.8489,12.9857,-5.8632
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,idle,9.3092,2.7383,-6.5709
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,center,9.3658,2.8131,-6.5527
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,left,14.9462,10.0546,-4.8916
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,right,14.791,9.7268,-5.0642
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,top,15.49,8.7378,-6.7522
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,bottom,16.4639,9.6019,-6.862
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,TL,17.407,11.7165,-5.6905
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,TR,16.9894,11.7373,-5.2521
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,BL,18.7421,13.1471,-5.595
+Trainer Gallery (VMax),Pikachu VMAX,swsh11tg-TG17,BR,18.1212,12.8533,-5.2679
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,idle,11.3193,3.4185,-7.9008
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,center,11.3737,3.4776,-7.8961
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,left,15.8484,10.0421,-5.8063
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,right,15.8057,10.1525,-5.6532
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,top,17.0207,8.9857,-8.035
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,bottom,18.0273,9.8855,-8.1418
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,TL,18.7336,11.8264,-6.9072
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,TR,18.5721,11.9929,-6.5792
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,BL,19.8887,13.5085,-6.3802
+Trainer Gallery (VMax),Single Strike Urshifu VMAX,swsh9tg-TG19,BR,18.9483,12.8898,-6.0585
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,idle,10.9091,3.5189,-7.3902
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,center,12.6406,4.5515,-8.0891
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,left,14.1263,4.8042,-9.3221
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,right,14.2258,5.1725,-9.0533
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,top,13.356,4.664,-8.692
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,bottom,15.3681,6.023,-9.3451
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,TL,13.6936,4.7542,-8.9394
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,TR,13.8598,5.2324,-8.6274
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,BL,16.048,6.4705,-9.5775
+Trainer Gallery Holofoil,Charizard,swsh11tg-TG03,BR,16.3003,6.9455,-9.3548
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,idle,10.7507,3.403,-7.3477
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,center,12.2991,4.5338,-7.7653
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,left,13.9776,6.3934,-7.5842
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,right,13.7778,6.2418,-7.536
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,top,12.874,5.3713,-7.5027
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,bottom,16.1402,8.7274,-7.4128
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,TL,12.8033,5.8314,-6.9719
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,TR,12.8755,5.6865,-7.189
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,BL,15.7966,8.6868,-7.1098
+Trainer Gallery Holofoil,Milotic,swsh12tg-TG02,BR,15.8299,8.3473,-7.4826
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,idle,10.0379,3.1403,-6.8976
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,center,12.2966,4.2398,-8.0568
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,left,13.7218,6.0321,-7.6897
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,right,14.7264,6.2562,-8.4702
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,top,16.3108,7.8348,-8.476
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,bottom,13.2393,5.6662,-7.5731
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,TL,15.5976,7.9848,-7.6128
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,TR,18.2986,9.7687,-8.5299
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,BL,13.3652,6.3552,-7.01
+Trainer Gallery Holofoil,Pikachu,swsh11tg-TG05,BR,13.986,5.9804,-8.0056
+Trainer Holo,Barry,swsh9-167,idle,7.9308,2.491,-5.4398
+Trainer Holo,Barry,swsh9-167,center,14.4497,4.3971,-10.0526
+Trainer Holo,Barry,swsh9-167,left,15.2462,5.1562,-10.09
+Trainer Holo,Barry,swsh9-167,right,15.3677,5.2022,-10.1655
+Trainer Holo,Barry,swsh9-167,top,13.4479,4.4762,-8.9717
+Trainer Holo,Barry,swsh9-167,bottom,16.0359,5.5938,-10.4421
+Trainer Holo,Barry,swsh9-167,TL,14.6156,5.7683,-8.8473
+Trainer Holo,Barry,swsh9-167,TR,13.9734,5.0712,-8.9022
+Trainer Holo,Barry,swsh9-167,BL,15.9779,6.067,-9.9109
+Trainer Holo,Barry,swsh9-167,BR,16.9495,6.4176,-10.5319
+Trainer Holo,Kabu,swsh11tg-TG26,idle,7.756,2.4316,-5.3244
+Trainer Holo,Kabu,swsh11tg-TG26,center,14.0378,3.9571,-10.0807
+Trainer Holo,Kabu,swsh11tg-TG26,left,13.9657,4.3103,-9.6554
+Trainer Holo,Kabu,swsh11tg-TG26,right,16.6859,4.8777,-11.8082
+Trainer Holo,Kabu,swsh11tg-TG26,top,14.2979,4.3673,-9.9306
+Trainer Holo,Kabu,swsh11tg-TG26,bottom,15.5693,4.5721,-10.9972
+Trainer Holo,Kabu,swsh11tg-TG26,TL,14.536,4.8997,-9.6363
+Trainer Holo,Kabu,swsh11tg-TG26,TR,15.6956,4.9964,-10.6992
+Trainer Holo,Kabu,swsh11tg-TG26,BL,14.8458,5.261,-9.5848
+Trainer Holo,Kabu,swsh11tg-TG26,BR,17.6793,5.7932,-11.8861
+Trainer Holo,Marnie,swsh1-200,idle,8.375,2.5283,-5.8467
+Trainer Holo,Marnie,swsh1-200,center,19.6242,5.4694,-14.1548
+Trainer Holo,Marnie,swsh1-200,left,21.0727,6.1654,-14.9073
+Trainer Holo,Marnie,swsh1-200,right,21.3125,6.852,-14.4605
+Trainer Holo,Marnie,swsh1-200,top,20.3662,5.8912,-14.475
+Trainer Holo,Marnie,swsh1-200,bottom,22.2017,6.5678,-15.6339
+Trainer Holo,Marnie,swsh1-200,TL,22.0681,7.0349,-15.0332
+Trainer Holo,Marnie,swsh1-200,TR,21.8207,7.2233,-14.5974
+Trainer Holo,Marnie,swsh1-200,BL,22.607,6.9049,-15.7021
+Trainer Holo,Marnie,swsh1-200,BR,23.0701,7.3293,-15.7408
+Trainer Holo,Nessa,swsh11tg-TG27,idle,8.753,2.5974,-6.1556
+Trainer Holo,Nessa,swsh11tg-TG27,center,18.3811,4.2176,-14.1635
+Trainer Holo,Nessa,swsh11tg-TG27,left,18.0397,4.9257,-13.114
+Trainer Holo,Nessa,swsh11tg-TG27,right,19.9645,4.9676,-14.9969
+Trainer Holo,Nessa,swsh11tg-TG27,top,17.8382,4.6413,-13.1969
+Trainer Holo,Nessa,swsh11tg-TG27,bottom,19.3312,5.1132,-14.218
+Trainer Holo,Nessa,swsh11tg-TG27,TL,17.3305,5.2141,-12.1164
+Trainer Holo,Nessa,swsh11tg-TG27,TR,18.3957,5.1308,-13.2649
+Trainer Holo,Nessa,swsh11tg-TG27,BL,18.412,5.581,-12.831
+Trainer Holo,Nessa,swsh11tg-TG27,BR,20.5047,5.3798,-15.1249
+Trainer Holo,Peonia,swsh6-196,idle,8.9481,2.6875,-6.2606
+Trainer Holo,Peonia,swsh6-196,center,16.4559,4.5275,-11.9284
+Trainer Holo,Peonia,swsh6-196,left,16.4981,5.0755,-11.4226
+Trainer Holo,Peonia,swsh6-196,right,17.1382,5.2589,-11.8793
+Trainer Holo,Peonia,swsh6-196,top,15.4712,4.6551,-10.8161
+Trainer Holo,Peonia,swsh6-196,bottom,17.2351,5.5905,-11.6446
+Trainer Holo,Peonia,swsh6-196,TL,15.7828,5.1293,-10.6535
+Trainer Holo,Peonia,swsh6-196,TR,15.6449,5.1926,-10.4523
+Trainer Holo,Peonia,swsh6-196,BL,16.9497,6.1568,-10.7929
+Trainer Holo,Peonia,swsh6-196,BR,18.1064,6.3798,-11.7266
+Trainer Holo,Professor Burnet,swsh12tg-TG26,idle,8.1899,2.4621,-5.7278
+Trainer Holo,Professor Burnet,swsh12tg-TG26,center,14.8622,4.7179,-10.1443
+Trainer Holo,Professor Burnet,swsh12tg-TG26,left,14.9218,5.5584,-9.3634
+Trainer Holo,Professor Burnet,swsh12tg-TG26,right,17.4759,6.2595,-11.2164
+Trainer Holo,Professor Burnet,swsh12tg-TG26,top,14.9819,5.5812,-9.4007
+Trainer Holo,Professor Burnet,swsh12tg-TG26,bottom,17.0091,6.6931,-10.316
+Trainer Holo,Professor Burnet,swsh12tg-TG26,TL,15.0618,6.3895,-8.6723
+Trainer Holo,Professor Burnet,swsh12tg-TG26,TR,16.7274,7.003,-9.7244
+Trainer Holo,Professor Burnet,swsh12tg-TG26,BL,16.7121,7.4068,-9.3053
+Trainer Holo,Professor Burnet,swsh12tg-TG26,BR,18.2333,7.795,-10.4383
+VMax,Ditto VMAX,swsh45-51,idle,7.9323,2.3512,-5.5811
+VMax,Ditto VMAX,swsh45-51,center,8.9961,3.9879,-5.0082
+VMax,Ditto VMAX,swsh45-51,left,13.4376,8.6009,-4.8367
+VMax,Ditto VMAX,swsh45-51,right,13.6777,8.716,-4.9617
+VMax,Ditto VMAX,swsh45-51,top,12.2195,8.0136,-4.2059
+VMax,Ditto VMAX,swsh45-51,bottom,13.1718,8.0808,-5.091
+VMax,Ditto VMAX,swsh45-51,TL,14.9999,10.3824,-4.6175
+VMax,Ditto VMAX,swsh45-51,TR,16.0143,11.0279,-4.9864
+VMax,Ditto VMAX,swsh45-51,BL,15.5162,9.9939,-5.5223
+VMax,Ditto VMAX,swsh45-51,BR,15.5425,9.918,-5.6245
+VMax,Gyarados VMAX,swsh7-29,idle,11.8116,3.4815,-8.3301
+VMax,Gyarados VMAX,swsh7-29,center,12.432,4.8461,-7.5859
+VMax,Gyarados VMAX,swsh7-29,left,16.0499,9.0538,-6.9961
+VMax,Gyarados VMAX,swsh7-29,right,16.7276,9.6588,-7.0688
+VMax,Gyarados VMAX,swsh7-29,top,14.3386,8.5606,-5.778
+VMax,Gyarados VMAX,swsh7-29,bottom,14.9828,8.2677,-6.7151
+VMax,Gyarados VMAX,swsh7-29,TL,16.6415,10.9104,-5.7311
+VMax,Gyarados VMAX,swsh7-29,TR,17.3031,11.0958,-6.2073
+VMax,Gyarados VMAX,swsh7-29,BL,17.5146,10.3506,-7.164
+VMax,Gyarados VMAX,swsh7-29,BR,17.4548,10.5149,-6.9399
+VMax,Kingler VMAX,swsh9-29,idle,12.1976,3.5238,-8.6738
+VMax,Kingler VMAX,swsh9-29,center,12.7209,4.7547,-7.9662
+VMax,Kingler VMAX,swsh9-29,left,16.343,8.9578,-7.3852
+VMax,Kingler VMAX,swsh9-29,right,16.0103,8.7361,-7.2742
+VMax,Kingler VMAX,swsh9-29,top,14.0119,7.8946,-6.1173
+VMax,Kingler VMAX,swsh9-29,bottom,15.219,8.2012,-7.0178
+VMax,Kingler VMAX,swsh9-29,TL,16.2815,9.7827,-6.4988
+VMax,Kingler VMAX,swsh9-29,TR,16.7809,10.5157,-6.2652
+VMax,Kingler VMAX,swsh9-29,BL,17.3129,9.9747,-7.3382
+VMax,Kingler VMAX,swsh9-29,BR,17.021,9.8817,-7.1393
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,idle,11.5757,3.3271,-8.2486
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,center,14.2951,4.1917,-10.1034
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,left,18.6527,8.9437,-9.709
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,right,19.6614,9.4086,-10.2528
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,top,18.7576,8.1003,-10.6573
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,bottom,19.7714,8.8333,-10.9381
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,TL,19.8214,9.6146,-10.2068
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,TR,20.4352,10.2391,-10.1961
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,BL,21.9262,11.4772,-10.449
+VMax (Alternate/Rainbow),Espeon VMAX,swsh8-270,BR,21.1241,10.5448,-10.5793
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,idle,10.8191,3.0448,-7.7743
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,center,13.9734,3.9106,-10.0628
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,left,18.73,9.0631,-9.6669
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,right,19.3709,9.6733,-9.6976
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,top,19.8151,8.7677,-11.0474
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,bottom,19.2725,8.8514,-10.4211
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,TL,21.1585,11.0351,-10.1234
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,TR,21.3822,11.2404,-10.1418
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,BL,21.1201,11.4275,-9.6926
+VMax (Alternate/Rainbow),Gengar VMAX,swsh8-271,BR,20.6688,10.9149,-9.7539
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,idle,12.2146,3.5367,-8.6779
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,center,13.8905,4.0019,-9.8886
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,left,18.3807,9.0154,-9.3653
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,right,19.4856,9.58,-9.9056
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,top,18.7692,8.407,-10.3622
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,bottom,19.9947,9.9547,-10.04
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,TL,20.8968,11.1434,-9.7534
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,TR,22.0439,12.0168,-10.0271
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,BL,23.6856,13.8603,-9.8253
+VMax (Alternate/Rainbow),Umbreon VMAX,swsh7-215,BR,24.731,14.3046,-10.4264
+VStar,Charizard VSTAR,swsh9-18,idle,10.4692,3.1427,-7.3265
+VStar,Charizard VSTAR,swsh9-18,center,10.4692,3.1427,-7.3265
+VStar,Charizard VSTAR,swsh9-18,left,13.1238,3.537,-9.5868
+VStar,Charizard VSTAR,swsh9-18,right,12.5277,3.3322,-9.1955
+VStar,Charizard VSTAR,swsh9-18,top,12.7386,3.862,-8.8766
+VStar,Charizard VSTAR,swsh9-18,bottom,13.089,3.6971,-9.3919
+VStar,Charizard VSTAR,swsh9-18,TL,14.6829,4.8184,-9.8645
+VStar,Charizard VSTAR,swsh9-18,TR,13.8813,4.5182,-9.3631
+VStar,Charizard VSTAR,swsh9-18,BL,14.688,4.8747,-9.8133
+VStar,Charizard VSTAR,swsh9-18,BR,14.6223,5.1233,-9.499
+VStar,Lucario VSTAR,swshp-SWSH214,idle,11.0788,3.2582,-7.8206
+VStar,Lucario VSTAR,swshp-SWSH214,center,11.0788,3.2582,-7.8206
+VStar,Lucario VSTAR,swshp-SWSH214,left,13.1966,3.8064,-9.3902
+VStar,Lucario VSTAR,swshp-SWSH214,right,13.0975,3.7332,-9.3643
+VStar,Lucario VSTAR,swshp-SWSH214,top,12.7547,3.9238,-8.8309
+VStar,Lucario VSTAR,swshp-SWSH214,bottom,13.3304,3.6972,-9.6332
+VStar,Lucario VSTAR,swshp-SWSH214,TL,14.6892,5.033,-9.6562
+VStar,Lucario VSTAR,swshp-SWSH214,TR,14.3556,5.4878,-8.8678
+VStar,Lucario VSTAR,swshp-SWSH214,BL,14.9064,4.9715,-9.9349
+VStar,Lucario VSTAR,swshp-SWSH214,BR,14.9311,5.3406,-9.5905
+VStar,Mewtwo VSTAR,pgo-31,idle,10.7948,3.1954,-7.5994
+VStar,Mewtwo VSTAR,pgo-31,center,10.7948,3.1954,-7.5994
+VStar,Mewtwo VSTAR,pgo-31,left,13.874,3.9971,-9.8769
+VStar,Mewtwo VSTAR,pgo-31,right,13.3881,3.8034,-9.5847
+VStar,Mewtwo VSTAR,pgo-31,top,13.2851,4.3101,-8.975
+VStar,Mewtwo VSTAR,pgo-31,bottom,13.6814,3.838,-9.8434
+VStar,Mewtwo VSTAR,pgo-31,TL,16.094,5.6791,-10.4149
+VStar,Mewtwo VSTAR,pgo-31,TR,15.1264,5.2427,-9.8837
+VStar,Mewtwo VSTAR,pgo-31,BL,15.7818,5.2233,-10.5585
+VStar,Mewtwo VSTAR,pgo-31,BR,16.1388,5.716,-10.4228

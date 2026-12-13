@@ -50,6 +50,7 @@ const HOLOFOIL_RARE_EFFECT: CardEffect = {
 
 const RADIANT_HOLO_EFFECT: CardEffect = {
   id: 'radiant-holo',
+  auxiliaryTextureUrls: ['img/glitter.png', 'img/trainerbg.png'],
   shaderCode: radiantHoloShaderCode,
 };
 
@@ -119,7 +120,7 @@ const V_MAX_EFFECT: CardEffect = {
 const SHINY_VAULT_EFFECT: CardEffect = {
   id: 'shiny-vault',
   shaderCode: shinyVaultShaderCode,
-  auxiliaryTextureUrls: ['img/glitter.png', 'img/illusion.png', 'img/grain.webp'],
+  auxiliaryTextureUrls: ['img/glitter.png', 'img/illusion.png'],
 };
 
 const REGISTRY: Record<string, CardEffect> = {

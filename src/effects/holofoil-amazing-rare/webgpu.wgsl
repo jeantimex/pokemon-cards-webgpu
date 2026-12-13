@@ -63,14 +63,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 // RGB to HSL conversion
 fn rgbToHsl(rgb: vec3f) -> vec3f {
     let maxC = max(max(rgb.r, rgb.g), rgb.b);
@@ -223,9 +215,7 @@ fn sunpillarGradient(uv: vec2f, backgroundX: f32, backgroundY: f32) -> vec3f {
 
 // Shine layer radial gradient (returns vec4 with alpha for proper blending)
 fn shineRadialGradient(uv: vec2f) -> vec4f {
-    let dist = distance(uv, uniforms.pointer);
-    let maxDist = farthestCornerDist(uniforms.pointer);
-    let t = clamp(dist / maxDist, 0.0, 1.0);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
 
     // hsla(150, 20%, 10%, 1) at 10% -> hsla(177, 22%, 80%, 0.1) at 50% -> hsla(0, 0%, 95%, 0.98) at 90%
     // The alpha 0.1 at 50% is crucial - it makes the middle zone nearly transparent
@@ -246,9 +236,7 @@ fn shineRadialGradient(uv: vec2f) -> vec4f {
 
 // Shine:before radial gradient
 fn shineBeforeRadialGradient(uv: vec2f) -> vec3f {
-    let dist = distance(uv, uniforms.pointer);
-    let maxDist = farthestCornerDist(uniforms.pointer);
-    let t = clamp(dist / maxDist, 0.0, 1.0);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
 
     // hsla(50, 20%, 90%, 0.95) at 10% -> rgba(181, 139, 164, 0.5) at 50% -> hsl(0, 0%, 0%) at 60%
     let color1 = vec3f(0.918, 0.902, 0.863); // hsl(50, 20%, 90%)
@@ -268,9 +256,7 @@ fn shineBeforeRadialGradient(uv: vec2f) -> vec3f {
 
 // Glare radial gradient (for masked cards)
 fn glareGradient(uv: vec2f) -> vec4f {
-    let dist = distance(uv, uniforms.pointer);
-    let maxDist = farthestCornerDist(uniforms.pointer);
-    let t = clamp(dist / maxDist, 0.0, 1.0);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
 
     // hsla(50, 20%, 90%, 0.45) at 0% -> hsla(150, 20%, 30%, 0.45) at 45% -> hsla(0, 0%, 0%, 0.9) at 120%
     let color1 = vec3f(0.918, 0.902, 0.863); // hsl(50, 20%, 90%)
@@ -288,9 +274,7 @@ fn glareGradient(uv: vec2f) -> vec4f {
 
 // Glare:after radial gradient (masked)
 fn glareAfterGradient(uv: vec2f) -> vec4f {
-    let dist = distance(uv, uniforms.pointer);
-    let maxDist = farthestCornerDist(uniforms.pointer);
-    let t = clamp(dist / maxDist, 0.0, 1.0);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
 
     // hsla(50, 20%, 90%, 0.75) at 0% -> hsla(150, 20%, 30%, 0.65) at 45% -> hsla(0, 0%, 0%, 1) at 90%
     let color1 = vec3f(0.918, 0.902, 0.863);
@@ -332,9 +316,9 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let foilColor = textureSampleLevel(foilTexture, linearSampler, cardUV, 0.0).rgb;
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let foilColor = sampleCover(foilTexture, cardUV).rgb;
+    let maskColor = sampleCover(maskTexture, cardUV);
     let foilMask = maskColor.a;
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
 

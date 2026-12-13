@@ -64,37 +64,12 @@ fn getCardSize() -> vec2f {
 }
 
 // CSS: radial-gradient(farthest-corner circle at pointer, white 10%, white 20%, black 90%)
-fn farthestCornerDist(uv: vec2f, p: vec2f) -> f32 {
-    let d0 = distance(uv, vec2f(0.0, 0.0));
-    let d1 = distance(uv, vec2f(1.0, 0.0));
-    let d2 = distance(uv, vec2f(0.0, 1.0));
-    let d3 = distance(uv, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 fn glareLayer(uv: vec2f) -> vec4f {
-    let dist = distance(uv, uniforms.pointer);
-    let maxDist = farthestCornerDist(uv, uniforms.pointer);
-    let t = clamp(dist / maxDist, 0.0, 1.0);
-
-    var color: vec3f;
-    var alpha: f32;
-    if (t < 0.1) {
-        color = vec3f(1.0);
-        alpha = 0.8;
-    } else if (t < 0.2) {
-        color = vec3f(1.0);
-        alpha = mix(0.8, 0.65, (t - 0.1) / 0.1);
-    } else if (t < 0.9) {
-        let s = (t - 0.2) / 0.7;
-        color = mix(vec3f(1.0), vec3f(0.0), s);
-        alpha = mix(0.65, 0.5, s);
-    } else {
-        color = vec3f(0.0);
-        alpha = 0.5;
-    }
-
-    return vec4f(color, alpha * uniforms.opacity);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
+    let white = vec4f(1, 1, 1, 0.65);
+    let inner = gradientMix(vec4f(1, 1, 1, 0.8), white, clamp((t - 0.1) / 0.1, 0.0, 1.0));
+    let glare = gradientMix(inner, vec4f(0, 0, 0, 0.5), clamp((t - 0.2) / 0.7, 0.0, 1.0));
+    return vec4f(glare.rgb, glare.a * uniforms.opacity);
 }
 
 // CSS: mix-blend-mode: overlay
@@ -129,7 +104,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
 
     var cardRgb = textureColor.rgb;

@@ -7,7 +7,11 @@ struct Uniforms {
     perspective: f32,
     opacity: f32,
     foilBrightness: f32,
-    _pad1: f32,
+    patternScaleX: f32,
+    patternScaleY: f32,
+    cosmosOffsetX: f32,
+    cosmosOffsetY: f32,
+    clipMode: f32,
 };
 
 @group(0) @binding(0) var<uniform> uniforms: Uniforms;
@@ -62,18 +66,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
-fn luminance(c: vec3f) -> f32 {
-    return dot(c, vec3f(0.299, 0.587, 0.114));
-}
-
 fn adjustBrightnessContrast(color: vec3f, brightness: f32, contrast: f32) -> vec3f {
     return clamp((color * brightness - vec3f(0.5)) * contrast + vec3f(0.5), vec3f(0.0), vec3f(1.0));
 }
@@ -112,8 +104,7 @@ fn colorDodgeBlend(base: vec3f, blend: vec3f) -> vec3f {
 
 fn radialReversePattern(uv: vec2f) -> vec3f {
     let backgroundUv = ((uv - vec2f(0.5)) / 1.2) + vec2f(0.5);
-    let dist = distance(backgroundUv, uniforms.pointer);
-    let t = dist / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(backgroundUv, uniforms.pointer);
     let whiteToBlack = 1.0 - clamp((t - 0.05) / 0.45, 0.0, 1.0);
     let blackToWhite = clamp((t - 0.5) / 0.3, 0.0, 1.0);
     return vec3f(max(whiteToBlack, blackToWhite));
@@ -121,40 +112,45 @@ fn radialReversePattern(uv: vec2f) -> vec3f {
 
 fn diagonalPattern(uv: vec2f) -> vec3f {
     let backgroundUv = (uv + uniforms.pointer) * 0.5;
-    let axis = dot(backgroundUv - vec2f(0.5), normalize(vec2f(-1.0, -1.0))) + 0.5;
+    let axis = 1.0 - dot(backgroundUv, vec2f(0.718, 1.0)) / 1.718;
     let blackToWhite = clamp((axis - 0.15) / 0.35, 0.0, 1.0);
     let whiteToBlack = 1.0 - clamp((axis - 0.5) / 0.35, 0.0, 1.0);
     let band = blackToWhite * whiteToBlack;
     return vec3f(band);
 }
 
-fn glareLayer(uv: vec2f) -> vec4f {
-    let dist = distance(uv, uniforms.pointer);
-    let d0 = distance(uv, vec2f(0.0, 0.0));
-    let d1 = distance(uv, vec2f(1.0, 0.0));
-    let d2 = distance(uv, vec2f(0.0, 1.0));
-    let d3 = distance(uv, vec2f(1.0, 1.0));
-    let maxDist = max(max(d0, d1), max(d2, d3));
-    let t = clamp(dist / maxDist, 0.0, 1.0);
+fn linearStep(a: f32, b: f32, x: f32) -> f32 {
+    return clamp((x - a) / (b - a), 0.0, 1.0);
+}
 
-    var color: vec3f;
-    var alpha: f32;
-    if (t < 0.1) {
-        color = vec3f(1.0);
-        alpha = 0.8;
-    } else if (t < 0.2) {
-        color = vec3f(1.0);
-        alpha = mix(0.8, 0.65, (t - 0.1) / 0.1);
-    } else if (t < 0.9) {
-        let s = (t - 0.2) / 0.7;
-        color = mix(vec3f(1.0), vec3f(0.0), s);
-        alpha = mix(0.65, 0.5, s);
-    } else {
-        color = vec3f(0.0);
-        alpha = 0.5;
+fn artworkClip(uv: vec2f) -> f32 {
+    if (uniforms.clipMode < 0.5) {
+        return select(0.0, 1.0, uv.x >= 0.08 && uv.x <= 0.92 && uv.y >= 0.0985 && uv.y <= 0.4715);
     }
+    if (uniforms.clipMode < 1.5) {
+        let base = uv.x >= 0.08 && uv.x <= 0.92 && uv.y >= 0.16 && uv.y <= 0.4715;
+        let topLeft = uv.x >= 0.12 && uv.x < 0.17 && uv.y >= mix(0.16, 0.12, linearStep(0.12, 0.17, uv.x)) && uv.y <= 0.4715;
+        let topMid = uv.x >= 0.17 && uv.x < 0.54 && uv.y >= 0.12 && uv.y <= 0.4715;
+        let topRight = uv.x >= 0.54 && uv.x < 0.57 && uv.y >= mix(0.12, 0.0985, linearStep(0.54, 0.57, uv.x)) && uv.y <= 0.4715;
+        let right = uv.x >= 0.57 && uv.x <= 0.915 && uv.y >= 0.0985 && uv.y <= 0.4715;
+        return select(0.0, 1.0, base || topLeft || topMid || topRight || right);
+    }
+    return select(0.0, 1.0, uv.x >= 0.085 && uv.x <= 0.915 && uv.y >= 0.145 && uv.y <= 0.518);
+}
 
-    return vec4f(color, alpha * uniforms.opacity * 0.72);
+fn glareLayer(uv: vec2f) -> vec4f {
+    let t = circleRadiusFraction(uv, uniforms.pointer);
+    let white = vec4f(1, 1, 1, 0.5);
+    let inner = gradientMix(vec4f(1, 1, 1, 0.8), white, linearStep(0.1, 0.2, t));
+    let base = gradientMix(inner, vec4f(0, 0, 0, 0.75), linearStep(0.2, 0.9, t));
+
+    // The artwork glare is composited inside the filtered parent.
+    let highlight = gradientMix(vec4f(1), white, linearStep(0.1, 0.2, t));
+    let artwork = gradientMix(highlight, vec4f(0, 0, 0, 0.5), linearStep(0.2, 1.2, t));
+    let a = artwork.a * artworkClip(uv) * uniforms.opacity;
+    let alpha = a + base.a * (1.0 - a);
+    let rgb = mix(base.rgb, adjustBrightnessContrast(artwork.rgb, 1.0, 1.5), a / alpha);
+    return vec4f(adjustBrightnessContrast(rgb, 0.7, 1.5), alpha * uniforms.opacity);
 }
 
 @fragment
@@ -180,13 +176,13 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let foilColor = textureSampleLevel(foilTexture, linearSampler, cardUV, 0.0).rgb;
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let foilColor = sampleCover(foilTexture, cardUV).rgb;
+    let maskColor = sampleCover(maskTexture, cardUV);
     let foilMask = maskColor.a;
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
 
-    let pointerCenter = length(uniforms.pointer - vec2f(0.5)) / 0.70710678;
+    let pointerCenter = length(uniforms.pointer - vec2f(0.5)) * 2.0;
     let reverseOpacity = clamp((1.5 * uniforms.opacity) - pointerCenter, 0.0, 1.0);
 
     var shine = foilColor;

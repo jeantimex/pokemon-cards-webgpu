@@ -1,7 +1,6 @@
 import { GUI } from 'lil-gui';
 import type { Card } from '../types';
 import type { CardLibrary } from '../effects/library';
-import type { WebGpuCardRenderer } from '../rendering/webgpu-card-renderer';
 
 interface CardLibraryGuiOptions {
   cardLibrary: CardLibrary;
@@ -10,7 +9,6 @@ interface CardLibraryGuiOptions {
   initialCardId: string;
   onCardChange: (card: Card, categoryName: string) => Promise<void> | void;
   onSelectionChange?: (card: Card, categoryName: string) => void;
-  webgpuRenderer?: WebGpuCardRenderer;
 }
 
 export function setupCardLibraryGui({
@@ -20,21 +18,9 @@ export function setupCardLibraryGui({
   initialCardId,
   onCardChange,
   onSelectionChange,
-  webgpuRenderer,
 }: CardLibraryGuiOptions) {
   const gui = new GUI({ title: 'Card Library' });
   gui.close();
-
-  const radiantParams = {
-    patternWidth: 0.2,
-    patternHeight: 0.4,
-  };
-
-  function updateRadiantPattern(categoryName: string) {
-    if (categoryName === 'Radiant Holofoil') {
-      webgpuRenderer?.setPatternParams(radiantParams.patternWidth, radiantParams.patternHeight);
-    }
-  }
 
   const guiState = {
     category: cardLibrary.categoryNames.includes(initialCategory)
@@ -56,7 +42,6 @@ export function setupCardLibraryGui({
     descEl.textContent = cardLibrary.descriptions[categoryName];
     cardDropdown.options(getCardMap(categoryName));
     cardDropdown.updateDisplay();
-    updateRadiantPattern(categoryName);
     onSelectionChange?.(card, categoryName);
     await onCardChange(card, categoryName);
   };

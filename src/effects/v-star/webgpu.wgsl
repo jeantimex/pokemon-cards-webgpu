@@ -71,14 +71,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 fn linearStep(edge0: f32, edge1: f32, x: f32) -> f32 {
     return clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
 }
@@ -246,7 +238,7 @@ fn diagonalStripeColor(layerUv: vec2f, box: vec2f) -> vec3f {
 }
 
 fn shineRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     var alpha: f32;
     if (t < 0.12) {
         alpha = 0.1;
@@ -282,7 +274,7 @@ fn compositeBackgroundLayer(bottom: vec4f, top: vec4f, mode: i32) -> vec4f {
 // texture tiled at 18% x 15% with exclusion.
 fn sampleFoilOrAncient(uv: vec2f) -> vec4f {
     if (uniforms.hasMask > 0.5) {
-        return textureSampleLevel(foilTexture, linearSampler, uv, 0.0);
+        return sampleCover(foilTexture, uv);
     }
     return textureSampleLevel(ancientTexture, linearSampler, fract(uv / vec2f(0.18, 0.15)), 0.0);
 }
@@ -313,7 +305,7 @@ fn shineLayer(uv: vec2f, afterLayer: bool) -> vec3f {
 
 // :before — pastel radial, hard-light at 0.8 opacity, painted above :after.
 fn beforeRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = vec4f(0.786, 0.809, 0.814, 0.75);
     let mid = vec4f(0.488, 0.465, 0.535, 0.25);
     let dark = vec4f(0.535, 0.465, 0.523, 1.0);
@@ -343,7 +335,7 @@ fn combinedShine(uv: vec2f) -> vec3f {
 
 // VStar glare: hard-light radial, opacity scales with pointer-from-center.
 fn glareGradient(uv: vec2f) -> vec3f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = vec3f(0.810, 0.945, 0.990);
     let mid = vec3f(0.612, 0.588, 0.612);
     let dark = vec3f(0.150, 0.150, 0.150);
@@ -375,15 +367,15 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
     let hasMask = uniforms.hasMask > 0.5;
     let pfc = pointerFromCenter();
 
     // VStar mask = etch mask ADDED to a radial (0 at pointer -> 0.5 at 120%),
     // so the shine shows softly everywhere and fully in the etched areas.
-    let radialT = distance(cardUV, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let radialT = circleRadiusFraction(cardUV, uniforms.pointer);
     let radialMask = 0.5 * linearStep(0.0, 1.2, radialT);
     let foilMask = select(1.0, min(maskColor.a + radialMask, 1.0), hasMask);
 

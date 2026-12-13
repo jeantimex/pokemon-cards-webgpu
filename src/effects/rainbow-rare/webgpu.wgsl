@@ -71,14 +71,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 fn backgroundSampleUv(uv: vec2f, size: vec2f, pos: vec2f) -> vec2f {
     let origin = (vec2f(1.0) - size) * pos;
     return (uv - origin) / size;
@@ -96,14 +88,14 @@ fn cssLinearGradientT(layerUv: vec2f, angleDeg: f32, box: vec2f) -> f32 {
 // Rainbow colors from CSS
 fn getRainbowColor(index: i32) -> vec3f {
     switch(index % 7) {
-        case 0: { return vec3f(0.576, 0.200, 0.200); } // hsl(0, 57%, 37%) - Red
-        case 1: { return vec3f(0.597, 0.424, 0.183); } // hsl(40, 53%, 39%) - Orange
+        case 0: { return vec3f(0.581, 0.159, 0.159); } // hsl(0, 57%, 37%) - Red
+        case 1: { return vec3f(0.597, 0.459, 0.183); } // hsl(40, 53%, 39%) - Orange
         case 2: { return vec3f(0.350, 0.560, 0.140); } // hsl(90, 60%, 35%) - Green
         case 3: { return vec3f(0.140, 0.560, 0.560); } // hsl(180, 60%, 35%) - Cyan
         case 4: { return vec3f(0.140, 0.560, 0.560); } // hsl(180, 60%, 35%) - Cyan
-        case 5: { return vec3f(0.218, 0.350, 0.612); } // hsl(210, 57%, 39%) - Blue
-        case 6: { return vec3f(0.345, 0.140, 0.480); } // hsl(280, 55%, 31%) - Purple
-        default: { return vec3f(0.576, 0.200, 0.200); }
+        case 5: { return vec3f(0.168, 0.390, 0.612); } // hsl(210, 57%, 39%) - Blue
+        case 6: { return vec3f(0.367, 0.140, 0.480); } // hsl(280, 55%, 31%) - Purple
+        default: { return vec3f(0.581, 0.159, 0.159); }
     }
 }
 
@@ -122,7 +114,7 @@ fn diagonalGradient(uv: vec2f, position: vec2f) -> vec3f {
     let size = vec2f(2.0);
     let layerUv = backgroundSampleUv(uv, size, position);
     let t = clamp(cssLinearGradientT(layerUv, -45.0, vec2f(0.718, 1.0) * size), 0.0, 1.0);
-    let color1 = vec3f(0.576, 0.200, 0.200); // Red
+    let color1 = vec3f(0.581, 0.159, 0.159); // Red
     let color5 = vec3f(0.140, 0.560, 0.560); // Cyan
 
     return mix(color1, color5, t);
@@ -130,52 +122,15 @@ fn diagonalGradient(uv: vec2f, position: vec2f) -> vec3f {
 
 // Blend modes
 fn luminosityBlend(base: vec3f, blend: vec3f) -> vec3f {
-    let baseHsl = rgb2hsl(base);
-    let blendHsl = rgb2hsl(blend);
-    return hsl2rgb(vec3f(baseHsl.x, baseHsl.y, blendHsl.z));
-}
-
-fn rgb2hsl(c: vec3f) -> vec3f {
-    let maxC = max(max(c.r, c.g), c.b);
-    let minC = min(min(c.r, c.g), c.b);
-    let l = (maxC + minC) * 0.5;
-    if (maxC == minC) {
-        return vec3f(0.0, 0.0, l);
-    }
-    let d = maxC - minC;
-    let s = select(d / (2.0 - maxC - minC), d / (maxC + minC), l > 0.5);
-    var h: f32;
-    if (maxC == c.r) {
-        h = (c.g - c.b) / d + select(0.0, 6.0, c.g < c.b);
-    } else if (maxC == c.g) {
-        h = (c.b - c.r) / d + 2.0;
-    } else {
-        h = (c.r - c.g) / d + 4.0;
-    }
-    return vec3f(h / 6.0, s, l);
-}
-
-fn hue2rgb(p: f32, q: f32, t: f32) -> f32 {
-    var tt = t;
-    if (tt < 0.0) { tt += 1.0; }
-    if (tt > 1.0) { tt -= 1.0; }
-    if (tt < 1.0 / 6.0) { return p + (q - p) * 6.0 * tt; }
-    if (tt < 1.0 / 2.0) { return q; }
-    if (tt < 2.0 / 3.0) { return p + (q - p) * (2.0 / 3.0 - tt) * 6.0; }
-    return p;
-}
-
-fn hsl2rgb(hsl: vec3f) -> vec3f {
-    if (hsl.y == 0.0) {
-        return vec3f(hsl.z);
-    }
-    let q = select(hsl.z + hsl.y - hsl.z * hsl.y, hsl.z * (1.0 + hsl.y), hsl.z < 0.5);
-    let p = 2.0 * hsl.z - q;
-    return vec3f(
-        hue2rgb(p, q, hsl.x + 1.0 / 3.0),
-        hue2rgb(p, q, hsl.x),
-        hue2rgb(p, q, hsl.x - 1.0 / 3.0)
-    );
+    // CSS SetLum and ClipColor preserve hue when a channel goes out of gamut.
+    let weights = vec3f(0.30, 0.59, 0.11);
+    let lum = dot(blend, weights);
+    let c = base + (lum - dot(base, weights));
+    let low = min(c.r, min(c.g, c.b));
+    let high = max(c.r, max(c.g, c.b));
+    if (low < 0.0) { return lum + (c - lum) * lum / (lum - low); }
+    if (high > 1.0) { return lum + (c - lum) * (1.0-lum) / (high-lum); }
+    return c;
 }
 
 fn softLightChannel(base: f32, blend: f32) -> f32 {
@@ -197,14 +152,6 @@ fn softLightBlend(base: vec3f, blend: vec3f) -> vec3f {
 
 fn colorDodgeBlend(base: vec3f, blend: vec3f) -> vec3f {
     return min(base / max(vec3f(1.0) - blend, vec3f(0.0001)), vec3f(1.0));
-}
-
-fn tonedColorDodge(base: vec3f, blend: vec3f, strength: f32) -> vec3f {
-    return mix(base, colorDodgeBlend(base, blend), strength);
-}
-
-fn differenceBlend(base: vec3f, blend: vec3f) -> vec3f {
-    return abs(base - blend);
 }
 
 fn darkenBlend(base: vec3f, blend: vec3f) -> vec3f {
@@ -229,29 +176,12 @@ fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> v
 
 // Glare radial gradient
 fn glareGradient(uv: vec2f) -> vec4f {
-    let dist = distance(uv, uniforms.pointer);
-    let maxDist = farthestCornerDist(uniforms.pointer);
-    let t = clamp(dist / maxDist, 0.0, 1.0);
-
-    // hsl(0, 0%, 80%) -> hsla(187, 10%, 85%, 0.25) at 30% -> hsl(197, 6%, 25%) at 120%
-    let color1 = vec3f(0.8, 0.8, 0.8);
-    let color2 = vec3f(0.81, 0.86, 0.87);
-    let color3 = vec3f(0.235, 0.26, 0.265);
-
-    var color: vec3f;
-    var alpha: f32;
-
+    let t = circleRadiusFraction(uv, uniforms.pointer);
+    let mid = vec4f(0.835, 0.862, 0.865, 0.25);
     if (t < 0.3) {
-        let s = t / 0.3;
-        color = mix(color1, color2, s);
-        alpha = mix(1.0, 0.25, s);
-    } else {
-        let s = (t - 0.3) / 0.9; // extends to 120%
-        color = mix(color2, color3, clamp(s, 0.0, 1.0));
-        alpha = mix(0.25, 1.0, clamp(s, 0.0, 1.0));
+        return gradientMix(vec4f(0.8, 0.8, 0.8, 1), mid, t / 0.3);
     }
-
-    return vec4f(color, alpha);
+    return gradientMix(mid, vec4f(0.235, 0.2565, 0.265, 1), (t - 0.3) / 0.9);
 }
 
 @fragment
@@ -278,15 +208,15 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let foilColor = textureSampleLevel(foilTexture, linearSampler, cardUV, 0.0).rgb;
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let foilColor = sampleCover(foilTexture, cardUV).rgb;
+    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
     let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
     let shineMask = foilMask * cardMask;
 
     // Pointer calculations
-    let pointerFromCenter = length(uniforms.pointer - vec2f(0.5)) / 0.7071;
+    let pointerFromCenter = min(1.0, length(uniforms.pointer - vec2f(0.5)) * 2.0);
     let pointerFromLeft = uniforms.pointer.x;
     let pointerFromTop = uniforms.pointer.y;
 
@@ -301,7 +231,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     let diag = diagonalGradient(cardUV, bgPos1);
 
     // Layer 2: Glitter (fixed position) - sample directly, let soft-light do the work
-    let glitterUv = fract(cardUV / 0.25);
+    let glitterUv = fract(cardUV / 0.25 + 0.5);
     let glitterSample = textureSampleLevel(glitterTexture, linearSampler, glitterUv, 0.0).rgb;
 
     // Layer 3: -30deg rainbow gradient (400% scale)
@@ -315,7 +245,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
 
     // Filter: brightness varies with pointer distance
     let shineBrightness = (pointerFromCenter * 0.25) + 0.6;
-    shineLayer = applyFilter(shineLayer, shineBrightness, 2.2, 0.75);
+
 
     // === .card__shine:before (foil layer) ===
     // Filter: brightness(2.5) contrast(1)
@@ -333,18 +263,11 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     let afterBrightness = (pointerFromCenter * 0.3) + 0.55;
     afterLayer = applyFilter(afterLayer, afterBrightness, 2.0, 1.0);
 
-    // === Composite layers ===
-    // The shared CSS mask applies to .card__shine and :before, but Rainbow
-    // explicitly removes the mask from :after.
-    let shineDodged = tonedColorDodge(cardRgb, shineLayer, 0.68);
-    cardRgb = mix(cardRgb, shineDodged, uniforms.opacity * shineMask);
-
-    let foilDarkened = darkenBlend(cardRgb, foilLayer);
-    cardRgb = mix(cardRgb, foilDarkened, foilOpacity * 0.36 * uniforms.opacity * shineMask);
-
-    // Color-dodge for :after layer (slightly toned to reduce noise while keeping sparkle)
-    let afterDodged = colorDodgeBlend(cardRgb, afterLayer);
-    cardRgb = mix(cardRgb, afterDodged, 0.75 * uniforms.opacity * cardMask);
+    // Filter and mask the entire shine stacking context, including its children.
+    shineLayer = mix(shineLayer, darkenBlend(shineLayer, foilLayer), foilOpacity * foilMask);
+    shineLayer = colorDodgeBlend(shineLayer, afterLayer);
+    shineLayer = applyFilter(shineLayer, shineBrightness, 2.2, 0.75);
+    cardRgb = mix(cardRgb, colorDodgeBlend(cardRgb, shineLayer), uniforms.opacity * shineMask);
 
     // === .card__glare layer ===
     let glare = glareGradient(cardUV);
@@ -353,7 +276,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
 
     // Hard-light blend
     let glareBlended = hardLightBlend(cardRgb, glareFiltered);
-    cardRgb = mix(cardRgb, glareBlended, glare.a * glareOpacity * 0.62 * uniforms.opacity * cardMask);
+    cardRgb = mix(cardRgb, glareBlended, glare.a * glareOpacity * uniforms.opacity * cardMask);
 
     let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
     let finalColor = vec4f(

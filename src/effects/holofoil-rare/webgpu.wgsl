@@ -69,14 +69,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 fn linearStep(edge0: f32, edge1: f32, x: f32) -> f32 {
     return clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
 }
@@ -207,7 +199,7 @@ fn beamLayer(uv: vec2f) -> vec3f {
 
 // :after — luminosity radial with per-stop alpha (0.8 / 0.1 / 1.0).
 fn luminosityRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = vec4f(0.90, 0.90, 0.90, 0.8);
     let mid = vec4f(0.78, 0.78, 0.78, 0.1);
     let dark = vec4f(0.0, 0.0, 0.0, 1.0);
@@ -235,7 +227,7 @@ fn artworkClip(uv: vec2f) -> f32 {
 
 // Base .card__glare radial: white(0.8) 10%, white(0.65) 20%, black(0.5) 90%.
 fn glareRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     if (t < 0.10) {
         return vec4f(1.0, 1.0, 1.0, 0.8);
     }
@@ -248,7 +240,7 @@ fn glareRadial(uv: vec2f) -> vec4f {
 
 // Glare :after radial: cyan-white 5%, gray(0.25) 55%, black(0.36) 110%.
 fn glareAfterRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = vec4f(0.90, 1.00, 1.00, 1.0);
     let mid = vec4f(0.39, 0.39, 0.39, 0.25);
     let dark = vec4f(0.0, 0.0, 0.0, 0.36);
@@ -280,8 +272,8 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
     let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
     let clipMask = artworkClip(cardUV);

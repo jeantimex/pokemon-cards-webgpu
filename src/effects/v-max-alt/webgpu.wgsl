@@ -71,14 +71,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 fn linearStep(edge0: f32, edge1: f32, x: f32) -> f32 {
     return clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
 }
@@ -229,7 +221,7 @@ fn afterLayer(uv: vec2f, cardBox: vec2f) -> vec3f {
 // Rainbow-alt glare: radial with per-stop alpha (0.75 / 0.65 / 1.0),
 // overlay blend with brightness(0.9) contrast(2) at 0.75 opacity.
 fn glareGradient(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = vec4f(0.920, 0.913, 0.880, 0.75);
     let mid = vec4f(0.240, 0.360, 0.300, 0.65);
     let dark = vec4f(0.0, 0.0, 0.0, 1.0);
@@ -261,8 +253,8 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
     let hasMask = uniforms.hasMask > 0.5;
     let foilMask = select(1.0, maskColor.a, hasMask);
@@ -275,7 +267,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
 
     // :before — foil texture, color-dodge, confined to the mask.
     if (hasMask) {
-        let foil = textureSampleLevel(foilTexture, linearSampler, cardUV, 0.0);
+        let foil = sampleCover(foilTexture, cardUV);
         let foilFiltered = applyFilter(foil.rgb, 1.5, 1.5, 1.0);
         let beforeOpacity = (pfc + 0.6) * 0.4;
         shine = mix(shine, colorDodgeBlend(shine, foilFiltered), beforeOpacity * foilMask);

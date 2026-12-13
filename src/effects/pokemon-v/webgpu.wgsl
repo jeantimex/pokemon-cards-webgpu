@@ -71,14 +71,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 fn linearStep(edge0: f32, edge1: f32, x: f32) -> f32 {
     return clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
 }
@@ -242,7 +234,7 @@ fn diagonalStripeColor(layerUv: vec2f, box: vec2f) -> vec3f {
 }
 
 fn shineRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     var alpha: f32;
     if (t < 0.12) {
         alpha = 0.1;
@@ -320,7 +312,7 @@ fn combinedShine(uv: vec2f) -> vec3f {
 
 // V glare: white -> gray(0.33) 45% -> dark(0.9) 130%, hard-light at 0.5.
 fn glareGradient(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let white = vec4f(1.0, 1.0, 1.0, 1.0);
     let grayish = vec4f(0.533, 0.541, 0.549, 0.33);
     let dark = vec4f(0.2, 0.2, 0.2, 0.9);
@@ -352,8 +344,8 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
     let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
 

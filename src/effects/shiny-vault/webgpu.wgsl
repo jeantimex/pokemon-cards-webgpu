@@ -25,7 +25,6 @@ struct Uniforms {
 @group(0) @binding(4) var maskTexture: texture_2d<f32>;
 @group(0) @binding(5) var glitterTexture: texture_2d<f32>;
 @group(0) @binding(6) var illusionTexture: texture_2d<f32>;
-@group(0) @binding(7) var grainTexture: texture_2d<f32>;
 
 struct VertexOutput {
     @builtin(position) position: vec4f,
@@ -73,14 +72,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 fn linearStep(edge0: f32, edge1: f32, x: f32) -> f32 {
     return clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
 }
@@ -99,10 +90,6 @@ fn cssBackgroundPosition() -> vec2f {
 fn backgroundSampleUv(uv: vec2f, size: vec2f, pos: vec2f) -> vec2f {
     let origin = (vec2f(1.0) - size) * pos;
     return (uv - origin) / size;
-}
-
-fn screenBlend(base: vec3f, blend: vec3f) -> vec3f {
-    return 1.0 - (1.0 - base) * (1.0 - blend);
 }
 
 fn hardLightBlend(base: vec3f, blend: vec3f) -> vec3f {
@@ -138,10 +125,6 @@ fn softLightBlend(base: vec3f, blend: vec3f) -> vec3f {
 
 fn exclusionBlend(base: vec3f, blend: vec3f) -> vec3f {
     return base + blend - 2.0 * base * blend;
-}
-
-fn differenceBlend(base: vec3f, blend: vec3f) -> vec3f {
-    return abs(base - blend);
 }
 
 fn multiplyBlend(base: vec3f, blend: vec3f) -> vec3f {
@@ -282,178 +265,8 @@ fn diagonalStripeColor(layerUv: vec2f) -> vec3f {
     return dark;
 }
 
-fn diagonalStripePhaseWithRepeat(layerUv: vec2f, repeatSize: f32) -> f32 {
-    let angle = radians(115.0);
-    let dir = vec2f(sin(angle), -cos(angle));
-    return fract(dot(layerUv, dir) / repeatSize);
-}
-
-fn pokemonVDiagonalBeamMask(layerUv: vec2f) -> f32 {
-    let cycle = diagonalStripePhaseWithRepeat(layerUv, 0.12);
-    let distToPeak = abs(cycle - 0.375);
-    let core = 1.0 - smoothstep(0.0, 0.12, distToPeak);
-    let halo = 1.0 - smoothstep(0.06, 0.34, distToPeak);
-    return clamp(core * 0.65 + halo * 0.5, 0.0, 1.0);
-}
-
-fn pokemonVDiagonalBeamHalo(layerUv: vec2f) -> f32 {
-    let cycle = diagonalStripePhaseWithRepeat(layerUv, 0.12);
-    let distToPeak = abs(cycle - 0.375);
-    let broad = 1.0 - smoothstep(0.08, 0.43, distToPeak);
-    let edge = smoothstep(0.035, 0.18, distToPeak);
-    return broad * edge;
-}
-
-fn pokemonVBackBeamMask(layerUv: vec2f) -> f32 {
-    let cycle = diagonalStripePhaseWithRepeat(layerUv, 0.24);
-    let distToPeak = abs(cycle - 0.375);
-    let core = 1.0 - smoothstep(0.0, 0.033, distToPeak);
-    let halo = 1.0 - smoothstep(0.02, 0.075, distToPeak);
-    return clamp(core * 1.2 + halo * 0.16, 0.0, 1.0);
-}
-
-fn pokemonVBackBeamHalo(layerUv: vec2f) -> f32 {
-    let cycle = diagonalStripePhaseWithRepeat(layerUv, 0.24);
-    let distToPeak = abs(cycle - 0.375);
-    let broad = 1.0 - smoothstep(0.03, 0.18, distToPeak);
-    let edge = smoothstep(0.015, 0.075, distToPeak);
-    return broad * edge;
-}
-
-fn pokemonVCompositeBackgroundLayer(bottom: vec4f, top: vec4f, blendMode: i32) -> vec4f {
-    var blended: vec3f;
-    if (blendMode == 0) {
-        blended = screenBlend(bottom.rgb, top.rgb);
-    } else if (blendMode == 1) {
-        blended = hueBlend(bottom.rgb, top.rgb);
-    } else {
-        blended = hardLightBlend(bottom.rgb, top.rgb);
-    }
-    let rgb = mix(bottom.rgb, blended, top.a);
-    let alpha = top.a + bottom.a * (1.0 - top.a);
-    return vec4f(rgb, alpha);
-}
-
-fn pokemonVBaseRadialGradient(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
-    var alpha: f32;
-    if (t < 0.12) {
-        alpha = 0.1;
-    } else if (t < 0.20) {
-        alpha = mix(0.1, 0.15, linearStep(0.12, 0.20, t));
-    } else {
-        alpha = mix(0.15, 0.25, linearStep(0.20, 1.20, t));
-    }
-    return vec4f(0.0, 0.0, 0.0, alpha);
-}
-
-fn samplePokemonVGrain(uv: vec2f) -> vec4f {
-    let cardSize = getCardSize();
-    let cardWidthPx = max(cardSize.x * uniforms.resolution.y / uniforms.dpr, 1.0);
-    let grainWidth = 500.0 / cardWidthPx;
-    let grainUv = backgroundSampleUv(uv, vec2f(grainWidth, 1.0), vec2f(0.5, 0.5));
-    return textureSampleLevel(grainTexture, linearSampler, fract(grainUv), 0.0);
-}
-
-fn samplePokemonVFineGrain(uv: vec2f) -> vec4f {
-    let cardSize = getCardSize();
-    let cardWidthPx = max(cardSize.x * uniforms.resolution.y / uniforms.dpr, 1.0);
-    let grainWidth = 500.0 / cardWidthPx;
-    let grainUv = backgroundSampleUv(uv, vec2f(grainWidth, 1.0), vec2f(0.5, 0.5));
-    return textureSampleLevel(
-        grainTexture,
-        linearSampler,
-        fract(grainUv * vec2f(1.85, 1.35) + vec2f(0.17, 0.39)),
-        0.0
-    );
-}
-
-fn pokemonVBeamOverlap(uv: vec2f) -> vec3f {
-    let bg = cssBackgroundPosition();
-    let frontUv = backgroundSampleUv(uv, vec2f(3.0, 1.0), bg);
-    let backUv = backgroundSampleUv(uv, vec2f(3.0, 1.0), -bg);
-    let frontBeam = pokemonVDiagonalBeamMask(frontUv);
-    let backBeam = pokemonVBackBeamMask(backUv);
-    let overlap = pow(clamp(frontBeam * backBeam, 0.0, 1.0), 0.72);
-
-    let grain = samplePokemonVGrain(uv);
-    let fineGrain = samplePokemonVFineGrain(uv);
-    let grainLuma = dot(grain.rgb, vec3f(0.299, 0.587, 0.114));
-    let fineGrainLuma = dot(fineGrain.rgb, vec3f(0.299, 0.587, 0.114));
-    let particle = 0.34 + smoothstep(0.08, 0.3, grainLuma) * 0.9 +
-        smoothstep(0.12, 0.34, fineGrainLuma) * 1.55;
-
-    let sunColor = verticalSunpillar(backgroundSampleUv(uv, vec2f(2.0, 7.0), vec2f(0.0, bg.y)), false);
-    let mergeTint = mix(sunColor * 1.35, vec3f(1.0, 0.94, 0.7), overlap * 0.45);
-    return mergeTint * overlap * particle * 1.25;
-}
-
-fn pokemonVShineLayer(uv: vec2f, afterLayer: bool) -> vec4f {
-    let bg = cssBackgroundPosition();
-    let diagonalPos = select(bg, -bg, afterLayer);
-    let sunSize = select(vec2f(2.0, 7.0), vec2f(2.0, 4.0), afterLayer);
-    let diagonalSize = select(vec2f(3.0, 1.0), vec2f(1.95, 1.0), afterLayer);
-
-    let grain = samplePokemonVGrain(uv);
-    let fineGrain = samplePokemonVFineGrain(uv);
-    let sunUv = backgroundSampleUv(uv, sunSize, vec2f(0.0, bg.y));
-    let diagonalUv = backgroundSampleUv(uv, diagonalSize, diagonalPos);
-    let frontRotationDiagonalUv = backgroundSampleUv(uv, vec2f(3.0, 1.0), diagonalPos);
-    let boostedBeamUv = select(diagonalUv, frontRotationDiagonalUv, afterLayer);
-    let sunColor = verticalSunpillar(sunUv, false);
-    let sun = vec4f(sunColor, 1.0);
-    let diagonal = vec4f(diagonalStripeColor(diagonalUv), 1.0);
-    let radial = pokemonVBaseRadialGradient(backgroundSampleUv(uv, vec2f(2.0, 1.0), bg));
-
-    var layer = radial;
-    layer = pokemonVCompositeBackgroundLayer(layer, diagonal, 2);
-    layer = pokemonVCompositeBackgroundLayer(layer, sun, 1);
-    layer = pokemonVCompositeBackgroundLayer(layer, grain, 0);
-
-    var filtered = select(
-        applyFilter(layer.rgb, 0.8, 2.95, 0.65),
-        applyFilter(layer.rgb, 1.0, 2.5, 1.75),
-        afterLayer
-    );
-    let beam = select(pokemonVDiagonalBeamMask(boostedBeamUv), pokemonVBackBeamMask(boostedBeamUv), afterLayer);
-    let beamHalo = select(pokemonVDiagonalBeamHalo(boostedBeamUv), pokemonVBackBeamHalo(boostedBeamUv), afterLayer);
-    let grainLuma = dot(grain.rgb, vec3f(0.299, 0.587, 0.114));
-    let fineGrainLuma = dot(fineGrain.rgb, vec3f(0.299, 0.587, 0.114));
-    let particleGrain = smoothstep(0.06, 0.26, grainLuma);
-    let particleGrainFine = smoothstep(0.05, 0.21, fineGrainLuma);
-    let particleFlecks = smoothstep(0.12, 0.36, max(grainLuma, fineGrainLuma));
-    let edgeFlecks = pow(smoothstep(0.1, 0.34, fineGrainLuma), 1.65);
-    let frontParticleMask = 0.32 + particleGrain * 1.12 + particleFlecks * 2.85;
-    let backParticleMask = 0.07 + particleGrain * 0.92 + particleGrainFine * 1.18 + particleFlecks * 3.55;
-    let particleMask = select(frontParticleMask, backParticleMask, afterLayer);
-    let beamStrength = select(1.38, 1.45, afterLayer);
-    let frontTint = mix(sunColor * 1.35, vec3f(1.0, 0.95, 0.76), particleFlecks * 0.38);
-    let backTint = mix(sunColor * 1.15, vec3f(0.65, 0.86, 1.0), 0.32 + particleFlecks * 0.22);
-    let beamTint = select(frontTint, backTint, afterLayer);
-    filtered = screenBlend(filtered, beamTint * beam * particleMask * beamStrength);
-    let fleckStrength = select(1.52, 1.175, afterLayer);
-    let frontFleckTint = mix(sunColor * 1.45, vec3f(1.0, 0.86, 0.45), edgeFlecks * 0.55);
-    let backFleckTint = mix(sunColor * 1.2, vec3f(0.7, 0.9, 1.0), 0.4);
-    let fleckTint = select(frontFleckTint, backFleckTint, afterLayer);
-    let backFleckDensity = particleGrainFine * 1.12 + edgeFlecks * 1.25;
-    let fleckBeam = select(beamHalo + beam * 0.35, beam * (0.28 + edgeFlecks * 0.78 + backFleckDensity), afterLayer);
-    filtered = screenBlend(filtered, fleckTint * fleckBeam * edgeFlecks * fleckStrength);
-    return vec4f(filtered, layer.a);
-}
-
-fn pokemonVGlareGradient(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
-    let white = vec4f(1.0, 1.0, 1.0, 1.0);
-    let grayish = vec4f(0.533, 0.541, 0.549, 0.33);
-    let dark = vec4f(0.2, 0.2, 0.2, 0.9);
-    if (t < 0.45) {
-        return mix(white, grayish, linearStep(0.0, 0.45, t));
-    }
-    return mix(grayish, dark, linearStep(0.45, 1.30, t));
-}
-
 fn shinyRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let a1 = 0.1;
     let a2 = 0.15;
     let a3 = 0.25;
@@ -466,11 +279,6 @@ fn shinyRadial(uv: vec2f) -> vec4f {
         alpha = mix(a2, a3, linearStep(0.20, 1.20, t));
     }
     return vec4f(0.0, 0.0, 0.0, alpha);
-}
-
-fn whiteOverlayRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
-    return vec4f(1.0, 1.0, 1.0, 1.0 - linearStep(0.0, 0.40, t));
 }
 
 fn compositeBackgroundLayer(bottom: vec4f, top: vec4f, mode: i32) -> vec4f {
@@ -493,7 +301,7 @@ fn compositeBackgroundLayer(bottom: vec4f, top: vec4f, mode: i32) -> vec4f {
 
 fn sampleFoilOrIllusion(uv: vec2f) -> vec4f {
     if (uniforms.hasMask > 0.5) {
-        return textureSampleLevel(foilTexture, linearSampler, uv, 0.0);
+        return sampleCover(foilTexture, uv);
     }
     return textureSampleLevel(illusionTexture, linearSampler, fract(uv / 0.33), 0.0);
 }
@@ -516,32 +324,15 @@ fn shinyRareLayer(uv: vec2f, afterLayer: bool) -> vec4f {
     layer = compositeBackgroundLayer(layer, sun, 1);
     layer = compositeBackgroundLayer(layer, foil, select(0, 4, noMask));
 
-    var filtered: vec3f;
-    if (noMask) {
-        if (uniforms.shinyKind > 0.5 && afterLayer) {
-            filtered = applyFilter(layer.rgb, pointerFromCenter() * 0.5 + 0.8, 1.6, 1.4);
-        } else {
-            filtered = select(
-                applyFilter(layer.rgb, pointerFromCenter() * 0.3 + 0.35, 2.0, 1.5),
-                applyFilter(layer.rgb, pointerFromCenter() * 0.4 + 0.5, 1.4, 1.2),
-                afterLayer
-            );
-        }
-    } else if (uniforms.shinyKind < 0.5) {
-        filtered = select(
-            applyFilter(layer.rgb, pointerFromCenter() * 0.4 + 0.4, 1.4, 2.25),
-            applyFilter(layer.rgb, pointerFromCenter() * 0.4 + 0.8, 1.5, 1.25),
-            afterLayer
-        );
-    } else {
-        filtered = select(
-            applyFilter(layer.rgb, pointerFromCenter() * 0.4 + 0.4, 1.4, 2.25),
-            applyFilter(layer.rgb, pointerFromCenter() * 0.4 + 0.8, 1.5, 1.25),
-            afterLayer
-        );
+    // The main filter applies to the group, after both pseudo-elements.
+    if (!afterLayer) { return layer; }
+    if (noMask && uniforms.shinyKind > 0.5) {
+        return vec4f(applyFilter(layer.rgb, pointerFromCenter()*0.5+0.8, 1.6, 1.4), layer.a);
     }
-
-    return vec4f(filtered, layer.a);
+    if (noMask) {
+        return vec4f(applyFilter(layer.rgb, pointerFromCenter()*0.4+0.5, 1.4, 1.2), layer.a);
+    }
+    return vec4f(applyFilter(layer.rgb, pointerFromCenter()*0.4+0.8, 1.5, 1.25), layer.a);
 }
 
 fn rainbowVmaxColor(index: i32) -> vec3f {
@@ -565,7 +356,7 @@ fn vmaxRainbowGradient(layerUv: vec2f) -> vec3f {
 }
 
 fn vmaxMainRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let dark = vec4f(0.098, 0.096, 0.105, 1.0);
     let pale = vec4f(0.795, 0.8, 0.805, 0.1);
     let white = vec4f(0.95, 0.95, 0.95, 0.98);
@@ -575,7 +366,7 @@ fn vmaxMainRadial(uv: vec2f) -> vec4f {
 }
 
 fn vmaxBeforeRadial(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = vec4f(0.91, 0.909, 0.915, 0.95);
     let gray = vec4f(0.676, 0.681, 0.684, 0.5);
     let black = vec4f(0.0, 0.0, 0.0, 1.0);
@@ -599,7 +390,7 @@ fn vmaxMainLayer(uv: vec2f) -> vec4f {
 }
 
 fn vmaxBeforeLayer(uv: vec2f) -> vec4f {
-    let foil = textureSampleLevel(foilTexture, linearSampler, uv, 0.0);
+    let foil = sampleCover(foilTexture, uv);
     var layer = vmaxBeforeRadial(uv);
     layer = compositeBackgroundLayer(layer, foil, 4);
     return vec4f(applyFilter(layer.rgb, 1.0, 1.0, 0.4), layer.a * 0.35);
@@ -630,14 +421,17 @@ fn artworkClip(uv: vec2f) -> f32 {
 }
 
 fn shinyRareGlare(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let white = vec4f(1.0, 1.0, 1.0, 1.0);
     let dark = vec4f(0.157, 0.143, 0.153, 1.0);
     return mix(white, dark, linearStep(0.0, 1.50, t));
 }
 
 fn shinyVGlare(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let size = vec2f(1.2, 1.4);
+    let pos = (uv - 0.5) / size + 0.5;
+    let pixels = size * getCardSize();
+    let t = length((pos - uniforms.pointer)*pixels) / length(max(uniforms.pointer, 1.0-uniforms.pointer)*pixels);
     let light = vec4f(0.9, 0.9, 0.9, 1.0);
     let mid = vec4f(0.428, 0.451, 0.458, 1.0);
     let dark = vec4f(0.14, 0.06, 0.113, 1.0);
@@ -647,7 +441,7 @@ fn shinyVGlare(uv: vec2f) -> vec4f {
 }
 
 fn vmaxGlare(uv: vec2f, strong: bool) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = select(vec4f(0.898, 0.897, 0.903, 0.45), vec4f(0.898, 0.897, 0.903, 0.75), strong);
     let mid = select(vec4f(0.285, 0.302, 0.315, 0.45), vec4f(0.285, 0.302, 0.315, 0.65), strong);
     let dark = select(vec4f(0.0, 0.0, 0.0, 0.33), vec4f(0.0, 0.0, 0.0, 0.75), strong);
@@ -677,8 +471,8 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
     let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
     let clipMask = artworkClip(cardUV);
@@ -704,27 +498,29 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         let glareAfterFiltered = applyFilter(glareAfter.rgb, 1.1, 1.3, 1.0);
         cardRgb = mix(cardRgb, overlayBlend(cardRgb, glareAfterFiltered), glareAfter.a * 1.08 * foilMask * uniforms.opacity * cardMask);
     } else {
-        let shineMask = foilMask * clipMask * cardMask;
+        let isV = uniforms.shinyKind > 0.5;
+        let shineMask = foilMask * select(clipMask, 1.0, isV) * cardMask;
+        let shine = shinyRareLayer(cardUV, false);
+        let upper = shinyRareLayer(cardUV, true);
+        var group = mix(shine.rgb, exclusionBlend(shine.rgb, upper.rgb), foilMask * upper.a);
+        let pfc = pointerFromCenter();
+        if (uniforms.hasMask > 0.5) {
+            let spot = 1.0 - linearStep(0.0, 0.4, circleRadiusFraction(cardUV, uniforms.pointer));
+            group = mix(group, overlayBlend(group, vec3f(1)), spot * 0.75);
+            group = applyFilter(group, pfc * 0.4 + 0.4, 1.4, 2.25);
+        } else {
+            group = applyFilter(group, pfc * 0.3 + 0.35, 2.0, 1.5);
+        }
+        cardRgb = mix(cardRgb, colorDodgeBlend(cardRgb, group), shineMask * uniforms.opacity);
 
-        let shine = pokemonVShineLayer(cardUV, false);
-        cardRgb = mix(cardRgb, colorDodgeBlend(cardRgb, shine.rgb), shine.a * shineMask * uniforms.opacity);
-
-        let afterShine = pokemonVShineLayer(cardUV, true);
-        cardRgb = mix(
-            cardRgb,
-            softLightBlend(cardRgb, afterShine.rgb),
-            afterShine.a * shineMask * uniforms.opacity
-        );
-
-        cardRgb = screenBlend(cardRgb, pokemonVBeamOverlap(cardUV) * shineMask * uniforms.opacity);
-
-        let glare = pokemonVGlareGradient(cardUV);
-        let glareFiltered = applyFilter(glare.rgb, 0.9, 1.75, 1.0);
-        cardRgb = mix(
-            cardRgb,
-            hardLightBlend(cardRgb, glareFiltered),
-            glare.a * uniforms.opacity * 0.5 * shineMask
-        );
+        let opacity = uniforms.opacity * pfc * cardMask;
+        if (isV) {
+            let glare = applyFilter(shinyVGlare(cardUV).rgb, 0.88, 2.25, 0.7);
+            cardRgb = mix(cardRgb, darkenBlend(cardRgb, glare), opacity * 0.75);
+        } else {
+            let glare = applyFilter(shinyRareGlare(cardUV).rgb, 1.2, 1.0, 0.7);
+            cardRgb = mix(cardRgb, multiplyBlend(cardRgb, glare), opacity);
+        }
     }
 
     let finalCard = vec4f(cardRgb, textureColor.a * cardMask);

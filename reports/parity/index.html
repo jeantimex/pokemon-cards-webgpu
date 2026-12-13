@@ -1,0 +1,221 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Card face comparisons</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: #11151d;
+    color: #f0f4fb;
+    font: 16px system-ui;
+    margin: 3vw auto;
+    padding: 0 3vw;
+    max-width: 1600px;
+  }
+  h1 {
+    letter-spacing: -0.04em;
+    margin: 0 0 0.5em;
+  }
+  select,
+  button {
+    background: #232d3e;
+    color: inherit;
+    border: 1px solid #41516b;
+    padding: 9px;
+    border-radius: 6px;
+    font: inherit;
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:hover,
+  button.active {
+    background: #9af1d7;
+    color: #112833;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+  }
+  section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    color: #b9cada;
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .pane {
+    position: relative;
+    aspect-ratio: 5/6;
+    isolation: isolate;
+    clip-path: var(--clip);
+    cursor: crosshair;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+    background-image: var(--shot);
+    background-size: 200% 100%;
+  }
+  .gpu {
+    background-position: right;
+  }
+  .diff {
+    filter: brightness(3);
+  }
+  .diff .gpu {
+    mix-blend-mode: difference;
+  }
+  p {
+    color: #b9cada;
+    line-height: 1.6;
+  }
+  strong,
+  output {
+    color: #9af1d7;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 700px) {
+    section {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<h1>Card face comparisons</h1>
+<select id="card" aria-label="Card"></select>
+<select id="run" aria-label="Comparison run">
+  <option value="updated/">Updated WebGPU</option>
+  <option value="">Original WebGPU</option>
+</select>
+<button id="worst">Largest active error</button>
+<nav></nav>
+<p id="metrics"></p>
+<section>
+  <figure>
+    CSS
+    <div class="pane"><div class="layer"></div></div>
+  </figure>
+  <figure>
+    WebGPU
+    <div class="pane"><div class="layer gpu"></div></div>
+  </figure>
+  <figure>
+    Absolute RGB difference ×3
+    <div class="pane diff">
+      <div class="layer"></div>
+      <div class="layer gpu"></div>
+    </div>
+  </figure>
+</section>
+<output></output>
+<p>
+  Mean absolute error (MAE) uses 8-bit sRGB. Positive bias means WebGPU is brighter in that channel.
+  Diagonals use T/B for top/bottom and L/R for left/right. Use the arrow keys to switch poses.
+</p>
+<script src="data.js"></script>
+<script src="updated/data.js"></script>
+<script>
+  const card = document.querySelector('#card'),
+    nav = document.querySelector('nav'),
+    output = document.querySelector('output');
+  const run = document.querySelector('#run');
+  run.onchange = () => show(pose);
+  const poses = Object.keys(points);
+  const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  ctx.canvas.width = 1000;
+  ctx.canvas.height = 600;
+  let pose = 'center',
+    shot;
+  for (const r of rows.filter((r) => r.pose === 'idle'))
+    card.add(new Option(r.category + ' / ' + r.card + ' · ' + r.id, r.entry));
+  function show(p) {
+    pose = p;
+    const data = run.value ? updatedRows : rows;
+    const group = data.filter((r) => r.entry === +card.value),
+      r = group.find((r) => r.pose === p);
+    nav.replaceChildren(
+      ...group.map((x) => {
+        const b = document.createElement('button');
+        b.textContent = x.pose + ' ' + x.mae.toFixed(1);
+        b.onclick = () => show(x.pose);
+        b.classList.toggle('active', x === r);
+        return b;
+      }),
+    );
+    const rgb = (k) => ['r', 'g', 'b'].map((c) => r[k + '_' + c].toFixed(2)).join(' / ');
+    document.querySelector('#metrics').innerHTML =
+      '<strong>MAE ' +
+      r.mae.toFixed(2) +
+      '</strong> &nbsp; Original &rarr; updated ' +
+      rows.find((x) => x.entry === r.entry && x.pose === p).mae.toFixed(2) +
+      ' &rarr; ' +
+      updatedRows.find((x) => x.entry === r.entry && x.pose === p).mae.toFixed(2) +
+      ' &nbsp; RGB bias ' +
+      rgb('bias') +
+      '　 RGB MAE ' +
+      rgb('mae') +
+      '　 ' +
+      r.pct_max_over_20.toFixed(1) +
+      '% over 20 in any channel';
+    document.body.style.setProperty(
+      '--clip',
+      'polygon(' + points[p].map(([x, y]) => x / 5 + '% ' + y / 6 + '%').join(',') + ')',
+    );
+    const src = run.value + 'raw/' + String(r.entry).padStart(3, '0') + '-' + p + '.png';
+    document.body.style.setProperty('--shot', 'url(' + src + ')');
+    output.textContent =
+      location.protocol === 'file:'
+        ? 'Serve this directory over localhost for exact RGB readings.'
+        : 'Hover over a card to inspect RGB values.';
+    const img = (shot = new Image());
+    img.onload = () => {
+      if (shot === img) ctx.drawImage(img, 0, 0);
+    };
+    img.onerror = () => {
+      if (shot === img)
+        output.textContent = 'Missing local capture. Run the capture script to rebuild raw/.';
+    };
+    img.src = src;
+  }
+  for (const pane of document.querySelectorAll('.pane'))
+    pane.onpointermove = (e) => {
+      if (location.protocol === 'file:' || !shot.naturalWidth) return;
+      const b = pane.getBoundingClientRect(),
+        x = Math.floor(((e.clientX - b.left) * 500) / b.width),
+        y = Math.floor(((e.clientY - b.top) * 600) / b.height);
+      const read = (x) => Array.from(ctx.getImageData(x, y, 1, 1).data).slice(0, 3),
+        a = read(x),
+        g = read(x + 500);
+      output.textContent =
+        '(' +
+        x +
+        ', ' +
+        y +
+        ')　 CSS ' +
+        a +
+        '　 WebGPU ' +
+        g +
+        '　 ΔRGB ' +
+        g.map((v, i) => v - a[i]);
+    };
+  card.onchange = () => show(pose);
+  document.querySelector('#worst').onclick = () =>
+    show(
+      (run.value ? updatedRows : rows)
+        .filter((r) => r.entry === +card.value && r.pose !== 'idle')
+        .sort((a, b) => b.mae - a.mae)[0].pose,
+    );
+  document.onkeydown = (e) => {
+    if (e.target.tagName !== 'SELECT' && ['ArrowLeft', 'ArrowRight'].includes(e.key))
+      show(poses[(poses.indexOf(pose) + (e.key === 'ArrowRight' ? 1 : 9)) % 10]);
+  };
+  show(pose);
+</script>

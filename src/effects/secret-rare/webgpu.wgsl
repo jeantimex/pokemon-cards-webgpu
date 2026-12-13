@@ -71,14 +71,6 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn farthestCornerDist(p: vec2f) -> f32 {
-    let d0 = distance(p, vec2f(0.0, 0.0));
-    let d1 = distance(p, vec2f(1.0, 0.0));
-    let d2 = distance(p, vec2f(0.0, 1.0));
-    let d3 = distance(p, vec2f(1.0, 1.0));
-    return max(max(d0, d1), max(d2, d3));
-}
-
 fn softLightChannel(base: f32, blend: f32) -> f32 {
     let low = base - (1.0 - 2.0 * blend) * base * (1.0 - base);
     let d = select(((16.0 * base - 12.0) * base + 4.0) * base, sqrt(max(base, 0.0)), base > 0.25);
@@ -137,10 +129,6 @@ fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> v
     let gray = dot(c, vec3f(0.2126, 0.7152, 0.0722));
     c = mix(vec3f(gray), c, saturate);
     return clamp(c, vec3f(0.0), vec3f(1.0));
-}
-
-fn contrastMask(value: f32, contrast: f32) -> f32 {
-    return clamp((value - 0.5) * contrast + 0.5, 0.0, 1.0);
 }
 
 fn alphaOver(bottom: vec4f, top: vec4f) -> vec4f {
@@ -204,29 +192,33 @@ fn linearStep(edge0: f32, edge1: f32, x: f32) -> f32 {
 
 fn baseRadialGradient(uv: vec2f) -> vec4f {
     // CSS: radial-gradient(farthest-corner circle at pointer, hsla(150,0%,0%,.98) 10%, hsla(0,0%,95%,.15) 90%)
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let dark = vec4f(0.0, 0.0, 0.0, 0.98);
     let pale = vec4f(0.95, 0.95, 0.95, 0.15);
     let s = linearStep(0.10, 0.90, t);
-    return mix(dark, pale, s);
+    return gradientMix(dark, pale, s);
 }
 
 fn beforeRadialGradient(uv: vec2f) -> vec4f {
     // CSS: radial-gradient(farthest-corner circle at pointer, hsla(10,20%,90%,0.95) 10%, hsl(0,0%,0%) 70%)
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let pale = vec4f(0.918, 0.882, 0.863, 0.95);
     let black = vec4f(0.0, 0.0, 0.0, 1.0);
     let s = linearStep(0.10, 0.70, t);
-    return mix(pale, black, s);
+    return gradientMix(pale, black, s);
 }
 
 fn glareGradient(uv: vec2f) -> vec4f {
     // CSS: radial-gradient(farthest-corner circle at pointer, hsla(45,8%,80%,0.3) 0%, hsl(22,15%,12%) 180%)
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = vec4f(0.812, 0.807, 0.788, 0.30);
     let dark = vec4f(0.138, 0.116, 0.102, 1.0);
     let s = linearStep(0.0, 1.8, t);
-    return mix(light, dark, s);
+    if (uniforms.shinyKind > 0.5) {
+        return gradientMix(vec4f(1, 0.967, 0.9, 0.2), vec4f(0.06, 0.053, 0.04, 1),
+                           linearStep(0.1, 1.8, t));
+    }
+    return gradientMix(light, dark, s);
 }
 
 fn goldLinearGradient(uv: vec2f) -> vec3f {
@@ -236,10 +228,8 @@ fn goldLinearGradient(uv: vec2f) -> vec3f {
 }
 
 fn sampleGlitter(uv: vec2f, offset: vec2f) -> vec3f {
-    let raw = textureSampleLevel(glitterTexture, linearSampler, fract((uv * 3.0) + offset), 0.0).rgb;
-    let luma = dot(raw, vec3f(0.2126, 0.7152, 0.0722));
-    let sparkle = smoothstep(0.70, 1.0, luma);
-    return mix(vec3f(0.5), raw, sparkle * 0.45);
+    let tile = fract((uv - offset * 0.75) / 0.25);
+    return textureSampleLevel(glitterTexture, linearSampler, tile, 0.0).rgb;
 }
 
 fn cssBackgroundImageUv(uv: vec2f, size: vec2f, position: vec2f) -> vec2f {
@@ -280,12 +270,12 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let foilColor = textureSampleLevel(foilTexture, linearSampler, cardUV, 0.0).rgb;
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let foilColor = sampleCover(foilTexture, cardUV).rgb;
+    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
-    let foilMask = max(maskColor.a, 0.78);
-    let pointerFromCenter = clamp(length(uniforms.pointer - vec2f(0.5)) / 0.70710678, 0.0, 1.0);
+    let foilMask = select(maskColor.a, 1.0, uniforms.hasMask < 0.5 || uniforms.shinyKind > 0.5);
+    let pointerFromCenter = clamp(length(uniforms.pointer - vec2f(0.5)) * 2.0, 0.0, 1.0);
 
     var cardRgb = textureColor.rgb;
 
@@ -297,12 +287,6 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     baseShineRgb = overlayBlend(baseShineRgb, conic);
     baseShineRgb = hardLightBlend(baseShineRgb, glitterB);
     baseShineRgb = softLightBlend(baseShineRgb, glitterA);
-    baseShineRgb = applyFilter(baseShineRgb, 0.4 + pointerFromCenter * 0.2, 1.0, 2.7);
-
-    let baseDodged = colorDodgeBlend(cardRgb, baseShineRgb);
-    // In CSS, the radial gradient alpha (0.98 at pointer, 0.15 far) controls element opacity
-    cardRgb = mix(cardRgb, baseDodged, baseShine.a * uniforms.opacity * foilMask * cardMask);
-
     let beforeLayer = beforeRadialGradient(cardUV);
     var beforeLayerRgb = beforeLayer.rgb;
     let gold = goldLinearGradient(cardUV);
@@ -311,25 +295,24 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     beforeLayerRgb = hardLightBlend(beforeLayerRgb, foilColor);
     // CSS filter applies AFTER all background blending
     beforeLayerRgb = applyFilter(beforeLayerRgb, 1.25, 1.25, 0.35);
-    let beforeLightened = lightenBlend(cardRgb, beforeLayerRgb);
-    // CSS has opacity: 0.8 on :before element
-    cardRgb = mix(cardRgb, beforeLightened, 0.8 * uniforms.opacity * foilMask * cardMask);
+    // Blend both pseudo-elements into the shine group before its filter and mask.
+    baseShineRgb = mix(baseShineRgb, lightenBlend(baseShineRgb, beforeLayerRgb), 0.8);
 
-    let shiftedUv = cardUV + (vec2f(0.5) - uniforms.pointer) * 0.006;
+    let shiftedUv = cardUV + (uniforms.pointer * 2.0 - 1.0) * uniforms.dpr / (cardSize * uniforms.resolution.y);
     var afterGlitter = sampleGlitter(shiftedUv, vec2f(0.50, 0.50));
     // CSS: filter brightness varies with pointer position (0.6 at center, 1.2 at edge)
     afterGlitter = applyFilter(afterGlitter, pointerFromCenter * 0.6 + 0.6, 1.5, 1.0);
-    let afterOverlay = overlayBlend(cardRgb, afterGlitter);
-    // :after is child of .card__shine, so affected by parent's alpha (baseShine.a)
-    cardRgb = mix(cardRgb, afterOverlay, baseShine.a * uniforms.opacity * cardMask);
+    baseShineRgb = overlayBlend(baseShineRgb, afterGlitter);
+    baseShineRgb = applyFilter(baseShineRgb, 0.4 + pointerFromCenter * 0.2, 1.0, 2.7);
+    cardRgb = mix(cardRgb, colorDodgeBlend(cardRgb, baseShineRgb), uniforms.opacity * foilMask * cardMask);
 
     let glare = glareGradient(cardUV);
-    let glareFiltered = applyFilter(glare.rgb, 1.3, 1.5, 1.0);
+    let glareFiltered = select(applyFilter(glare.rgb, 1.3, 1.5, 1.0), glare.rgb, uniforms.shinyKind > 0.5);
     let glareBlended = hardLightBlend(cardRgb, glareFiltered);
-    cardRgb = mix(cardRgb, glareBlended, glare.a * uniforms.opacity * cardMask * 0.3);
+    cardRgb = mix(cardRgb, glareBlended, glare.a * uniforms.opacity * cardMask);
 
     if (uniforms.shinyKind > 0.5) {
-        let glareT = distance(cardUV, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+        let glareT = circleRadiusFraction(cardUV, uniforms.pointer);
         let localGlare = 1.0 - linearStep(0.04, 0.42, glareT);
         let blackArea = 1.0 - smoothstep(0.05, 0.24, luminosity(textureColor.rgb));
 

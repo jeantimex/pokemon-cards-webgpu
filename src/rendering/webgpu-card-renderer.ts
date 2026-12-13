@@ -1,3 +1,5 @@
+import cardSampling from './card-sampling.wgsl?raw';
+import { createMipmapGenerator } from './mipmaps';
 import type { CardPointer } from '../ui/css-card-controller';
 import { getLocalFoilImageUrl } from '../effects/asset-paths';
 import { getCardPatternSeed } from '../effects/card-pattern-seed';
@@ -28,6 +30,11 @@ function getArtworkClipMode(card: Card) {
 }
 
 function getEffectKind(categoryName: string, card: Card) {
+  if (categoryName === 'Radiant Holofoil') {
+    if (card.types?.includes('Fire')) return 1;
+    if (card.types?.includes('Psychic')) return 2;
+    if (card.types?.includes('Metal')) return 3;
+  }
   if (categoryName === 'Secret Rare (Gold)' && card.number.match(/^[tg]g/i)) return 1;
   if (categoryName !== 'Shiny Vault' || !card.number.toLowerCase().startsWith('sv')) return 0;
   const subtypes = new Set((card.subtypes ?? []).map((subtype) => subtype.toLowerCase()));
@@ -48,7 +55,6 @@ export interface WebGpuCardRenderer {
   handlePointerLeave(): void;
   resetPointer(): void;
   render(): void;
-  setPatternParams(scale: number, squareness: number): void;
 }
 
 export async function createWebGpuCardRenderer({
@@ -87,7 +93,9 @@ export async function createWebGpuCardRenderer({
   const sampler = device.createSampler({
     magFilter: 'linear',
     minFilter: 'linear',
+    mipmapFilter: 'linear',
   });
+  const generateMipmaps = createMipmapGenerator(device, sampler);
 
   const cardAspect = 0.718;
   const quadScale = 1.2;
@@ -124,7 +132,7 @@ export async function createWebGpuCardRenderer({
   device.queue.writeBuffer(indexBuffer, 0, indices);
 
   // Uniform layout (80 bytes / 20 floats):
-  // resolution(2) + pointer(2) + rotation(2) + time(1) + dpr(1) + perspective(1) + opacity(1) + foilBrightness(1) + patternScale(2) + cosmosOffset(2) + clipMode(1) + shinyKind(1) + hasMask(1) + padding(2)
+  // resolution(2) + pointer(2) + rotation(2) + time(1) + dpr(1) + perspective(1) + opacity(1) + foilBrightness(1) + reserved(2) + cosmosOffset(2) + clipMode(1) + shinyKind(1) + hasMask(1) + padding(2)
   const uniformBuffer = device.createBuffer({
     size: 80,
     usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
@@ -151,7 +159,7 @@ export async function createWebGpuCardRenderer({
   const pipelineCache = new Map<string, GPURenderPipeline>();
 
   function buildPipeline(effect: CardEffect): GPURenderPipeline {
-    const shaderModule = device.createShaderModule({ code: effect.shaderCode });
+    const shaderModule = device.createShaderModule({ code: cardSampling + effect.shaderCode });
     return device.createRenderPipeline({
       layout: pipelineLayout,
       vertex: {
@@ -256,8 +264,7 @@ export async function createWebGpuCardRenderer({
   let targetOpacity = 0;
   let currentOpacity = 0;
   let foilBrightness = 0.55;
-  let patternScaleX = 2.1;
-  let patternScaleY = 2.1;
+
   let cosmosOffsetX = 0;
   let cosmosOffsetY = 0;
   let artworkClipMode = 0;
@@ -343,13 +350,16 @@ export async function createWebGpuCardRenderer({
     return tex;
   }
 
-  async function createTextureFromUrl(url: string) {
+  async function createTextureFromUrl(url: string, mipmapped = false) {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Unable to load texture: ${url}`);
     const blob = await response.blob();
     const source = await createImageBitmap(blob);
     const tex = device.createTexture({
       size: [source.width, source.height, 1],
+      mipLevelCount: mipmapped
+        ? 1 + Math.floor(Math.log2(Math.max(source.width, source.height)))
+        : 1,
       format: 'rgba8unorm',
       usage:
         GPUTextureUsage.TEXTURE_BINDING |
@@ -361,6 +371,7 @@ export async function createWebGpuCardRenderer({
       source.height,
     ]);
     source.close();
+    if (mipmapped) generateMipmaps(tex);
     return tex;
   }
 
@@ -375,9 +386,13 @@ export async function createWebGpuCardRenderer({
     const foilUrl = getLocalFoilImageUrl(card, 'foils', categoryName, variant);
     const maskUrl = getLocalFoilImageUrl(card, 'masks', categoryName, variant);
     const [nextCardTexture, nextFoilTexture, nextMaskTexture] = await Promise.all([
-      createTextureFromUrl(url),
-      foilUrl ? createTextureFromUrl(foilUrl) : Promise.resolve(createSolidTexture([0, 0, 0, 255])),
-      maskUrl ? createTextureFromUrl(maskUrl) : Promise.resolve(createSolidTexture([0, 0, 0, 0])),
+      createTextureFromUrl(url, true),
+      foilUrl
+        ? createTextureFromUrl(foilUrl, true)
+        : Promise.resolve(createSolidTexture([0, 0, 0, 255])),
+      maskUrl
+        ? createTextureFromUrl(maskUrl, true)
+        : Promise.resolve(createSolidTexture([0, 0, 0, 0])),
     ]);
 
     const previousCardTexture = cardTexture;
@@ -422,8 +437,8 @@ export async function createWebGpuCardRenderer({
       cssPerspective,
       currentOpacity,
       foilBrightness,
-      patternScaleX,
-      patternScaleY,
+      0,
+      0,
       cosmosOffsetX,
       cosmosOffsetY,
       artworkClipMode,
@@ -456,11 +471,6 @@ export async function createWebGpuCardRenderer({
     device.queue.submit([commandEncoder.finish()]);
   }
 
-  function setPatternParams(scaleX: number, scaleY: number) {
-    patternScaleX = scaleX;
-    patternScaleY = scaleY;
-  }
-
   return {
     updateTexture,
     setPointer,
@@ -468,6 +478,5 @@ export async function createWebGpuCardRenderer({
     handlePointerLeave,
     resetPointer,
     render,
-    setPatternParams,
   };
 }

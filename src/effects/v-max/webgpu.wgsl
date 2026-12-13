@@ -334,7 +334,7 @@ fn afterStripeColor(layerUv: vec2f, box: vec2f) -> vec3f {
 
 fn sampleFoil(uv: vec2f) -> vec4f {
     if (uniforms.hasMask > 0.5) {
-        return textureSampleLevel(foilTexture, linearSampler, uv, 0.0);
+        return sampleCover(foilTexture, uv);
     }
     // No-mask fallback: vmaxbg tiled at 60% x 30%.
     return textureSampleLevel(vmaxBgTexture, linearSampler, fract(uv / vec2f(0.6, 0.3)), 0.0);
@@ -377,7 +377,7 @@ fn afterLayer(uv: vec2f, cardBox: vec2f) -> vec3f {
 // VMAX glare: radial white(0.75) 0% -> black(1.0) 120%, hard-light,
 // opacity 0.2 + 0.8 * pointer-from-center.
 fn glareLayer(uv: vec2f) -> vec4f {
-    let t = distance(uv, uniforms.pointer) / max(farthestCornerDist(uniforms.pointer), 0.001);
+    let t = circleRadiusFraction(uv, uniforms.pointer);
     let f = linearStep(0.0, 1.2, t);
     return vec4f(vec3f(1.0 - f), mix(0.75, 1.0, f));
 }
@@ -404,8 +404,8 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = textureSampleLevel(cardTexture, linearSampler, cardUV, 0.0);
-    let maskColor = textureSampleLevel(maskTexture, linearSampler, cardUV, 0.0);
+    let textureColor = sampleCard(cardUV);
+    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
     let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
 
