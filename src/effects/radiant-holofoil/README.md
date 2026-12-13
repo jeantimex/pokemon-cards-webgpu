@@ -55,11 +55,11 @@ Mean absolute RGB error against Chrome 158 on NVIDIA hardware, in 8-bit
 channel levels. Active scores average nine pointer positions and exclude
 shadows.
 
-| Card | Active before | Active after |
-| --- | ---: | ---: |
-| Radiant Alakazam | 5.58 | 1.53 |
-| Radiant Charizard | 6.45 | 1.27 |
-| Radiant Jirachi | 4.93 | 1.53 |
+| Card              | Active before | Active after |
+| ----------------- | ------------: | -----------: |
+| Radiant Alakazam  |          5.58 |         1.53 |
+| Radiant Charizard |          6.45 |         1.27 |
+| Radiant Jirachi   |          4.93 |         1.53 |
 
 All 27 active comparisons improved. Mean idle error fell from 2.27 to 0.44
 in the paired captures. Chrome sometimes rasterized the first idle CSS

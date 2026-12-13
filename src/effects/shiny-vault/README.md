@@ -75,14 +75,14 @@ before the result is projected onto the tilted card.
 Mean absolute RGB error against Chrome 158 on NVIDIA hardware, in 8-bit
 channel levels. Each score averages nine active poses and excludes shadows.
 
-| Card | Before | After |
-| --- | ---: | ---: |
-| Charizard VMAX | 11.41 | 5.25 |
-| Cinccino | 4.44 | 0.77 |
-| Galarian Darumaka | 4.24 | 0.78 |
-| Koffing | 5.39 | 0.90 |
-| Lapras V | 8.06 | 1.41 |
-| Minccino | 4.36 | 0.81 |
+| Card              | Before | After |
+| ----------------- | -----: | ----: |
+| Charizard VMAX    |  11.41 |  5.25 |
+| Cinccino          |   4.44 |  0.77 |
+| Galarian Darumaka |   4.24 |  0.78 |
+| Koffing           |   5.39 |  0.90 |
+| Lapras V          |   8.06 |  1.41 |
+| Minccino          |   4.36 |  0.81 |
 
 All 54 active comparisons improved. Charizard VMAX retains the largest
 difference in fine foil detail. An 11-frame slow drag per card found one

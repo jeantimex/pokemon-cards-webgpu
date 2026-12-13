@@ -1,0 +1,582 @@
+{
+  "browser": "158.0.8127.109",
+  "hardware": [
+    "nvidia",
+    "blackwell",
+    ""
+  ],
+  "items": [
+    {
+      "category": "Common & Uncommon",
+      "name": "Bulbasaur",
+      "id": "sm35-1",
+      "index": 0
+    },
+    {
+      "category": "Common & Uncommon",
+      "name": "Charmander",
+      "id": "sm115-7",
+      "index": 1
+    },
+    {
+      "category": "Common & Uncommon",
+      "name": "Squirtle",
+      "id": "sm10-33",
+      "index": 2
+    },
+    {
+      "category": "Galaxy/Cosmos Holofoil",
+      "name": "Eevee",
+      "id": "swshp-SWSH127",
+      "index": 0
+    },
+    {
+      "category": "Galaxy/Cosmos Holofoil",
+      "name": "Morpeko",
+      "id": "swshp-SWSH012",
+      "index": 1
+    },
+    {
+      "category": "Galaxy/Cosmos Holofoil",
+      "name": "Professor's Research",
+      "id": "swsh45-60",
+      "index": 2
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Celebi",
+      "id": "swsh4-9",
+      "index": 0
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Jirachi",
+      "id": "swsh4-119",
+      "index": 1
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Kyogre",
+      "id": "swsh45-21",
+      "index": 2
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Raikou",
+      "id": "swsh4-50",
+      "index": 3
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Rayquaza",
+      "id": "swsh4-138",
+      "index": 4
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Reshiram",
+      "id": "swsh45-17",
+      "index": 5
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Yveltal",
+      "id": "swsh45-46",
+      "index": 6
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Zacian",
+      "id": "swsh4-82",
+      "index": 7
+    },
+    {
+      "category": "Holofoil Amazing Rare",
+      "name": "Zamazenta",
+      "id": "swsh4-102",
+      "index": 8
+    },
+    {
+      "category": "Holofoil Rare",
+      "name": "Articuno",
+      "id": "pgo-24",
+      "index": 0
+    },
+    {
+      "category": "Holofoil Rare",
+      "name": "Boss's Orders",
+      "id": "swsh9-132",
+      "index": 1
+    },
+    {
+      "category": "Holofoil Rare",
+      "name": "Gengar",
+      "id": "swsh1-85",
+      "index": 2
+    },
+    {
+      "category": "Holofoil Rare",
+      "name": "Moltres",
+      "id": "pgo-12",
+      "index": 3
+    },
+    {
+      "category": "Holofoil Rare",
+      "name": "Tyranitar",
+      "id": "pgo-43",
+      "index": 4
+    },
+    {
+      "category": "Holofoil Rare",
+      "name": "Zapdos",
+      "id": "pgo-29",
+      "index": 5
+    },
+    {
+      "category": "Pokemon V",
+      "name": "Dragonite V",
+      "id": "pgo-49",
+      "index": 0
+    },
+    {
+      "category": "Pokemon V",
+      "name": "Lugia V",
+      "id": "swsh12-138",
+      "index": 1
+    },
+    {
+      "category": "Pokemon V",
+      "name": "Rayquaza V",
+      "id": "swsh7-110",
+      "index": 2
+    },
+    {
+      "category": "Pokemon V (Alternate Art)",
+      "name": "Celebi V",
+      "id": "swsh8-245",
+      "index": 0
+    },
+    {
+      "category": "Pokemon V (Alternate Art)",
+      "name": "Flareon V",
+      "id": "swshp-SWSH179",
+      "index": 1
+    },
+    {
+      "category": "Pokemon V (Alternate Art)",
+      "name": "Giratina V",
+      "id": "swsh11-186",
+      "index": 2
+    },
+    {
+      "category": "Pokemon V (Alternate Art)",
+      "name": "Jolteon V",
+      "id": "swshp-SWSH183",
+      "index": 3
+    },
+    {
+      "category": "Pokemon V (Alternate Art)",
+      "name": "Origin Forme Dialga V",
+      "id": "swsh10-177",
+      "index": 4
+    },
+    {
+      "category": "Pokemon V (Alternate Art)",
+      "name": "Vaporeon V",
+      "id": "swshp-SWSH181",
+      "index": 5
+    },
+    {
+      "category": "Pokemon V (Full Art)",
+      "name": "Mew V",
+      "id": "swsh8-250",
+      "index": 0
+    },
+    {
+      "category": "Pokemon V (Full Art)",
+      "name": "Scizor V",
+      "id": "swsh3-183",
+      "index": 1
+    },
+    {
+      "category": "Pokemon V (Full Art)",
+      "name": "Unown V",
+      "id": "swsh12-176",
+      "index": 2
+    },
+    {
+      "category": "Radiant Holofoil",
+      "name": "Radiant Alakazam",
+      "id": "swsh12-59",
+      "index": 0
+    },
+    {
+      "category": "Radiant Holofoil",
+      "name": "Radiant Charizard",
+      "id": "pgo-11",
+      "index": 1
+    },
+    {
+      "category": "Radiant Holofoil",
+      "name": "Radiant Jirachi",
+      "id": "swsh12-120",
+      "index": 2
+    },
+    {
+      "category": "Rainbow Rare",
+      "name": "Alolan Vulpix VSTAR",
+      "id": "swsh12-197",
+      "index": 0
+    },
+    {
+      "category": "Rainbow Rare",
+      "name": "Furisode Girl",
+      "id": "swsh12-205",
+      "index": 1
+    },
+    {
+      "category": "Rainbow Rare",
+      "name": "Irida",
+      "id": "swsh10-204",
+      "index": 2
+    },
+    {
+      "category": "Rainbow Rare",
+      "name": "Mew VMAX",
+      "id": "swsh8-268",
+      "index": 3
+    },
+    {
+      "category": "Rainbow Rare",
+      "name": "Pikachu VMAX",
+      "id": "swsh4-188",
+      "index": 4
+    },
+    {
+      "category": "Rainbow Rare",
+      "name": "Whimsicott VSTAR",
+      "id": "swsh9-175",
+      "index": 5
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Bidoof",
+      "id": "swsh9-120",
+      "index": 0
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Dedenne",
+      "id": "swsh12-85",
+      "index": 1
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Morpeko",
+      "id": "swsh12-116",
+      "index": 2
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Onix",
+      "id": "swsh8-138",
+      "index": 3
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Pikachu",
+      "id": "swsh12-49",
+      "index": 4
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Pok\u00e9 Kid",
+      "id": "swsh1-173",
+      "index": 5
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Pok\u00e9Stop",
+      "id": "pgo-69",
+      "index": 6
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Togedemaru",
+      "id": "swsh12-127",
+      "index": 7
+    },
+    {
+      "category": "Reverse Holo non-rares",
+      "name": "Ultra Ball",
+      "id": "swsh9-150",
+      "index": 8
+    },
+    {
+      "category": "Secret Rare (Gold)",
+      "name": "Arceus VSTAR",
+      "id": "swsh9-184",
+      "index": 0
+    },
+    {
+      "category": "Secret Rare (Gold)",
+      "name": "Flaaffy",
+      "id": "swsh8-280",
+      "index": 1
+    },
+    {
+      "category": "Secret Rare (Gold)",
+      "name": "Mew VMAX",
+      "id": "swsh11tg-TG30",
+      "index": 2
+    },
+    {
+      "category": "Secret Rare (Gold)",
+      "name": "Path to the Peak",
+      "id": "swsh10-213",
+      "index": 3
+    },
+    {
+      "category": "Secret Rare (Gold)",
+      "name": "Pikachu",
+      "id": "swsh12pt5-160",
+      "index": 4
+    },
+    {
+      "category": "Secret Rare (Gold)",
+      "name": "Twin Energy",
+      "id": "swsh2-209",
+      "index": 5
+    },
+    {
+      "category": "Secret Rare (Gold)",
+      "name": "Ultra Ball",
+      "id": "swsh9-186",
+      "index": 6
+    },
+    {
+      "category": "Shiny Vault",
+      "name": "Charizard VMAX",
+      "id": "swsh45sv-SV107",
+      "index": 0
+    },
+    {
+      "category": "Shiny Vault",
+      "name": "Cinccino",
+      "id": "swsh45sv-SV094",
+      "index": 1
+    },
+    {
+      "category": "Shiny Vault",
+      "name": "Galarian Darumaka",
+      "id": "swsh45sv-SV023",
+      "index": 2
+    },
+    {
+      "category": "Shiny Vault",
+      "name": "Koffing",
+      "id": "swsh45sv-SV076",
+      "index": 3
+    },
+    {
+      "category": "Shiny Vault",
+      "name": "Lapras V",
+      "id": "swsh45sv-SV110",
+      "index": 4
+    },
+    {
+      "category": "Shiny Vault",
+      "name": "Minccino",
+      "id": "swsh45sv-SV093",
+      "index": 5
+    },
+    {
+      "category": "Trainer Gallery (V)",
+      "name": "Mimikyu V",
+      "id": "swsh9tg-TG16",
+      "index": 0
+    },
+    {
+      "category": "Trainer Gallery (V)",
+      "name": "Pikachu V",
+      "id": "swsh11tg-TG16",
+      "index": 1
+    },
+    {
+      "category": "Trainer Gallery (V)",
+      "name": "Single Strike Urshifu V",
+      "id": "swsh9tg-TG18",
+      "index": 2
+    },
+    {
+      "category": "Trainer Gallery (VMax)",
+      "name": "Mimikyu VMAX",
+      "id": "swsh9tg-TG17",
+      "index": 0
+    },
+    {
+      "category": "Trainer Gallery (VMax)",
+      "name": "Pikachu VMAX",
+      "id": "swsh11tg-TG17",
+      "index": 1
+    },
+    {
+      "category": "Trainer Gallery (VMax)",
+      "name": "Single Strike Urshifu VMAX",
+      "id": "swsh9tg-TG19",
+      "index": 2
+    },
+    {
+      "category": "Trainer Gallery Holofoil",
+      "name": "Charizard",
+      "id": "swsh11tg-TG03",
+      "index": 0
+    },
+    {
+      "category": "Trainer Gallery Holofoil",
+      "name": "Milotic",
+      "id": "swsh12tg-TG02",
+      "index": 1
+    },
+    {
+      "category": "Trainer Gallery Holofoil",
+      "name": "Pikachu",
+      "id": "swsh11tg-TG05",
+      "index": 2
+    },
+    {
+      "category": "Trainer Holo",
+      "name": "Barry",
+      "id": "swsh9-167",
+      "index": 0
+    },
+    {
+      "category": "Trainer Holo",
+      "name": "Kabu",
+      "id": "swsh11tg-TG26",
+      "index": 1
+    },
+    {
+      "category": "Trainer Holo",
+      "name": "Marnie",
+      "id": "swsh1-200",
+      "index": 2
+    },
+    {
+      "category": "Trainer Holo",
+      "name": "Nessa",
+      "id": "swsh11tg-TG27",
+      "index": 3
+    },
+    {
+      "category": "Trainer Holo",
+      "name": "Peonia",
+      "id": "swsh6-196",
+      "index": 4
+    },
+    {
+      "category": "Trainer Holo",
+      "name": "Professor Burnet",
+      "id": "swsh12tg-TG26",
+      "index": 5
+    },
+    {
+      "category": "VMax",
+      "name": "Ditto VMAX",
+      "id": "swsh45-51",
+      "index": 0
+    },
+    {
+      "category": "VMax",
+      "name": "Gyarados VMAX",
+      "id": "swsh7-29",
+      "index": 1
+    },
+    {
+      "category": "VMax",
+      "name": "Kingler VMAX",
+      "id": "swsh9-29",
+      "index": 2
+    },
+    {
+      "category": "VMax (Alternate/Rainbow)",
+      "name": "Espeon VMAX",
+      "id": "swsh8-270",
+      "index": 0
+    },
+    {
+      "category": "VMax (Alternate/Rainbow)",
+      "name": "Gengar VMAX",
+      "id": "swsh8-271",
+      "index": 1
+    },
+    {
+      "category": "VMax (Alternate/Rainbow)",
+      "name": "Umbreon VMAX",
+      "id": "swsh7-215",
+      "index": 2
+    },
+    {
+      "category": "VStar",
+      "name": "Charizard VSTAR",
+      "id": "swsh9-18",
+      "index": 0
+    },
+    {
+      "category": "VStar",
+      "name": "Lucario VSTAR",
+      "id": "swshp-SWSH214",
+      "index": 1
+    },
+    {
+      "category": "VStar",
+      "name": "Mewtwo VSTAR",
+      "id": "pgo-31",
+      "index": 2
+    }
+  ],
+  "poses": {
+    "idle": null,
+    "center": [
+      0.5,
+      0.5
+    ],
+    "left": [
+      0.22,
+      0.5
+    ],
+    "right": [
+      0.78,
+      0.5
+    ],
+    "top": [
+      0.5,
+      0.22
+    ],
+    "bottom": [
+      0.5,
+      0.78
+    ],
+    "TL": [
+      0.22,
+      0.22
+    ],
+    "TR": [
+      0.78,
+      0.22
+    ],
+    "BL": [
+      0.22,
+      0.78
+    ],
+    "BR": [
+      0.78,
+      0.78
+    ]
+  },
+  "unused": [
+    "swshp-SWSH180",
+    "swshp-SWSH182",
+    "swshp-SWSH184"
+  ]
+}

@@ -1,24 +1,3 @@
-struct Uniforms {
-    resolution: vec2f,
-    pointer: vec2f,
-    rotation: vec2f,
-    time: f32,
-    dpr: f32,
-    perspective: f32,
-    opacity: f32,
-    foilBrightness: f32,
-    patternScaleX: f32,
-    patternScaleY: f32,
-    cosmosOffsetX: f32,
-    cosmosOffsetY: f32,
-    clipMode: f32,
-    shinyKind: f32,
-    hasMask: f32,
-    _pad0: f32,
-    _pad1: f32,
-};
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var linearSampler: sampler;
 @group(0) @binding(2) var cardTexture: texture_2d<f32>;
 @group(0) @binding(3) var foilTexture: texture_2d<f32>;
@@ -55,11 +34,6 @@ fn vertexMain(@location(0) pos: vec2f, @location(1) uv: vec2f) -> VertexOutput {
     output.uv = uv;
     output.localPos = pos;
     return output;
-}
-
-fn sdRoundedRect(p: vec2f, b: vec2f, r: f32) -> f32 {
-    let q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
 }
 
 fn getCardSize() -> vec2f {
@@ -116,12 +90,6 @@ fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> v
     let gray = dot(c, vec3f(0.2126, 0.7152, 0.0722));
     c = mix(vec3f(gray), c, saturate);
     return clamp(c, vec3f(0.0), vec3f(1.0));
-}
-
-fn alphaOver(bottom: vec4f, top: vec4f) -> vec4f {
-    let a = top.a + bottom.a * (1.0 - top.a);
-    let rgb = (top.rgb * top.a + bottom.rgb * bottom.a * (1.0 - top.a)) / max(a, 0.0001);
-    return vec4f(rgb, a);
 }
 
 // CSS linear-gradient projection: angle in degrees (0 = to top, clockwise),
@@ -196,7 +164,7 @@ fn rainbowLayer(uv: vec2f, angle: f32, pos: vec2f) -> vec3f {
     return rainbowGradient(cssLinearGradientT(tile, angle, getCardSize() * 4.0));
 }
 
-fn paintCard(uv: vec2f, foil: vec3f, mask: f32, opacity: f32) -> vec4f {
+fn paintCard(uv: vec2f, opacity: f32) -> vec4f {
     let pfc = pointerFromCenter();
     let glare = glareGradient(uv);
     let glareFiltered = applyFilter(glare.rgb, 0.9, 2.0, 1.0);
@@ -206,7 +174,6 @@ fn paintCard(uv: vec2f, foil: vec3f, mask: f32, opacity: f32) -> vec4f {
     let hueSize = vec2f(2.0, 4.0);
     let hueUv = backgroundSampleUv(uv, hueSize, vec2f(0.0, bg.y));
     let hue = hueStripeGradient(cssLinearGradientT(hueUv, 133.0, getCardSize() * hueSize));
-    let beforeOpacity = (pfc + 0.6) * 0.4 * select(0.0, mask, uniforms.hasMask > 0.5);
     let afterOpacity = min(1.2 - pfc * 0.5, 1.0);
 
     // Composite both backgrounds at the same card-local pixel centers. Filtering
@@ -215,8 +182,6 @@ fn paintCard(uv: vec2f, foil: vec3f, mask: f32, opacity: f32) -> vec4f {
     let pixel = paintedUv(uv) * size - 0.5;
     let origin = floor(pixel) + 0.5;
     let f = fract(pixel);
-    let footprint = vec2f(textureDimensions(glitterTexture)) / (size * 0.25);
-    let lod = max(0.0, log2(min(footprint.x, footprint.y)) - 1.5);
     let cardFootprint = vec2f(textureDimensions(cardTexture)) / size;
     // Compensate for the additional bilinear filter when projecting the artwork.
     let cardLod = max(0.0, log2(max(cardFootprint.x, cardFootprint.y)) - 0.4);
@@ -225,11 +190,13 @@ fn paintCard(uv: vec2f, foil: vec3f, mask: f32, opacity: f32) -> vec4f {
         let corner = vec2f(f32(i & 1u), f32(i >> 1u));
         let weight = mix(1.0 - f, f, corner);
         let pos = (origin + corner) / size;
-        let tile = (pos - 0.375) / 0.25;
-        let glitter = textureSampleLevel(glitterTexture, repeatSampler, tile, lod).rgb;
+        let mask = select(1.0, paintCover(maskTexture, pos, size, 0.0).a, uniforms.hasMask > 0.5);
+        let beforeOpacity = (pfc + 0.6) * 0.4 * select(0.0, mask, uniforms.hasMask > 0.5);
+        let tile = (pos * size / (getCardSize() * uniforms.resolution.y) - 0.375) / 0.25;
+        let glitter = paintTile(glitterTexture, tile, 0.25);
         var shine = overlayBlend(base, glitter);
         shine = mix(shine, luminosityBlend(shine, hue), 0.75);
-        shine = mix(shine, colorDodgeBlend(shine, foil), beforeOpacity);
+        shine = mix(shine, colorDodgeBlend(shine, applyFilter(paintCover(foilTexture, pos, size, 0.0).rgb, 1.5, 1.5, 1.0)), beforeOpacity);
         let after = applyFilter(overlayBlend(upper, glitter), pfc * 0.5 + 0.6, 3.0, 1.0);
         shine = mix(shine, colorDodgeBlend(shine, after), afterOpacity);
         shine = applyFilter(shine, pfc * 0.3 + 0.3, 3.0, 1.8);
@@ -246,38 +213,22 @@ fn paintCard(uv: vec2f, foil: vec3f, mask: f32, opacity: f32) -> vec4f {
 @fragment
 fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @location(0) vec4f {
     let cardSize = getCardSize();
-    let cornerRadius = 0.04;
-    let pxToLocal = 2.0 * uniforms.dpr / uniforms.resolution.y;
-    let dist = sdRoundedRect(localPos, cardSize, cornerRadius);
-
-    let shadowOffset = 22.0 * pxToLocal;
-    let shadowBlur = 34.0 * pxToLocal;
-    let shadowSpread = -7.0 * pxToLocal;
-    let shadowPos = localPos - vec2f(0.0, -shadowOffset);
-    let shadowSize = cardSize + vec2f(shadowSpread);
-    let shadowRadius = max(cornerRadius + shadowSpread, 0.0);
-    let shadowDist = sdRoundedRect(shadowPos, shadowSize, shadowRadius);
-    let shadowAlpha = 1.0 - smoothstep(-shadowBlur, shadowBlur, shadowDist);
-    let shadowColor = vec4f(0.0, 0.0, 0.0, shadowAlpha);
-
+    let box = cardBox(localPos, cardSize);
+    let dist = cardDistance(box.xy, box.zw);
     let cardUV = vec2f(
         (localPos.x / (cardSize.x * 2.0)) + 0.5,
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
-    let mask = select(1.0, sampleCover(maskTexture, cardUV).a, uniforms.hasMask > 0.5);
-    let foil = applyFilter(sampleCover(foilTexture, cardUV).rgb, 1.5, 1.5, 1.0);
+    let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
     // Before the first interaction Chrome paints the artwork directly. Once
     // easing starts, opacity approaches zero and the transformed layer persists.
     var card: vec4f;
     if (uniforms.opacity == 0.0) {
         card = sampleCard(cardUV);
     } else {
-        card = paintCard(cardUV, foil, mask, uniforms.opacity * cardMask);
+        card = paintCard(cardUV, uniforms.opacity * cardMask);
     }
     let finalCard = vec4f(card.rgb, card.a * cardMask);
-    let finalColor = alphaOver(shadowColor, finalCard);
-    if (finalColor.a <= 0.0) { discard; }
-    return finalColor;
+    return compositeCard(finalCard, box.xy, box.zw);
 }

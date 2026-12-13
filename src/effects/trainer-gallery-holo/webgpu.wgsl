@@ -1,24 +1,3 @@
-struct Uniforms {
-    resolution: vec2f,
-    pointer: vec2f,
-    rotation: vec2f,
-    time: f32,
-    dpr: f32,
-    perspective: f32,
-    opacity: f32,
-    foilBrightness: f32,
-    patternScaleX: f32,
-    patternScaleY: f32,
-    cosmosOffsetX: f32,
-    cosmosOffsetY: f32,
-    clipMode: f32,
-    shinyKind: f32,
-    hasMask: f32,
-    _pad0: f32,
-    _pad1: f32,
-};
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var linearSampler: sampler;
 @group(0) @binding(2) var cardTexture: texture_2d<f32>;
 @group(0) @binding(4) var maskTexture: texture_2d<f32>;
@@ -53,11 +32,6 @@ fn vertexMain(@location(0) pos: vec2f, @location(1) uv: vec2f) -> VertexOutput {
     output.uv = uv;
     output.localPos = pos;
     return output;
-}
-
-fn sdRoundedRect(p: vec2f, b: vec2f, r: f32) -> f32 {
-    let q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
 }
 
 fn getCardSize() -> vec2f {
@@ -171,32 +145,17 @@ fn afterEllipse(uv: vec2f) -> vec4f {
     let size = vec2f(4.0, 5.0);
     let layerUv = backgroundSampleUv(uv, size, vec2f(0.5, 0.5));
     let center = uniforms.pointer * 0.5 + vec2f(0.25);
-    let box = vec2f(0.718, 1.0) * size;
-
-    // Farthest-side radii set the ellipse aspect; scale so it passes through
-    // the farthest corner.
-    let rx = max(center.x, 1.0 - center.x) * box.x;
-    let ry = max(center.y, 1.0 - center.y) * box.y;
-    let c0 = abs(vec2f(0.0, 0.0) - center) * box;
-    let c1 = abs(vec2f(1.0, 0.0) - center) * box;
-    let c2 = abs(vec2f(0.0, 1.0) - center) * box;
-    let c3 = abs(vec2f(1.0, 1.0) - center) * box;
-    let k0 = length(c0 / vec2f(rx, ry));
-    let k1 = length(c1 / vec2f(rx, ry));
-    let k2 = length(c2 / vec2f(rx, ry));
-    let k3 = length(c3 / vec2f(rx, ry));
-    let k = max(max(k0, k1), max(k2, k3));
-
-    let d = (layerUv - center) * box;
-    let t = length(d / vec2f(rx, ry)) / max(k, 0.001);
+    // Normalize by the farthest sides. The farthest corner then lies at (1, 1).
+    let radii = max(center, 1.0 - center);
+    let t = length((layerUv - center) / radii) / sqrt(2.0);
 
     let white = vec4f(1.0, 1.0, 1.0, 1.0);
     let magenta = vec4f(0.220, 0.000, 0.220, 0.6);
     let gray = vec4f(0.220, 0.220, 0.220, 1.0);
     if (t < 0.40) {
-        return mix(white, magenta, linearStep(0.05, 0.40, t));
+        return gradientMix(white, magenta, linearStep(0.05, 0.40, t));
     }
-    return mix(magenta, gray, linearStep(0.40, 1.20, t));
+    return gradientMix(magenta, gray, linearStep(0.40, 1.20, t));
 }
 
 // Glare: soft-light radial, white 10%, white(0.6) 35%, slate 60%.
@@ -211,75 +170,74 @@ fn glareRadial(uv: vec2f) -> vec4f {
     if (t < 0.35) {
         return mix(white, faint, linearStep(0.10, 0.35, t));
     }
-    return mix(faint, slate, linearStep(0.35, 0.60, t));
+    return gradientMix(faint, slate, linearStep(0.35, 0.60, t));
 }
 
-// clip-path: var(--clip-borders) = inset(2.8% 4%) — shine stays inside the
-// card border (the rounded corners are covered by the outer card mask).
-fn borderClip(uv: vec2f) -> f32 {
-    return select(0.0, 1.0, uv.x >= 0.04 && uv.x <= 0.96 && uv.y >= 0.028 && uv.y <= 0.972);
+// The parent shine uses inset(2.8% 4% round 2.55% / 1.5%).
+fn insideShine(uv: vec2f) -> bool {
+    let radius = vec2f(0.0255, 0.015);
+    let corner = max(abs(uv - 0.5) - vec2f(0.46, 0.472) + radius, vec2f(0));
+    return length(corner / radius) <= 1.0;
 }
 
 @fragment
 fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @location(0) vec4f {
     let cardSize = getCardSize();
-    let cornerRadius = 0.04;
-    let pxToLocal = 2.0 * uniforms.dpr / uniforms.resolution.y;
-    let dist = sdRoundedRect(localPos, cardSize, cornerRadius);
-
-    let shadowOffset = 22.0 * pxToLocal;
-    let shadowBlur = 34.0 * pxToLocal;
-    let shadowSpread = -7.0 * pxToLocal;
-    let shadowPos = localPos - vec2f(0.0, -shadowOffset);
-    let shadowSize = cardSize + vec2f(shadowSpread);
-    let shadowRadius = max(cornerRadius + shadowSpread, 0.0);
-    let shadowDist = sdRoundedRect(shadowPos, shadowSize, shadowRadius);
-    let shadowAlpha = 1.0 - smoothstep(-shadowBlur, shadowBlur, shadowDist);
-    let shadowColor = vec4f(0.0, 0.0, 0.0, shadowAlpha);
-
+    let box = cardBox(localPos, cardSize);
+    let dist = cardDistance(box.xy, box.zw);
     let cardUV = vec2f(
         (localPos.x / (cardSize.x * 2.0)) + 0.5,
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = sampleCard(cardUV);
-    let maskColor = sampleCover(maskTexture, cardUV);
-    let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
-    let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
-    let pfc = pointerFromCenter();
-    let cardBox = vec2f(0.718, 1.0);
+    let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
+    var card: vec4f;
+    if (uniforms.opacity == 0.0) {
+        card = sampleCard(cardUV);
+    } else {
+        let opacity = uniforms.opacity * cardMask;
+        let pfc = pointerFromCenter();
+        let glare = glareRadial(cardUV);
+        let rainbow = rainbowGradient(cardUV, cardSize);
+        let after = afterEllipse(cardUV);
+        let filtered = applyFilter(after.rgb, pfc * 0.2 + 0.4, 0.85, 1.1);
+        // Hard-light blends only with the covered part of the 75% opaque rainbow.
+        let blended = mix(filtered, hardLightBlend(rainbow, filtered), 0.75);
 
-    // Shine group: the 0.75-alpha rainbow is the element background; the
-    // ellipse :after (own filter) hard-lights into it; the element filter
-    // applies to the composite, which color-dodges onto the card.
-    let rainbow = rainbowGradient(cardUV, cardBox);
-    let rainbowAlpha = 0.75;
+        // Reconstruct the browser's flat artwork grid before projecting it.
+        let size = floor(cardSize * uniforms.resolution.y / uniforms.dpr + 0.5) * uniforms.dpr;
+        let pixel = paintedUv(cardUV) * size - 0.5;
+        let origin = floor(pixel) + 0.5;
+        let f = fract(pixel);
+        let footprint = vec2f(textureDimensions(cardTexture)) / size;
+        let lod = max(0.0, log2(max(footprint.x, footprint.y)) - 0.4);
+        let maskDims = vec2f(textureDimensions(maskTexture));
+        let ratio = size / maskDims;
+        let scale = max(ratio.x, ratio.y);
+        let maskSize = max(size, floor(maskDims * scale));
+        let maskOrigin = floor((size - maskSize) * 0.5 + 0.5);
+        let maskLod = max(0.0, -log2(scale));
 
-    let after = afterEllipse(cardUV);
-    let afterFiltered = applyFilter(after.rgb, pfc * 0.2 + 0.4, 0.85, 1.1);
-
-    let groupRgb = after.a * (1.0 - rainbowAlpha) * afterFiltered
-        + after.a * rainbowAlpha * hardLightBlend(rainbow, afterFiltered)
-        + (1.0 - after.a) * rainbowAlpha * rainbow;
-    let groupAlpha = after.a + rainbowAlpha * (1.0 - after.a);
-    let shine = applyFilter(groupRgb / max(groupAlpha, 0.001), pfc * 0.3 + 0.5, 2.3, 1.0);
-
-    var cardRgb = textureColor.rgb;
-    cardRgb = mix(
-        cardRgb,
-        colorDodgeBlend(cardRgb, shine),
-        groupAlpha * borderClip(cardUV) * foilMask * uniforms.opacity * cardMask
-    );
-
-    let glare = glareRadial(cardUV);
-    cardRgb = mix(
-        cardRgb,
-        softLightBlend(cardRgb, glare.rgb),
-        glare.a * uniforms.opacity * cardMask
-    );
-
-    let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
-    let finalColor = alphaOver(shadowColor, finalCard);
-    if (finalColor.a <= 0.0) { discard; }
-    return finalColor;
+        card = vec4f(0);
+        for (var i = 0u; i < 4u; i++) {
+            let corner = vec2f(f32(i & 1u), f32(i >> 1u));
+            let weight = mix(1.0 - f, f, corner);
+            let pos = origin + corner;
+            let point = pos / size;
+            let art = textureSampleLevel(cardTexture, linearSampler, point, lod);
+            var rgb = mix(art.rgb, softLightBlend(art.rgb, glare.rgb), glare.a * opacity);
+            if (insideShine(point)) {
+                // CSS masks ::after and the filtered parent independently.
+                let maskUv = (pos - maskOrigin) / maskSize;
+                let alpha = textureSampleLevel(maskTexture, linearSampler, maskUv, maskLod).a;
+                let mask = select(1.0, alpha, uniforms.hasMask > 0.5);
+                let group = alphaOver(vec4f(rainbow, 0.75), vec4f(blended, after.a * mask));
+                let shine = applyFilter(group.rgb, pfc * 0.3 + 0.5, 2.3, 1.0);
+                rgb = mix(rgb, colorDodgeBlend(rgb, shine), group.a * mask * opacity);
+            }
+            card += weight.x * weight.y * vec4f(rgb, art.a);
+        }
+    }
+    let finalCard = vec4f(card.rgb, card.a * cardMask);
+    return compositeCard(finalCard, box.xy, box.zw);
 }

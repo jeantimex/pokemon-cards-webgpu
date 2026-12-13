@@ -1,3 +1,4 @@
+import cardShadow from './card-shadow.wgsl?raw';
 import cardSampling from './card-sampling.wgsl?raw';
 import { createMipmapGenerator } from './mipmaps';
 import type { CardPointer } from '../ui/css-card-controller';
@@ -12,6 +13,18 @@ import { appUrl } from '../app/asset-url';
 interface WebGpuCardRendererOptions {
   canvas: HTMLCanvasElement;
   webgpuPane: HTMLElement;
+}
+
+// CSS "ease" is cubic-bezier(0.25, 0.1, 0.25, 1). Solve x(t) for
+// elapsed time, then use y(t) to interpolate the box-shadow layers.
+function shadowEase(progress: number) {
+  if (progress >= 1) return 1;
+  let t = progress;
+  for (let i = 0; i < 5; i++) {
+    const x = t * (0.75 + t * (t - 0.75));
+    t -= (x - progress) / (0.75 + t * (3 * t - 1.5));
+  }
+  return t * (0.3 + t * (2.4 - 1.7 * t));
 }
 
 function getReverseHoloFoilBrightness(card: Card) {
@@ -54,6 +67,7 @@ export interface WebGpuCardRenderer {
   handlePointerMove(event: PointerEvent): CardPointer;
   handlePointerLeave(): void;
   resetPointer(): void;
+  setFocus(focused: boolean, color: string): void;
   render(): void;
 }
 
@@ -137,10 +151,10 @@ export async function createWebGpuCardRenderer({
   });
   device.queue.writeBuffer(indexBuffer, 0, indices);
 
-  // Uniform layout (80 bytes / 20 floats):
-  // resolution(2) + pointer(2) + rotation(2) + time(1) + dpr(1) + perspective(1) + opacity(1) + foilBrightness(1) + reserved(2) + cosmosOffset(2) + clipMode(1) + shinyKind(1) + hasMask(1) + viewportWidth(1) + padding(1)
+  // Uniform layout (96 bytes / 24 floats):
+  // resolution(2) + pointer(2) + rotation(2) + time(1) + dpr(1) + perspective(1) + opacity(1) + foilBrightness(1) + reserved(2) + cosmosOffset(2) + clipMode(1) + shinyKind(1) + hasMask(1) + viewportWidth(1) + padding(1) + focusGlow(4)
   const uniformBuffer = device.createBuffer({
-    size: 80,
+    size: 96,
     usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
   });
 
@@ -166,7 +180,9 @@ export async function createWebGpuCardRenderer({
   const pipelineCache = new Map<string, GPURenderPipeline>();
 
   function buildPipeline(effect: CardEffect): GPURenderPipeline {
-    const shaderModule = device.createShaderModule({ code: cardSampling + effect.shaderCode });
+    const shaderModule = device.createShaderModule({
+      code: cardShadow + cardSampling + effect.shaderCode,
+    });
     return device.createRenderPipeline({
       layout: pipelineLayout,
       vertex: {
@@ -321,6 +337,17 @@ export async function createWebGpuCardRenderer({
     targetOpacity = 1;
   }
 
+  canvas.addEventListener('pointerdown', (event) => {
+    const bounds = getCardBounds();
+    if (
+      Math.abs(event.clientX - bounds.cardLeft - bounds.width / 2) > bounds.width / 2 ||
+      Math.abs(event.clientY - bounds.cardTop - bounds.height / 2) > bounds.height / 2
+    ) {
+      event.preventDefault();
+      canvas.blur();
+    }
+  });
+
   function handlePointerMove(event: PointerEvent) {
     const bounds = getCardBounds();
     const pointer = {
@@ -337,7 +364,7 @@ export async function createWebGpuCardRenderer({
 
   function resizeCanvas() {
     devicePixelRatio = window.devicePixelRatio || 1;
-    const rect = webgpuPane.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     renderWidth = Math.max(1, Math.round(rect.width * devicePixelRatio));
     renderHeight = Math.max(1, Math.round(rect.height * devicePixelRatio));
     if (canvas.width !== renderWidth || canvas.height !== renderHeight) {
@@ -422,7 +449,27 @@ export async function createWebGpuCardRenderer({
     previousMaskTexture.destroy();
   }
 
+  let glow = [0, 0, 0];
+  let focus = 0;
+  let focusStart = 0;
+  let focusTarget = 0;
+  let focusTime = 0;
+
+  function setFocus(focused: boolean, color: string) {
+    // The reference card resolves the type-specific --card-glow to sRGB.
+    const channels = color.match(/[\d.]+/g);
+    if (focused && channels && channels.length >= 3) {
+      glow = channels.slice(0, 3).map((v) => Number(v) / 255);
+    }
+    if (focusTarget === Number(focused)) return;
+    focusStart = focus;
+    focusTarget = focused ? 1 : 0;
+    focusTime = performance.now();
+  }
+
   function render() {
+    const progress = Math.min(1, (performance.now() - focusTime) / 400);
+    focus = focusStart + (focusTarget - focusStart) * shadowEase(progress);
     currentMouseX += (targetMouseX - currentMouseX) * 0.15;
     currentMouseY += (targetMouseY - currentMouseY) * 0.15;
     currentRotationX += (targetRotationX - currentRotationX) * 0.15;
@@ -452,6 +499,8 @@ export async function createWebGpuCardRenderer({
       activeHasMask,
       window.innerWidth,
       0,
+      ...glow,
+      focus,
     ]);
     device.queue.writeBuffer(uniformBuffer, 0, uniformData);
 
@@ -461,7 +510,7 @@ export async function createWebGpuCardRenderer({
       colorAttachments: [
         {
           view: textureView,
-          clearValue: { r: 0.2235, g: 0.2314, b: 0.2706, a: 1.0 },
+          clearValue: { r: 0, g: 0, b: 0, a: 0 },
           loadOp: 'clear',
           storeOp: 'store',
         },
@@ -483,6 +532,7 @@ export async function createWebGpuCardRenderer({
     handlePointerMove,
     handlePointerLeave,
     resetPointer,
+    setFocus,
     render,
   };
 }

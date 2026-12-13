@@ -1,0 +1,89 @@
+entry,category,id,card,css_peaks,gpu_peaks,excess,delta_mae
+0,Common & Uncommon,sm35-1,Bulbasaur,0,0,0,0.1922
+1,Common & Uncommon,sm115-7,Charmander,0,0,0,0.2027
+2,Common & Uncommon,sm10-33,Squirtle,0,0,0,0.1991
+3,Galaxy/Cosmos Holofoil,swshp-SWSH127,Eevee,0,0,0,0.2441
+4,Galaxy/Cosmos Holofoil,swshp-SWSH012,Morpeko,0,0,0,0.2264
+5,Galaxy/Cosmos Holofoil,swsh45-60,Professor's Research,0,0,0,0.2162
+6,Holofoil Amazing Rare,swsh4-9,Celebi,0,0,0,0.2621
+7,Holofoil Amazing Rare,swsh4-119,Jirachi,0,0,0,0.2712
+8,Holofoil Amazing Rare,swsh45-21,Kyogre,0,0,0,0.2709
+9,Holofoil Amazing Rare,swsh4-50,Raikou,2,0,-2,0.23
+10,Holofoil Amazing Rare,swsh4-138,Rayquaza,2,0,-2,0.2978
+11,Holofoil Amazing Rare,swsh45-17,Reshiram,0,0,0,0.2513
+12,Holofoil Amazing Rare,swsh45-46,Yveltal,0,0,0,0.2412
+13,Holofoil Amazing Rare,swsh4-82,Zacian,0,0,0,0.2735
+14,Holofoil Amazing Rare,swsh4-102,Zamazenta,0,0,0,0.2507
+15,Holofoil Rare,pgo-24,Articuno,0,0,0,0.2441
+16,Holofoil Rare,swsh9-132,Boss's Orders,0,0,0,0.2783
+17,Holofoil Rare,swsh1-85,Gengar,0,0,0,0.3226
+18,Holofoil Rare,pgo-12,Moltres,0,0,0,0.2837
+19,Holofoil Rare,pgo-43,Tyranitar,0,0,0,0.2876
+20,Holofoil Rare,pgo-29,Zapdos,0,0,0,0.2296
+21,Pokemon V,pgo-49,Dragonite V,0,0,0,0.2327
+22,Pokemon V,swsh12-138,Lugia V,0,0,0,0.2844
+23,Pokemon V,swsh7-110,Rayquaza V,0,0,0,0.2933
+24,Pokemon V (Alternate Art),swsh8-245,Celebi V,0,0,0,0.2562
+25,Pokemon V (Alternate Art),swshp-SWSH179,Flareon V,0,0,0,0.2999
+26,Pokemon V (Alternate Art),swsh11-186,Giratina V,0,0,0,0.3043
+27,Pokemon V (Alternate Art),swshp-SWSH183,Jolteon V,0,0,0,0.2815
+28,Pokemon V (Alternate Art),swsh10-177,Origin Forme Dialga V,0,0,0,0.2728
+29,Pokemon V (Alternate Art),swshp-SWSH181,Vaporeon V,0,0,0,0.2534
+30,Pokemon V (Full Art),swsh8-250,Mew V,0,0,0,0.2419
+31,Pokemon V (Full Art),swsh3-183,Scizor V,0,0,0,0.2618
+32,Pokemon V (Full Art),swsh12-176,Unown V,0,0,0,0.2593
+33,Radiant Holofoil,swsh12-59,Radiant Alakazam,0,0,0,0.4103
+34,Radiant Holofoil,pgo-11,Radiant Charizard,0,0,0,0.3494
+35,Radiant Holofoil,swsh12-120,Radiant Jirachi,0,0,0,0.3962
+36,Rainbow Rare,swsh12-197,Alolan Vulpix VSTAR,0,0,0,0.2716
+37,Rainbow Rare,swsh12-205,Furisode Girl,0,0,0,0.2502
+38,Rainbow Rare,swsh10-204,Irida,0,0,0,0.2491
+39,Rainbow Rare,swsh8-268,Mew VMAX,0,0,0,0.272
+40,Rainbow Rare,swsh4-188,Pikachu VMAX,0,0,0,0.2462
+41,Rainbow Rare,swsh9-175,Whimsicott VSTAR,0,0,0,0.2656
+42,Reverse Holo non-rares,swsh9-120,Bidoof,0,0,0,0.2078
+43,Reverse Holo non-rares,swsh12-85,Dedenne,0,0,0,0.2596
+44,Reverse Holo non-rares,swsh12-116,Morpeko,0,0,0,0.2311
+45,Reverse Holo non-rares,swsh8-138,Onix,0,0,0,0.2527
+46,Reverse Holo non-rares,swsh12-49,Pikachu,0,0,0,0.1874
+47,Reverse Holo non-rares,swsh1-173,Poké Kid,0,0,0,0.1975
+48,Reverse Holo non-rares,pgo-69,PokéStop,0,0,0,0.2066
+49,Reverse Holo non-rares,swsh12-127,Togedemaru,0,0,0,0.2385
+50,Reverse Holo non-rares,swsh9-150,Ultra Ball,0,0,0,0.1895
+51,Secret Rare (Gold),swsh9-184,Arceus VSTAR,0,0,0,0.2391
+52,Secret Rare (Gold),swsh8-280,Flaaffy,0,0,0,0.1909
+53,Secret Rare (Gold),swsh11tg-TG30,Mew VMAX,0,0,0,0.2429
+54,Secret Rare (Gold),swsh10-213,Path to the Peak,0,0,0,0.1862
+55,Secret Rare (Gold),swsh12pt5-160,Pikachu,0,0,0,0.2224
+56,Secret Rare (Gold),swsh2-209,Twin Energy,0,0,0,0.232
+57,Secret Rare (Gold),swsh9-186,Ultra Ball,0,0,0,0.2381
+58,Shiny Vault,swsh45sv-SV107,Charizard VMAX,0,0,0,0.2764
+59,Shiny Vault,swsh45sv-SV094,Cinccino,0,0,0,0.2109
+60,Shiny Vault,swsh45sv-SV023,Galarian Darumaka,0,0,0,0.1979
+61,Shiny Vault,swsh45sv-SV076,Koffing,0,0,0,0.2134
+62,Shiny Vault,swsh45sv-SV110,Lapras V,0,0,0,0.2238
+63,Shiny Vault,swsh45sv-SV093,Minccino,0,0,0,0.2136
+64,Trainer Gallery (V),swsh9tg-TG16,Mimikyu V,0,0,0,0.2618
+65,Trainer Gallery (V),swsh11tg-TG16,Pikachu V,0,0,0,0.2412
+66,Trainer Gallery (V),swsh9tg-TG18,Single Strike Urshifu V,0,0,0,0.2491
+67,Trainer Gallery (VMax),swsh9tg-TG17,Mimikyu VMAX,0,0,0,0.213
+68,Trainer Gallery (VMax),swsh11tg-TG17,Pikachu VMAX,0,0,0,0.1934
+69,Trainer Gallery (VMax),swsh9tg-TG19,Single Strike Urshifu VMAX,0,0,0,0.2263
+70,Trainer Gallery Holofoil,swsh11tg-TG03,Charizard,0,0,0,0.2163
+71,Trainer Gallery Holofoil,swsh12tg-TG02,Milotic,0,0,0,0.2419
+72,Trainer Gallery Holofoil,swsh11tg-TG05,Pikachu,0,0,0,0.2733
+73,Trainer Holo,swsh9-167,Barry,0,0,0,0.235
+74,Trainer Holo,swsh11tg-TG26,Kabu,0,0,0,0.2552
+75,Trainer Holo,swsh1-200,Marnie,0,0,0,0.3081
+76,Trainer Holo,swsh11tg-TG27,Nessa,0,0,0,0.2358
+77,Trainer Holo,swsh6-196,Peonia,0,0,0,0.2602
+78,Trainer Holo,swsh12tg-TG26,Professor Burnet,0,0,0,0.2337
+79,VMax,swsh45-51,Ditto VMAX,0,0,0,0.2394
+80,VMax,swsh7-29,Gyarados VMAX,0,0,0,0.2705
+81,VMax,swsh9-29,Kingler VMAX,0,0,0,0.2532
+82,VMax (Alternate/Rainbow),swsh8-270,Espeon VMAX,0,0,0,0.2577
+83,VMax (Alternate/Rainbow),swsh8-271,Gengar VMAX,0,0,0,0.276
+84,VMax (Alternate/Rainbow),swsh7-215,Umbreon VMAX,0,0,0,0.2345
+85,VStar,swsh9-18,Charizard VSTAR,0,0,0,0.2469
+86,VStar,swshp-SWSH214,Lucario VSTAR,0,0,0,0.2458
+87,VStar,pgo-31,Mewtwo VSTAR,0,0,0,0.2302

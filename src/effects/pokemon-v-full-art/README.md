@@ -75,17 +75,17 @@ tilted card. Both texture mip levels are independent of tilt.
 Mean absolute RGB error against Chrome 158 in 8-bit channel levels. Each
 active score averages nine pointer positions and excludes the shadow.
 
-| Category | Card | Before | After |
-| --- | --- | ---: | ---: |
-| Alternate Art | Celebi V | 7.70 | 1.61 |
-| Alternate Art | Flareon V | 8.35 | 1.84 |
-| Alternate Art | Giratina V | 10.99 | 1.58 |
-| Alternate Art | Jolteon V | 8.48 | 1.85 |
-| Alternate Art | Origin Forme Dialga V | 8.73 | 1.75 |
-| Alternate Art | Vaporeon V | 8.01 | 1.68 |
-| Full Art | Mew V | 5.86 | 1.61 |
-| Full Art | Scizor V | 6.14 | 1.58 |
-| Full Art | Unown V | 6.22 | 1.52 |
+| Category      | Card                  | Before | After |
+| ------------- | --------------------- | -----: | ----: |
+| Alternate Art | Celebi V              |   7.70 |  1.61 |
+| Alternate Art | Flareon V             |   8.35 |  1.84 |
+| Alternate Art | Giratina V            |  10.99 |  1.58 |
+| Alternate Art | Jolteon V             |   8.48 |  1.85 |
+| Alternate Art | Origin Forme Dialga V |   8.73 |  1.75 |
+| Alternate Art | Vaporeon V            |   8.01 |  1.68 |
+| Full Art      | Mew V                 |   5.86 |  1.61 |
+| Full Art      | Scizor V              |   6.14 |  1.58 |
+| Full Art      | Unown V               |   6.22 |  1.52 |
 
 All 81 active comparisons improved. A separate 11-frame slow drag per card
 found no pixels in the central crop that exceeded both adjacent frames by

@@ -1,8 +1,14 @@
 # Pokémon Cards (WebGPU vs CSS)
 
-A side-by-side visual comparison and port of the gorgeous holographic card effects from [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css) by [@simeydotme](https://github.com/simeydotme) to **WebGPU / WGSL**.
+A **WebGPU / WGSL** port of the holographic card effects from [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css) by [@simeydotme](https://github.com/simeydotme).
 
-This project renders Pokémon card styles (ranging from Common, Holofoil Rare, and Secret Rare to V-Max, Rainbow, and Radiant cards) using modern WebGPU graphics APIs alongside their original CSS counterparts, synchronized in real-time under pointer interactions.
+WebGPU fills the viewport by default. Open **Card Library** and check **Show CSS** to compare both renderers.
+
+## [CSS and WebGPU comparison report](reports/parity/final/README.md)
+
+All **88 cards across 19 categories** averaged less than one 8-bit RGB level of error over nine active poses. The overall mean fell from **18.16 to 0.692**. Of 792 active views, 13 exceeded 1, with a maximum of 1.138. Four idle captures exceeded 1, with a maximum of 3.487.
+
+The [per-card results](reports/parity/final/results.md) exclude the outer edge and shadow. The [separate shadow test](reports/parity/final/shadows.csv) covers resting, tilted and focused cards. Its highest mean error for any view was 0.667.
 
 ---
 

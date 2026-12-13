@@ -84,7 +84,7 @@ const TRAINER_GALLERY_V_MAX_EFFECT: CardEffect = {
 
 const TRAINER_HOLO_EFFECT: CardEffect = {
   id: 'trainer-holo',
-  shaderCode: trainerHoloShaderCode,
+  shaderCode: sunpillar + trainerHoloShaderCode,
   auxiliaryTextureUrl: 'img/trainerbg.png',
 };
 
@@ -104,7 +104,7 @@ const POKEMON_V_FULL_ART_EFFECT: CardEffect = {
 
 const V_STAR_EFFECT: CardEffect = {
   id: 'v-star',
-  shaderCode: vStarShaderCode,
+  shaderCode: sunpillar + vStarShaderCode,
   auxiliaryTextureUrl: 'img/ancient.png',
 };
 

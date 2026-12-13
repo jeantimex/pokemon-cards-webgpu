@@ -7,6 +7,7 @@ interface CardLibraryGuiOptions {
   cards: Card[];
   initialCategory: string;
   initialCardId: string;
+  onShowCssChange: (visible: boolean) => void;
   onCardChange: (card: Card, categoryName: string) => Promise<void> | void;
   onSelectionChange?: (card: Card, categoryName: string) => void;
 }
@@ -16,6 +17,7 @@ export function setupCardLibraryGui({
   cards,
   initialCategory,
   initialCardId,
+  onShowCssChange,
   onCardChange,
   onSelectionChange,
 }: CardLibraryGuiOptions) {
@@ -26,6 +28,7 @@ export function setupCardLibraryGui({
     category: cardLibrary.categoryNames.includes(initialCategory)
       ? initialCategory
       : cardLibrary.initialCategory,
+    showCss: false,
     activeId: initialCardId,
   };
 
@@ -68,6 +71,8 @@ export function setupCardLibraryGui({
         await setSelection(card, guiState.category);
       }
     });
+
+  gui.add(guiState, 'showCss').name('Show CSS').onChange(onShowCssChange);
 
   const initialCard =
     cardLibrary.categories[guiState.category].find((card) => card.id === initialCardId) ??

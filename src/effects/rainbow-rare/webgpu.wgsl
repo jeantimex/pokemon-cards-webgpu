@@ -1,24 +1,3 @@
-struct Uniforms {
-    resolution: vec2f,
-    pointer: vec2f,
-    rotation: vec2f,
-    time: f32,
-    dpr: f32,
-    perspective: f32,
-    opacity: f32,
-    foilBrightness: f32,
-    patternScaleX: f32,
-    patternScaleY: f32,
-    cosmosOffsetX: f32,
-    cosmosOffsetY: f32,
-    clipMode: f32,
-    shinyKind: f32,
-    hasMask: f32,
-    _pad0: f32,
-    _pad1: f32,
-};
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var linearSampler: sampler;
 @group(0) @binding(2) var cardTexture: texture_2d<f32>;
 @group(0) @binding(3) var foilTexture: texture_2d<f32>;
@@ -55,11 +34,6 @@ fn vertexMain(@location(0) pos: vec2f, @location(1) uv: vec2f) -> VertexOutput {
     output.uv = uv;
     output.localPos = pos;
     return output;
-}
-
-fn sdRoundedRect(p: vec2f, b: vec2f, r: f32) -> f32 {
-    let q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
 }
 
 fn getCardSize() -> vec2f {
@@ -168,7 +142,7 @@ fn hardLightBlend(base: vec3f, blend: vec3f) -> vec3f {
 
 fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> vec3f {
     var c = color * brightness;
-    c = (c - 0.5) * contrast + 0.5;
+    c = clamp((c - 0.5) * contrast + 0.5, vec3f(0), vec3f(1));
     let gray = dot(c, vec3f(0.2126, 0.7152, 0.0722));
     c = mix(vec3f(gray), c, saturate);
     return clamp(c, vec3f(0.0), vec3f(1.0));
@@ -187,103 +161,44 @@ fn glareGradient(uv: vec2f) -> vec4f {
 @fragment
 fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @location(0) vec4f {
     let cardSize = getCardSize();
-    let cornerRadius = 0.04;
-    let pxToLocal = 2.0 * uniforms.dpr / uniforms.resolution.y;
-
-    let dist = sdRoundedRect(localPos, cardSize, cornerRadius);
-
-    // Shadow
-    let shadowOffset = 22.0 * pxToLocal;
-    let shadowBlur = 34.0 * pxToLocal;
-    let shadowSpread = -7.0 * pxToLocal;
-    let shadowPos = localPos - vec2f(0.0, -shadowOffset);
-    let shadowSize = cardSize + vec2f(shadowSpread);
-    let shadowRadius = max(cornerRadius + shadowSpread, 0.0);
-    let shadowDist = sdRoundedRect(shadowPos, shadowSize, shadowRadius);
-    let shadowAlpha = 1.0 - smoothstep(-shadowBlur, shadowBlur, shadowDist);
-    let shadowColor = vec4f(0.0, 0.0, 0.0, shadowAlpha);
-
+    let box = cardBox(localPos, cardSize);
+    let dist = cardDistance(box.xy, box.zw);
     let cardUV = vec2f(
         (localPos.x / (cardSize.x * 2.0)) + 0.5,
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = sampleCard(cardUV);
-    let foilColor = sampleCover(foilTexture, cardUV).rgb;
-    let maskColor = sampleCover(maskTexture, cardUV);
-    let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
-    let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
-    let shineMask = foilMask * cardMask;
-
-    // Pointer calculations
-    let pointerFromCenter = min(1.0, length(uniforms.pointer - vec2f(0.5)) * 2.0);
-    let pointerFromLeft = uniforms.pointer.x;
-    let pointerFromTop = uniforms.pointer.y;
-
-    var cardRgb = textureColor.rgb;
-
-    // === .card__shine layer ===
-    // Background position calculations
-    let bgPos1 = vec2f(0.25 + 0.5 * pointerFromLeft, 0.25 + 0.5 * pointerFromTop);
-    let bgPos3 = vec2f(0.25 + uniforms.pointer.x * 0.5, 0.25 + uniforms.pointer.y * 0.5);
-
-    // Layer 1: -45deg diagonal gradient (red to cyan)
-    let diag = diagonalGradient(cardUV, bgPos1);
-
-    // Layer 2: Glitter (fixed position) - sample directly, let soft-light do the work
-    let glitterUv = cardUV / 0.25 + 0.5;
-    let glitterSample = textureSample(glitterTexture, repeatSampler, glitterUv).rgb;
-
-    // Layer 3: -30deg rainbow gradient (400% scale)
-    let rainbow30 = rainbowGradient(cardUV, -30.0, bgPos3, vec2f(4.0));
-
-    // CSS blend order: luminosity, soft-light (bottom to top)
-    // rainbow30 is base, glitter blends with soft-light, then diag blends with luminosity
-    var shineLayer = rainbow30;
-    shineLayer = softLightBlend(shineLayer, glitterSample);
-    shineLayer = luminosityBlend(shineLayer, diag);
-
-    // Filter: brightness varies with pointer distance
-    let shineBrightness = (pointerFromCenter * 0.25) + 0.6;
-
-
-    // === .card__shine:before (foil layer) ===
-    // Filter: brightness(2.5) contrast(1)
-    var foilLayer = applyFilter(foilColor, 2.5, 1.0, 1.0);
-    let foilOpacity = (pointerFromCenter + 0.4) * 0.6;
-
-    // === .card__shine:after layer ===
-    let bgPosAfter = uniforms.pointer;
-    let rainbow60 = rainbowGradient(cardUV, -60.0, bgPosAfter, vec2f(4.0));
-
-    // Soft-light blend glitter with rainbow
-    var afterLayer = softLightBlend(rainbow60, glitterSample);
-
-    // Filter: brightness varies
-    let afterBrightness = (pointerFromCenter * 0.3) + 0.55;
-    afterLayer = applyFilter(afterLayer, afterBrightness, 2.0, 1.0);
-
-    // Filter and mask the entire shine stacking context, including its children.
-    shineLayer = mix(shineLayer, darkenBlend(shineLayer, foilLayer), foilOpacity * foilMask);
-    shineLayer = colorDodgeBlend(shineLayer, afterLayer);
-    shineLayer = applyFilter(shineLayer, shineBrightness, 2.2, 0.75);
-    cardRgb = mix(cardRgb, colorDodgeBlend(cardRgb, shineLayer), uniforms.opacity * shineMask);
-
-    // === .card__glare layer ===
-    let glare = glareGradient(cardUV);
-    let glareFiltered = applyFilter(glare.rgb, 0.9, 1.75, 1.0);
-    let glareOpacity = pointerFromCenter * 0.9;
-
-    // Hard-light blend
-    let glareBlended = hardLightBlend(cardRgb, glareFiltered);
-    cardRgb = mix(cardRgb, glareBlended, glare.a * glareOpacity * uniforms.opacity * cardMask);
-
-    let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
-    let finalColor = vec4f(
-        mix(shadowColor.rgb, finalCard.rgb, finalCard.a),
-        max(shadowColor.a, finalCard.a)
-    );
-
-    if (finalColor.a <= 0.0) { discard; }
-    return finalColor;
+    let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
+    var card: vec4f;
+    if (uniforms.opacity == 0.0) {
+        card = sampleCard(cardUV);
+    } else {
+        let grid = paintGrid(cardUV);
+        let pfc = min(1.0, length(uniforms.pointer - 0.5) * 2.0);
+        let bg = 0.25 + uniforms.pointer * 0.5;
+        card = vec4f(0);
+        for (var i = 0u; i < 4u; i++) {
+            let tap = paintSample(grid, i);
+            let art = textureSampleLevel(cardTexture, linearSampler, tap.xy, grid.lod);
+            let pos = tap.xy;
+            let tileUv = pos * grid.size / (cardSize * uniforms.resolution.y);
+            let foil = paintCover(foilTexture, pos, grid.size, 0.0).rgb;
+            let mask = select(1.0, paintCover(maskTexture, pos, grid.size, 0.0).a, uniforms.hasMask > 0.5);
+            let glitter = paintTile(glitterTexture, (tileUv - 0.375) * 4.0, 0.25);
+            let base = rainbowGradient(pos, -30.0, bg, vec2f(4.0));
+            var shine = luminosityBlend(softLightBlend(base, glitter), diagonalGradient(pos, bg));
+            let before = applyFilter(foil, 2.5, 1.0, 1.0);
+            shine = mix(shine, darkenBlend(shine, before), (pfc + 0.4) * 0.6 * mask);
+            let upper = rainbowGradient(pos, -60.0, uniforms.pointer, vec2f(4.0));
+            let after = applyFilter(softLightBlend(upper, glitter), pfc * 0.3 + 0.55, 2.0, 1.0);
+            shine = applyFilter(colorDodgeBlend(shine, after), pfc * 0.25 + 0.6, 2.2, 0.75);
+            let glare = glareGradient(pos);
+            let light = applyFilter(glare.rgb, 0.9, 1.75, 1.0);
+            let lit = mix(art.rgb, hardLightBlend(art.rgb, light), glare.a * pfc * 0.9 * uniforms.opacity);
+            let rgb = mix(lit, colorDodgeBlend(lit, shine), mask * uniforms.opacity);
+            card += tap.z * vec4f(rgb, art.a);
+        }
+    }
+    let finalCard = vec4f(card.rgb, card.a * cardMask);
+    return compositeCard(finalCard, box.xy, box.zw);
 }

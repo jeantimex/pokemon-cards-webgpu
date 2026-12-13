@@ -1,24 +1,3 @@
-struct Uniforms {
-    resolution: vec2f,
-    pointer: vec2f,
-    rotation: vec2f,
-    time: f32,
-    dpr: f32,
-    perspective: f32,
-    opacity: f32,
-    foilBrightness: f32,
-    patternScaleX: f32,
-    patternScaleY: f32,
-    cosmosOffsetX: f32,
-    cosmosOffsetY: f32,
-    clipMode: f32,
-    shinyKind: f32,
-    hasMask: f32,
-    _pad0: f32,
-    _pad1: f32,
-};
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var linearSampler: sampler;
 @group(0) @binding(2) var cardTexture: texture_2d<f32>;
 @group(0) @binding(3) var foilTexture: texture_2d<f32>;
@@ -57,11 +36,6 @@ fn vertexMain(@location(0) pos: vec2f, @location(1) uv: vec2f) -> VertexOutput {
     return output;
 }
 
-fn sdRoundedRect(p: vec2f, b: vec2f, r: f32) -> f32 {
-    let q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
-}
-
 fn getCardSize() -> vec2f {
     let cardAspect = 0.718;
     let panePadding = 48.0 * uniforms.dpr;
@@ -71,216 +45,11 @@ fn getCardSize() -> vec2f {
     return vec2f(cardWidth, cardWidth / cardAspect);
 }
 
-fn linearStep(edge0: f32, edge1: f32, x: f32) -> f32 {
-    return clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
-}
-
-fn pointerFromCenter() -> f32 {
-    return clamp(length(uniforms.pointer - vec2f(0.5)) / 0.5, 0.0, 1.0);
-}
-
-fn cssBackgroundPosition() -> vec2f {
-    return vec2f(
-        mix(0.37, 0.63, uniforms.pointer.x),
-        mix(0.33, 0.67, uniforms.pointer.y)
-    );
-}
-
-fn backgroundSampleUv(uv: vec2f, size: vec2f, pos: vec2f) -> vec2f {
-    let origin = (vec2f(1.0) - size) * pos;
-    return (uv - origin) / size;
-}
-
-// CSS linear-gradient projection: angle in degrees (0 = to top, clockwise),
-// box is the background layer's dimensions (only the aspect matters).
-fn cssLinearGradientT(layerUv: vec2f, angleDeg: f32, box: vec2f) -> f32 {
-    let a = radians(angleDeg);
-    let dir = vec2f(sin(a), -cos(a));
-    let p = (layerUv - vec2f(0.5)) * box;
-    let lineLength = abs(dir.x) * box.x + abs(dir.y) * box.y;
-    return dot(p, dir) / lineLength + 0.5;
-}
-
-fn hardLightBlend(base: vec3f, blend: vec3f) -> vec3f {
-    return mix(
-        2.0 * base * blend,
-        1.0 - 2.0 * (1.0 - base) * (1.0 - blend),
-        step(vec3f(0.5), blend)
-    );
-}
-
-fn softLightChannel(base: f32, blend: f32) -> f32 {
-    let low = base - (1.0 - 2.0 * blend) * base * (1.0 - base);
-    let d = select(((16.0 * base - 12.0) * base + 4.0) * base, sqrt(max(base, 0.0)), base > 0.25);
-    let high = base + (2.0 * blend - 1.0) * (d - base);
-    return mix(low, high, step(0.5, blend));
-}
-
-fn softLightBlend(base: vec3f, blend: vec3f) -> vec3f {
-    return vec3f(
-        softLightChannel(base.r, blend.r),
-        softLightChannel(base.g, blend.g),
-        softLightChannel(base.b, blend.b)
-    );
-}
-
-fn exclusionBlend(base: vec3f, blend: vec3f) -> vec3f {
-    return base + blend - 2.0 * base * blend;
-}
-
-fn multiplyBlend(base: vec3f, blend: vec3f) -> vec3f {
-    return base * blend;
-}
-
-fn colorDodgeBlend(base: vec3f, blend: vec3f) -> vec3f {
-    let dodged = min(base / max(vec3f(1.0) - blend, vec3f(0.0001)), vec3f(1.0));
-    return select(dodged, vec3f(1.0), blend >= vec3f(1.0));
-}
-
 fn colorBurnBlend(base: vec3f, blend: vec3f) -> vec3f {
     let burned = 1.0 - min((vec3f(1.0) - base) / max(blend, vec3f(0.0001)), vec3f(1.0));
     return select(burned, vec3f(0.0), blend <= vec3f(0.0));
 }
 
-// CSS Hue preserves the backdrop saturation (channel range) and luminosity.
-fn hueBlend(base: vec3f, blend: vec3f) -> vec3f {
-    let sat = max(base.r, max(base.g, base.b)) - min(base.r, min(base.g, base.b));
-    let low = min(blend.r, min(blend.g, blend.b));
-    let range = max(blend.r, max(blend.g, blend.b)) - low;
-    let hue = (blend - low) * sat / max(range, 0.00001);
-    let weights = vec3f(0.30, 0.59, 0.11);
-    let lum = dot(base, weights);
-    let c = hue + (lum - dot(hue, weights));
-    let lo = min(c.r, min(c.g, c.b));
-    let hi = max(c.r, max(c.g, c.b));
-    if (lo < 0.0) { return lum + (c-lum)*lum/(lum-lo); }
-    if (hi > 1.0) { return lum + (c-lum)*(1.0-lum)/(hi-lum); }
-    return c;
-}
-
-fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> vec3f {
-    var c = color * brightness;
-    c = (c - 0.5) * contrast + 0.5;
-    let gray = dot(c, vec3f(0.2126, 0.7152, 0.0722));
-    c = mix(vec3f(gray), c, saturate);
-    return clamp(c, vec3f(0.0), vec3f(1.0));
-}
-
-fn alphaOver(bottom: vec4f, top: vec4f) -> vec4f {
-    let a = top.a + bottom.a * (1.0 - top.a);
-    let rgb = (top.rgb * top.a + bottom.rgb * bottom.a * (1.0 - top.a)) / max(a, 0.0001);
-    return vec4f(rgb, a);
-}
-
-const SUNPILLAR_1: vec3f = vec3f(0.973, 0.459, 0.459);
-const SUNPILLAR_2: vec3f = vec3f(0.969, 0.878, 0.376);
-const SUNPILLAR_3: vec3f = vec3f(0.608, 0.969, 0.376);
-const SUNPILLAR_4: vec3f = vec3f(0.518, 1.0, 0.835);
-const SUNPILLAR_5: vec3f = vec3f(0.478, 0.569, 0.969);
-const SUNPILLAR_6: vec3f = vec3f(0.780, 0.459, 0.973);
-
-fn sunpillarColor(index: i32, afterLayer: bool) -> vec3f {
-    let wrapped = ((index % 6) + 6) % 6;
-    let shifted = select(wrapped, (wrapped + 5) % 6, afterLayer);
-    switch shifted {
-        case 0: { return SUNPILLAR_1; }
-        case 1: { return SUNPILLAR_2; }
-        case 2: { return SUNPILLAR_3; }
-        case 3: { return SUNPILLAR_4; }
-        case 4: { return SUNPILLAR_5; }
-        default: { return SUNPILLAR_6; }
-    }
-}
-
-fn verticalSunpillar(layerUv: vec2f, afterLayer: bool) -> vec3f {
-    let t = fract((0.95 - layerUv.y) / 0.30) * 6.0;
-    let idx = i32(floor(t));
-    let f = fract(t);
-    return mix(sunpillarColor(idx, afterLayer), sunpillarColor(idx + 1, afterLayer), f);
-}
-
-// 133deg repeating stripe, projected in the layer's px box so both the
-// front and :after layers render parallel beams (only spacing differs).
-fn diagonalStripeColor(layerUv: vec2f, box: vec2f) -> vec3f {
-    let cycle = fract(cssLinearGradientT(layerUv, 133.0, box) / 0.12);
-    let dark = vec3f(0.055, 0.082, 0.18);
-    let gray = vec3f(0.56, 0.64, 0.64);
-    let cyan = vec3f(0.5614, 0.7586, 0.7586);
-    if (cycle < 0.317) { return mix(dark, gray, cycle / 0.317); }
-    if (cycle < 0.375) { return mix(gray, cyan, (cycle - 0.317) / 0.058); }
-    if (cycle < 0.433) { return mix(cyan, gray, (cycle - 0.375) / 0.058); }
-    if (cycle < 0.833) { return mix(gray, dark, (cycle - 0.433) / 0.4); }
-    return dark;
-}
-
-fn shineRadial(uv: vec2f) -> vec4f {
-    let t = circleRadiusFraction(uv, uniforms.pointer);
-    var alpha: f32;
-    if (t < 0.12) {
-        alpha = 0.1;
-    } else if (t < 0.20) {
-        alpha = mix(0.1, 0.15, linearStep(0.12, 0.20, t));
-    } else {
-        alpha = mix(0.15, 0.25, linearStep(0.20, 1.20, t));
-    }
-    return vec4f(0.0, 0.0, 0.0, alpha);
-}
-
-// CSS background-blend-mode compositing: the blend result only applies where
-// the backdrop has coverage; over transparent backdrop the source paints as-is.
-fn compositeBackgroundLayer(bottom: vec4f, top: vec4f, mode: i32) -> vec4f {
-    var blended: vec3f;
-    if (mode == 0) {
-        blended = softLightBlend(bottom.rgb, top.rgb);
-    } else if (mode == 1) {
-        blended = hueBlend(bottom.rgb, top.rgb);
-    } else if (mode == 2) {
-        blended = hardLightBlend(bottom.rgb, top.rgb);
-    } else {
-        blended = colorBurnBlend(bottom.rgb, top.rgb);
-    }
-    let co = top.a * (1.0 - bottom.a) * top.rgb
-        + top.a * bottom.a * blended
-        + (1.0 - top.a) * bottom.a * bottom.rgb;
-    let ao = top.a + bottom.a * (1.0 - top.a);
-    return vec4f(co / max(ao, 0.00001), ao);
-}
-
-// Masked cards use the per-card foil; unmasked supporters fall back to the
-// trainerbg texture tiled at 20% with color-burn.
-fn sampleFoilOrTrainerBg(uv: vec2f) -> vec4f {
-    if (uniforms.hasMask > 0.5) {
-        return sampleCover(foilTexture, uv);
-    }
-    return textureSample(trainerBgTexture, repeatSampler, uv / 0.2);
-}
-
-// Raw (unfiltered) v-full-art shine stack shared by the element and :after.
-fn shineLayer(uv: vec2f, afterLayer: bool) -> vec3f {
-    let bg = cssBackgroundPosition();
-    let noMask = uniforms.hasMask < 0.5;
-    let diagonalPos = vec2f(bg.x + bg.y * 0.2, bg.y);
-    let layerDiagonalPos = select(diagonalPos, -diagonalPos, afterLayer);
-    let sunSize = select(vec2f(2.0, 7.0), vec2f(2.0, 4.0), afterLayer);
-    let diagonalSize = select(vec2f(3.0, 1.0), vec2f(1.95, 1.0), afterLayer);
-
-    var layer = shineRadial(backgroundSampleUv(uv, vec2f(2.0, 1.0), bg));
-    let diagonal = vec4f(diagonalStripeColor(
-        backgroundSampleUv(uv, diagonalSize, layerDiagonalPos),
-        vec2f(0.718, 1.0) * diagonalSize,
-    ), 1.0);
-    let sun = vec4f(verticalSunpillar(backgroundSampleUv(uv, sunSize, vec2f(0.0, bg.y)), afterLayer), 1.0);
-    let foil = sampleFoilOrTrainerBg(uv);
-
-    layer = compositeBackgroundLayer(layer, diagonal, 2);
-    layer = compositeBackgroundLayer(layer, sun, 1);
-    layer = compositeBackgroundLayer(layer, foil, select(0, 3, noMask));
-
-    return layer.rgb;
-}
-
-// :before — white radial glow (0% -> transparent at 80%), screen blend,
-// opacity 0.5, explicitly unmasked in the CSS.
 fn beforeGlowAlpha(uv: vec2f) -> f32 {
     let t = circleRadiusFraction(uv, uniforms.pointer);
     return (1.0 - linearStep(0.0, 0.8, t)) * 0.5;
@@ -312,55 +81,58 @@ fn glareColor(uv: vec2f) -> vec3f {
 @fragment
 fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @location(0) vec4f {
     let cardSize = getCardSize();
-    let cornerRadius = 0.04;
-    let pxToLocal = 2.0 * uniforms.dpr / uniforms.resolution.y;
-    let dist = sdRoundedRect(localPos, cardSize, cornerRadius);
-
-    let shadowOffset = 22.0 * pxToLocal;
-    let shadowBlur = 34.0 * pxToLocal;
-    let shadowSpread = -7.0 * pxToLocal;
-    let shadowPos = localPos - vec2f(0.0, -shadowOffset);
-    let shadowSize = cardSize + vec2f(shadowSpread);
-    let shadowRadius = max(cornerRadius + shadowSpread, 0.0);
-    let shadowDist = sdRoundedRect(shadowPos, shadowSize, shadowRadius);
-    let shadowAlpha = 1.0 - smoothstep(-shadowBlur, shadowBlur, shadowDist);
-    let shadowColor = vec4f(0.0, 0.0, 0.0, shadowAlpha);
-
+    let box = cardBox(localPos, cardSize);
+    let dist = cardDistance(box.xy, box.zw);
     let cardUV = vec2f(
         (localPos.x / (cardSize.x * 2.0)) + 0.5,
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = sampleCard(cardUV);
-    let maskColor = sampleCover(maskTexture, cardUV);
-    let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
-    let hasMask = uniforms.hasMask > 0.5;
-    let foilMask = select(1.0, maskColor.a, hasMask);
-
-    let pfc = pointerFromCenter();
-    let front = shineLayer(cardUV, false);
-    let after = shineLayer(cardUV, true);
-    let beforeAlpha = beforeGlowAlpha(cardUV);
-
-    // The parent's mask clips the entire group. The screen glow has z-index 1.
-    let upper = select(applyFilter(after, pfc * 0.05 + 0.6, 1.5, 1.2),
-                       applyFilter(after, pfc * 0.4 + 0.85, 2.0, 0.5), hasMask);
-    let combined = mix(front, exclusionBlend(front, upper), foilMask);
-    let lit = mix(combined, vec3f(1.0), beforeAlpha);
-    let shine = select(applyFilter(lit, pfc * 0.05 + 0.6, 1.5, 1.2),
-                       applyFilter(lit, pfc * 0.05 + 0.8, 1.75, 1.2), hasMask);
-    var cardRgb = mix(textureColor.rgb, colorDodgeBlend(textureColor.rgb, shine),
-                      foilMask * uniforms.opacity * cardMask);
-
-    let glare = applyFilter(glareColor(cardUV), 1.5, 1.4, 1.0);
-    cardRgb = mix(
-        cardRgb,
-        multiplyBlend(cardRgb, glare),
-        0.75 * uniforms.opacity * cardMask
-    );
-
-    let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
-    let finalColor = alphaOver(shadowColor, finalCard);
-    if (finalColor.a <= 0.0) { discard; }
-    return finalColor;
+    let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
+    var card: vec4f;
+    if (uniforms.opacity == 0.0) {
+        card = sampleCard(cardUV);
+    } else {
+        let grid = paintGrid(cardUV);
+        let opacity = uniforms.opacity * cardMask;
+        let hasMask = uniforms.hasMask > 0.5;
+        let pfc = pointerFromCenter();
+        let bg = cssBackgroundPosition();
+        let alpha = radialAlpha(cardUV, bg);
+        let base = shineLayer(cardUV, bg, alpha, false);
+        let after = shineLayer(cardUV, bg, alpha, true);
+        let glow = beforeGlowAlpha(cardUV);
+        let glare = applyFilter(glareColor(cardUV), 1.5, 1.4, 1.0);
+        card = vec4f(0);
+        for (var i = 0u; i < 4u; i++) {
+            let tap = paintSample(grid, i);
+            let art = textureSampleLevel(cardTexture, linearSampler, tap.xy, grid.lod);
+            let mask = select(1.0, paintCover(maskTexture, tap.xy, grid.size, 0.0).a, hasMask);
+            var front: vec3f;
+            var upper: vec3f;
+            if (hasMask) {
+                let foil = blendedFoil(foilTexture, tap.xy);
+                front = mix(base, softLightBlend(base, foil.rgb), foil.a);
+                upper = mix(after, softLightBlend(after, foil.rgb), foil.a);
+            } else {
+                let dims = vec2f(textureDimensions(trainerBgTexture));
+                let scale = grid.size.x * 0.2 / dims.x;
+                let tile = (tap.xy - 0.5) * grid.size / (scale * dims) + 0.5;
+                let foil = textureSampleLevel(trainerBgTexture, repeatSampler, tile, max(0.0, -log2(scale)));
+                front = colorBurnBlend(base, foil.rgb);
+                upper = colorBurnBlend(after, foil.rgb);
+            }
+            let filtered = select(applyFilter(upper, pfc * 0.05 + 0.6, 1.5, 1.2),
+                                  applyFilter(upper, pfc * 0.4 + 0.85, 2.0, 0.5), hasMask);
+            let combined = mix(front, exclusionBlend(front, filtered), mask);
+            let group = mix(combined, vec3f(1), glow);
+            let shine = select(applyFilter(group, pfc * 0.05 + 0.6, 1.5, 1.2),
+                               applyFilter(group, pfc * 0.05 + 0.8, 1.75, 1.2), hasMask);
+            let lit = mix(art.rgb, art.rgb * glare, 0.75 * opacity);
+            let rgb = mix(lit, colorDodgeBlend(lit, shine), mask * opacity);
+            card += tap.z * vec4f(rgb, art.a);
+        }
+    }
+    let finalCard = vec4f(card.rgb, card.a * cardMask);
+    return compositeCard(finalCard, box.xy, box.zw);
 }

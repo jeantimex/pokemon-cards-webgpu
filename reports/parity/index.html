@@ -92,7 +92,8 @@
 <h1>Card face comparisons</h1>
 <select id="card" aria-label="Card"></select>
 <select id="run" aria-label="Comparison run">
-  <option value="updated/">Updated WebGPU</option>
+  <option value="final/">Final WebGPU</option>
+  <option value="updated/">Earlier WebGPU</option>
   <option value="">Original WebGPU</option>
 </select>
 <button id="worst">Largest active error</button>
@@ -122,11 +123,13 @@
 </p>
 <script src="data.js"></script>
 <script src="updated/data.js"></script>
+<script src="final/data.js"></script>
 <script>
   const card = document.querySelector('#card'),
     nav = document.querySelector('nav'),
     output = document.querySelector('output');
   const run = document.querySelector('#run');
+  const runs = { 'final/': finalRows, 'updated/': updatedRows, '': rows };
   run.onchange = () => show(pose);
   const poses = Object.keys(points);
   const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
@@ -138,13 +141,13 @@
     card.add(new Option(r.category + ' / ' + r.card + ' · ' + r.id, r.entry));
   function show(p) {
     pose = p;
-    const data = run.value ? updatedRows : rows;
+    const data = runs[run.value];
     const group = data.filter((r) => r.entry === +card.value),
       r = group.find((r) => r.pose === p);
     nav.replaceChildren(
       ...group.map((x) => {
         const b = document.createElement('button');
-        b.textContent = x.pose + ' ' + x.mae.toFixed(1);
+        b.textContent = x.pose + ' ' + x.mae.toFixed(2);
         b.onclick = () => show(x.pose);
         b.classList.toggle('active', x === r);
         return b;
@@ -154,10 +157,12 @@
     document.querySelector('#metrics').innerHTML =
       '<strong>MAE ' +
       r.mae.toFixed(2) +
-      '</strong> &nbsp; Original &rarr; updated ' +
+      '</strong> &nbsp; Original &rarr; earlier &rarr; final ' +
       rows.find((x) => x.entry === r.entry && x.pose === p).mae.toFixed(2) +
       ' &rarr; ' +
       updatedRows.find((x) => x.entry === r.entry && x.pose === p).mae.toFixed(2) +
+      ' &rarr; ' +
+      finalRows.find((x) => x.entry === r.entry && x.pose === p).mae.toFixed(2) +
       ' &nbsp; RGB bias ' +
       rgb('bias') +
       '　 RGB MAE ' +
@@ -209,7 +214,7 @@
   card.onchange = () => show(pose);
   document.querySelector('#worst').onclick = () =>
     show(
-      (run.value ? updatedRows : rows)
+      runs[run.value]
         .filter((r) => r.entry === +card.value && r.pose !== 'idle')
         .sort((a, b) => b.mae - a.mae)[0].pose,
     );

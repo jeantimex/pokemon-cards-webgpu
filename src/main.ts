@@ -51,6 +51,7 @@ async function init() {
   const cssCardImage = document.querySelector<HTMLImageElement>('#css-card-image')!;
   const cssCardFront = document.querySelector<HTMLElement>('.pane-css .card__front')!;
   const cssCardRotator = document.querySelector<HTMLButtonElement>('.pane-css .card__rotator')!;
+  const cssPane = document.querySelector<HTMLElement>('.pane-css')!;
   const webgpuPane = document.querySelector<HTMLElement>('.pane-webgpu')!;
 
   const cardsResponse = await fetch(appUrl('cards.json'));
@@ -71,9 +72,22 @@ async function init() {
     webgpuPane,
   });
 
+  function syncFocus() {
+    const gpuFocused = document.activeElement === canvas;
+    const focused = gpuFocused || document.activeElement === cssCardRotator;
+    cssCard.classList.toggle('active', gpuFocused);
+    webgpuRenderer.setFocus(focused, getComputedStyle(cssCard).color);
+  }
+
+  for (const element of [cssCardRotator, canvas]) {
+    element.addEventListener('focus', syncFocus);
+    element.addEventListener('blur', syncFocus);
+  }
+
   const updateCard = async (card: Card, categoryName: string) => {
     const imageUrl = getLocalCardImageUrl(card.images.large);
     cssCardController.updateCard(card, imageUrl, categoryName, cardLibrary.variants[categoryName]);
+    syncFocus();
     await webgpuRenderer.updateTexture(
       imageUrl,
       categoryName,
@@ -88,6 +102,9 @@ async function init() {
     initialCategory: initialSelection.category,
     initialCardId: initialSelection.card.id,
     onCardChange: updateCard,
+    onShowCssChange: (visible) => {
+      cssPane.hidden = !visible;
+    },
     onSelectionChange: (card, categoryName) => {
       writeCardSelectionToUrl(categoryName, card);
     },
@@ -120,7 +137,7 @@ async function init() {
   });
 
   function frame() {
-    cssCardController.tick();
+    if (!cssPane.hidden) cssCardController.tick();
     webgpuRenderer.render();
     requestAnimationFrame(frame);
   }

@@ -339,11 +339,11 @@ Mean absolute RGB difference from Chrome 158 on NVIDIA hardware, in 8-bit
 channel levels. Each active score averages nine pointer positions and excludes
 the shadow.
 
-| Card | Active before | Active after | Idle before | Idle after |
-| --- | ---: | ---: | ---: | ---: |
-| Dragonite V | 8.97 | 0.67 | 0.29 | 0.29 |
-| Lugia V | 10.20 | 0.77 | 3.38 | 0.53 |
-| Rayquaza V | 9.49 | 0.77 | 3.02 | 0.47 |
+| Card        | Active before | Active after | Idle before | Idle after |
+| ----------- | ------------: | -----------: | ----------: | ---------: |
+| Dragonite V |          8.97 |         0.67 |        0.29 |       0.29 |
+| Lugia V     |         10.20 |         0.77 |        3.38 |       0.53 |
+| Rayquaza V  |          9.49 |         0.77 |        3.02 |       0.47 |
 
 All 27 active comparisons improved. An 11-frame slow drag per card showed
 no single-frame brightness spikes in either renderer. This check counted

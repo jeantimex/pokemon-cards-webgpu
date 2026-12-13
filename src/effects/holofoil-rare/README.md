@@ -404,14 +404,14 @@ channel levels. Each score averages nine active poses and excludes shadows.
 The desktop viewport measured 1000 ? 600 and the stacked viewport measured
 500 ? 1200. Both used a device pixel ratio of 1.
 
-| Card | Desktop before | Desktop after | Stacked before | Stacked after |
-| --- | ---: | ---: | ---: | ---: |
-| Articuno | 9.72 | 0.77 | 9.96 | 0.84 |
-| Boss's Orders | 4.89 | 0.86 | 5.47 | 0.97 |
-| Gengar | 6.04 | 0.79 | 6.52 | 0.88 |
-| Moltres | 10.44 | 0.93 | 10.89 | 1.05 |
-| Tyranitar | 6.03 | 0.88 | 6.32 | 0.95 |
-| Zapdos | 7.79 | 0.83 | 8.12 | 0.93 |
+| Card          | Desktop before | Desktop after | Stacked before | Stacked after |
+| ------------- | -------------: | ------------: | -------------: | ------------: |
+| Articuno      |           9.72 |          0.77 |           9.96 |          0.84 |
+| Boss's Orders |           4.89 |          0.86 |           5.47 |          0.97 |
+| Gengar        |           6.04 |          0.79 |           6.52 |          0.88 |
+| Moltres       |          10.44 |          0.93 |          10.89 |          1.05 |
+| Tyranitar     |           6.03 |          0.88 |           6.32 |          0.95 |
+| Zapdos        |           7.79 |          0.83 |           8.12 |          0.93 |
 
 All 108 active comparisons improved. Mean idle error fell from 2.37 to
 0.42 in both layouts. In each layout, an 11-frame slow drag per card

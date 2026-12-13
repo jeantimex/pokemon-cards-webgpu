@@ -59,11 +59,11 @@ small highlights through the contrast and color-dodge operations.
 Mean absolute RGB difference from Chrome CSS on a 0?255 scale, averaged over
 nine active poses. The measurement excludes the card shadow.
 
-| Card | Before | After |
-| --- | ---: | ---: |
-| Espeon VMAX | 6.41 | 2.09 |
-| Gengar VMAX | 6.22 | 1.99 |
-| Umbreon VMAX | 7.08 | 2.83 |
+| Card         | Before | After |
+| ------------ | -----: | ----: |
+| Espeon VMAX  |   6.41 |  2.09 |
+| Gengar VMAX  |   6.22 |  1.99 |
+| Umbreon VMAX |   7.08 |  2.83 |
 
 All 27 active comparisons improved. Mean idle error fell from 2.32 to 0.46
 when loading the cards in table order. In an 11-frame slow drag per card,

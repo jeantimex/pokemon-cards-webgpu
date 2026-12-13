@@ -46,24 +46,30 @@ The local resolver maps these cards to:
 /foils/<set>/masks/upscaled/<number>_foil_holo_rainbow_2x.webp
 ```
 
-## CSS Behavior
+## WebGPU compositing
 
-The reference implementation uses:
+The shader applies the soft-light glare to the artwork first. It blends
+the elliptical highlight into the translucent rainbow with hard-light,
+then applies the parent filter and color dodge. Both radial gradients
+interpolate their stops with premultiplied alpha.
 
-- a clipped rainbow shine layer
-- a centered radial after-layer
-- a soft-light glare layer
-- no before-layer on the glare
+The card-specific mask controls the highlight and the finished shine
+independently. The rounded inset keeps the shine inside the border.
+Artwork and mask samples use the same four neighboring card pixels
+before interpolation into the tilted view.
 
-The important distinction is that this is not just a standard holo card with a
-different rarity label. The gradient shape is different, and the runtime needs
-to preserve the trainer-gallery flag.
+## Focused comparison
 
-## WebGPU Notes
+Mean absolute RGB error against Chrome 158 in 8-bit channel levels.
+Active scores average nine pointer positions and exclude shadows.
 
-Keep these pieces separate:
+| Card      | Active before | Active after | Idle before | Idle after |
+| --------- | ------------: | -----------: | ----------: | ---------: |
+| Charizard |          5.39 |         0.70 |        3.45 |       0.33 |
+| Milotic   |          6.63 |         0.77 |        3.40 |       0.52 |
+| Pikachu   |          6.66 |         0.74 |        3.14 |       0.48 |
 
-1. the display rarity
-2. the trainer-gallery selector path
-3. the rainbow foil family
-4. the glare layering
+All 27 active comparisons improved. An 11-frame slow drag per card found
+no single-frame brightness spikes in either renderer. This check counted
+pixels in the central crop exceeding both adjacent frames by more than
+15 mean RGB levels. It covers one drag path.

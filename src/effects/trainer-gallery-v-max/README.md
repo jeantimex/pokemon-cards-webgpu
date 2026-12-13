@@ -64,12 +64,12 @@ in the [parity test](../../../reports/parity/README.md). The baseline is the
 anti-flicker checkpoint `6410338`. Each card face was measured in a 500 by 600
 pane at device scale 1 in Chrome 158. Shadows and the outer edge were excluded.
 
-| Card | Checkpoint | Updated |
-| --- | ---: | ---: |
-| Mimikyu VMAX | 8.59 | 3.58 |
-| Pikachu VMAX | 8.39 | 2.98 |
-| Single Strike Urshifu VMAX | 8.60 | 3.52 |
-| **Mean** | **8.53** | **3.36** |
+| Card                       | Checkpoint |  Updated |
+| -------------------------- | ---------: | -------: |
+| Mimikyu VMAX               |       8.59 |     3.58 |
+| Pikachu VMAX               |       8.39 |     2.98 |
+| Single Strike Urshifu VMAX |       8.60 |     3.52 |
+| **Mean**                   |   **8.53** | **3.36** |
 
 The largest gains came at the diagonals. Center scores were unchanged to two
 decimal places. A separate slow-drag check used 11 settled positions at 32%

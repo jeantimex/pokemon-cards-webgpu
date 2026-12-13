@@ -70,7 +70,8 @@ if __name__=='__main__':
         writer.writeheader()
         writer.writerows(rows)
     polygons = {p:project(xy).tolist() for p,xy in info['poses'].items()}
-    prefix = 'const updatedRows=' if out.name == 'updated' else 'const points='+json.dumps(polygons)+';\nconst rows='
+    prefix = {'updated': 'const updatedRows=', 'final': 'const finalRows='}.get(
+        out.name, 'const points='+json.dumps(polygons)+';\nconst rows=')
     (out/'data.js').write_text(prefix+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')
 
     # Generate portable tables and a masked example of the largest active error per category.

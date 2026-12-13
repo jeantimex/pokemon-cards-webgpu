@@ -66,18 +66,18 @@ errors in 8-bit RGB levels over the nine active positions from the
 [card-face comparison](../../../reports/parity/README.md). The face mask
 excludes shadows, the background and the outer edge.
 
-| Card | Before | Updated |
-| --- | ---: | ---: |
-| Celebi | 10.10 | 3.11 |
-| Jirachi | 9.48 | 2.73 |
-| Kyogre | 9.18 | 2.96 |
-| Raikou | 8.06 | 2.75 |
-| Rayquaza | 10.87 | 3.18 |
-| Reshiram | 9.08 | 2.95 |
-| Yveltal | 7.68 | 2.43 |
-| Zacian | 10.63 | 2.99 |
-| Zamazenta | 9.10 | 3.02 |
-| **Mean** | **9.35** | **2.90** |
+| Card      |   Before |  Updated |
+| --------- | -------: | -------: |
+| Celebi    |    10.10 |     3.11 |
+| Jirachi   |     9.48 |     2.73 |
+| Kyogre    |     9.18 |     2.96 |
+| Raikou    |     8.06 |     2.75 |
+| Rayquaza  |    10.87 |     3.18 |
+| Reshiram  |     9.08 |     2.95 |
+| Yveltal   |     7.68 |     2.43 |
+| Zacian    |    10.63 |     2.99 |
+| Zamazenta |     9.10 |     3.02 |
+| **Mean**  | **9.35** | **2.90** |
 
 All 81 active comparisons and all nine idle comparisons improved. Mean idle
 error fell from 8.54 to 0.63.

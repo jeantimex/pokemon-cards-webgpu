@@ -8,7 +8,7 @@
   </head>
   <body>
     <main class="comparison">
-      <section class="pane pane-css" aria-label="CSS card comparison pane">
+      <section class="pane pane-css" hidden aria-label="CSS card comparison pane">
         <div class="pane-label">CSS</div>
         <div
           id="css-card"
@@ -49,7 +49,7 @@
       </section>
       <section class="pane pane-webgpu" aria-label="WebGPU card comparison pane">
         <div class="pane-label">WebGPU</div>
-        <canvas id="webgpu-canvas"></canvas>
+        <canvas id="webgpu-canvas" tabindex="0" aria-label="WebGPU card"></canvas>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>

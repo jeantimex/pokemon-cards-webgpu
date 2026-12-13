@@ -1,0 +1,89 @@
+entry,category,id,card,original,previous,active,worst_pose,peak,over_1
+0,Common & Uncommon,sm35-1,Bulbasaur,11.1342,1.6624,0.4049,center,0.4441,0
+1,Common & Uncommon,sm115-7,Charmander,11.3761,1.729,0.4226,BL,0.4613,0
+2,Common & Uncommon,sm10-33,Squirtle,12.88,2.6101,0.5001,bottom,0.5515,0
+3,Galaxy/Cosmos Holofoil,swshp-SWSH127,Eevee,13.7552,10.2872,0.6581,TL,0.7267,0
+4,Galaxy/Cosmos Holofoil,swshp-SWSH012,Morpeko,13.4596,10.0085,0.6631,TL,0.7428,0
+5,Galaxy/Cosmos Holofoil,swsh45-60,Professor's Research,11.222,6.6838,0.6265,TL,0.6822,0
+6,Holofoil Amazing Rare,swsh4-9,Celebi,16.0346,10.4864,0.7672,bottom,0.9324,0
+7,Holofoil Amazing Rare,swsh4-119,Jirachi,17.8625,9.7925,0.838,center,1.0002,1
+8,Holofoil Amazing Rare,swsh45-21,Kyogre,17.024,9.5837,0.8786,center,1.0657,1
+9,Holofoil Amazing Rare,swsh4-50,Raikou,13.3503,8.4837,0.6717,center,0.8093,0
+10,Holofoil Amazing Rare,swsh4-138,Rayquaza,18.6304,11.4306,0.8786,center,1.0641,2
+11,Holofoil Amazing Rare,swsh45-17,Reshiram,14.2022,9.4186,0.747,bottom,0.8995,0
+12,Holofoil Amazing Rare,swsh45-46,Yveltal,13.9293,7.9464,0.7262,bottom,0.839,0
+13,Holofoil Amazing Rare,swsh4-82,Zacian,16.3785,10.9665,0.8002,bottom,0.9775,0
+14,Holofoil Amazing Rare,swsh4-102,Zamazenta,15.3744,9.4527,0.7796,center,0.9267,0
+15,Holofoil Rare,pgo-24,Articuno,15.802,9.6938,0.6726,BR,0.7232,0
+16,Holofoil Rare,swsh9-132,Boss's Orders,11.1125,4.781,0.6482,TL,0.8341,0
+17,Holofoil Rare,swsh1-85,Gengar,12.3864,5.9479,0.5983,center,0.6408,0
+18,Holofoil Rare,pgo-12,Moltres,15.5862,10.3095,0.6751,center,0.7431,0
+19,Holofoil Rare,pgo-43,Tyranitar,15.7791,6.0,0.7743,BL,0.8531,0
+20,Holofoil Rare,pgo-29,Zapdos,13.7924,7.7104,0.6526,center,0.7028,0
+21,Pokemon V,pgo-49,Dragonite V,14.1956,8.9633,0.6809,bottom,0.7693,0
+22,Pokemon V,swsh12-138,Lugia V,16.7211,10.2073,0.7662,center,0.8284,0
+23,Pokemon V,swsh7-110,Rayquaza V,16.3327,9.5015,0.7778,BL,0.8433,0
+24,Pokemon V (Alternate Art),swsh8-245,Celebi V,13.869,7.7086,0.7268,BR,0.8451,0
+25,Pokemon V (Alternate Art),swshp-SWSH179,Flareon V,15.3784,8.3752,0.8016,TR,0.9211,0
+26,Pokemon V (Alternate Art),swsh11-186,Giratina V,22.4766,11.0193,0.9894,BR,1.1381,5
+27,Pokemon V (Alternate Art),swshp-SWSH183,Jolteon V,15.1871,8.5016,0.7978,BR,0.9142,0
+28,Pokemon V (Alternate Art),swsh10-177,Origin Forme Dialga V,14.1164,8.7521,0.79,BR,0.9262,0
+29,Pokemon V (Alternate Art),swshp-SWSH181,Vaporeon V,13.6153,8.0242,0.7301,BL,0.8185,0
+30,Pokemon V (Full Art),swsh8-250,Mew V,11.1186,5.8801,0.6916,BR,0.8097,0
+31,Pokemon V (Full Art),swsh3-183,Scizor V,11.1389,6.1589,0.6854,TL,0.7499,0
+32,Pokemon V (Full Art),swsh12-176,Unown V,11.0498,6.2367,0.6695,TR,0.7889,0
+33,Radiant Holofoil,swsh12-59,Radiant Alakazam,29.3523,6.9597,0.8554,center,1.0058,1
+34,Radiant Holofoil,pgo-11,Radiant Charizard,32.3905,7.1886,0.7612,center,0.9195,0
+35,Radiant Holofoil,swsh12-120,Radiant Jirachi,29.2614,6.1582,0.8532,center,1.0138,1
+36,Rainbow Rare,swsh12-197,Alolan Vulpix VSTAR,24.2968,5.6694,0.6765,BL,0.7855,0
+37,Rainbow Rare,swsh12-205,Furisode Girl,20.9007,4.9095,0.5622,BL,0.6753,0
+38,Rainbow Rare,swsh10-204,Irida,21.0115,4.9733,0.56,BL,0.6793,0
+39,Rainbow Rare,swsh8-268,Mew VMAX,22.9618,5.7929,0.6304,BL,0.7547,0
+40,Rainbow Rare,swsh4-188,Pikachu VMAX,21.9343,4.4911,0.5704,BL,0.7164,0
+41,Rainbow Rare,swsh9-175,Whimsicott VSTAR,24.0352,5.2996,0.6472,BL,0.7429,0
+42,Reverse Holo non-rares,swsh9-120,Bidoof,16.9935,3.3382,0.5715,center,0.6412,0
+43,Reverse Holo non-rares,swsh12-85,Dedenne,28.5365,5.0553,0.6152,bottom,0.6928,0
+44,Reverse Holo non-rares,swsh12-116,Morpeko,23.8382,4.477,0.6796,bottom,0.8389,0
+45,Reverse Holo non-rares,swsh8-138,Onix,25.3475,4.3185,0.6135,center,0.6757,0
+46,Reverse Holo non-rares,swsh12-49,Pikachu,16.905,3.1388,0.5354,bottom,0.6062,0
+47,Reverse Holo non-rares,swsh1-173,Poké Kid,16.723,3.0787,0.5447,bottom,0.6071,0
+48,Reverse Holo non-rares,pgo-69,PokéStop,19.0606,3.7659,0.6187,bottom,0.6958,0
+49,Reverse Holo non-rares,swsh12-127,Togedemaru,21.0899,4.5747,0.6303,center,0.6988,0
+50,Reverse Holo non-rares,swsh9-150,Ultra Ball,16.3422,3.084,0.5348,BL,0.5855,0
+51,Secret Rare (Gold),swsh9-184,Arceus VSTAR,29.5252,5.2016,0.8498,center,0.9822,0
+52,Secret Rare (Gold),swsh8-280,Flaaffy,26.3212,4.2419,0.7304,center,0.7882,0
+53,Secret Rare (Gold),swsh11tg-TG30,Mew VMAX,32.6005,10.8737,0.7095,BL,0.8407,0
+54,Secret Rare (Gold),swsh10-213,Path to the Peak,22.5534,3.7634,0.7026,center,0.8632,0
+55,Secret Rare (Gold),swsh12pt5-160,Pikachu,27.8251,4.0254,0.7496,center,0.951,0
+56,Secret Rare (Gold),swsh2-209,Twin Energy,28.9718,3.7536,0.7888,center,1.0065,1
+57,Secret Rare (Gold),swsh9-186,Ultra Ball,27.2988,4.3304,0.7828,center,0.867,0
+58,Shiny Vault,swsh45sv-SV107,Charizard VMAX,19.5084,11.958,0.8728,center,0.998,0
+59,Shiny Vault,swsh45sv-SV094,Cinccino,22.4119,4.4588,0.604,BR,0.6759,0
+60,Shiny Vault,swsh45sv-SV023,Galarian Darumaka,19.0327,4.2507,0.5933,TL,0.6652,0
+61,Shiny Vault,swsh45sv-SV076,Koffing,18.1428,5.4082,0.6664,TR,0.7501,0
+62,Shiny Vault,swsh45sv-SV110,Lapras V,23.617,8.0766,0.7604,BL,0.9554,0
+63,Shiny Vault,swsh45sv-SV093,Minccino,21.6135,4.3768,0.5998,TR,0.6812,0
+64,Trainer Gallery (V),swsh9tg-TG16,Mimikyu V,17.2424,8.3215,0.6774,TL,0.7334,0
+65,Trainer Gallery (V),swsh11tg-TG16,Pikachu V,14.4203,7.4931,0.5981,BR,0.6641,0
+66,Trainer Gallery (V),swsh9tg-TG18,Single Strike Urshifu V,17.5285,8.1599,0.6801,BL,0.7833,0
+67,Trainer Gallery (VMax),swsh9tg-TG17,Mimikyu VMAX,16.9735,10.3539,0.5591,BR,0.6564,0
+68,Trainer Gallery (VMax),swsh11tg-TG17,Pikachu VMAX,15.813,10.0432,0.4977,BR,0.6051,0
+69,Trainer Gallery (VMax),swsh9tg-TG19,Single Strike Urshifu VMAX,17.1354,10.3068,0.5702,BR,0.6589,0
+70,Trainer Gallery Holofoil,swsh11tg-TG03,Charizard,14.4021,5.402,0.7211,BR,0.8831,0
+71,Trainer Gallery Holofoil,swsh12tg-TG02,Milotic,14.0416,6.6466,0.7809,BL,0.9098,0
+72,Trainer Gallery Holofoil,swsh11tg-TG05,Pikachu,14.6158,6.6798,0.7433,BL,0.8245,0
+73,Trainer Holo,swsh9-167,Barry,15.1182,5.35,0.7459,BL,0.8494,0
+74,Trainer Holo,swsh11tg-TG26,Kabu,15.257,4.7816,0.6904,BR,0.7832,0
+75,Trainer Holo,swsh1-200,Marnie,21.5715,6.6042,0.9403,BR,1.036,1
+76,Trainer Holo,swsh11tg-TG27,Nessa,18.6886,5.019,0.6909,BR,0.7568,0
+77,Trainer Holo,swsh6-196,Peonia,16.5869,5.3296,0.7711,BR,0.9258,0
+78,Trainer Holo,swsh12tg-TG26,Professor Burnet,16.2206,6.3783,0.7706,BR,0.932,0
+79,VMax,swsh45-51,Ditto VMAX,13.7306,8.7468,0.5878,BR,0.7075,0
+80,VMax,swsh7-29,Gyarados VMAX,15.9383,9.251,0.6503,BR,0.7616,0
+81,VMax,swsh9-29,Kingler VMAX,15.7446,8.7444,0.6491,BR,0.7638,0
+82,VMax (Alternate/Rainbow),swsh8-270,Espeon VMAX,19.3828,9.0393,0.7286,BR,0.8727,0
+83,VMax (Alternate/Rainbow),swsh8-271,Gengar VMAX,19.4991,9.4316,0.7156,BR,0.836,0
+84,VMax (Alternate/Rainbow),swsh7-215,Umbreon VMAX,20.2087,10.2538,0.7557,BR,0.9979,0
+85,VStar,swsh9-18,Charizard VSTAR,13.3136,4.1006,0.652,BR,0.7708,0
+86,VStar,swshp-SWSH214,Lucario VSTAR,13.5934,4.3613,0.6671,BR,0.7783,0
+87,VStar,pgo-31,Mewtwo VSTAR,14.2405,4.5561,0.67,BR,0.8114,0

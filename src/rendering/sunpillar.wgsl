@@ -124,16 +124,19 @@ fn radialAlpha(uv: vec2f, bg: vec2f) -> f32 {
     return 0.1 + 0.05 * linearStep(0.12, 0.20, t) + 0.10 * linearStep(0.20, 1.20, t);
 }
 
-fn shineLayer(uv: vec2f, bg: vec2f, alpha: f32, after: bool) -> vec3f {
+fn stripeLayer(uv: vec2f, bg: vec2f, alpha: f32, after: bool, diagonalPos: vec2f) -> vec3f {
     let sunSize = vec2f(2.0, select(7.0, 4.0, after));
     let sun = sunpillar(1.0 - backgroundSampleUv(uv, sunSize, vec2f(0.0, bg.y)).y, after);
     let size = vec2f(select(3.0, 1.95, after), 1.0);
     // The negative position of ::after exposes part of the preceding tile.
-    let diagonalPos = vec2f(bg.x + bg.y * 0.2, bg.y);
     let tile = fract(backgroundSampleUv(uv, size, select(diagonalPos, -diagonalPos, after)));
     let stripe = diagonalStripeColor(tile, getCardSize() * size);
     let diagonal = mix(stripe, hardLightBlend(vec3f(0), stripe), alpha);
     return hueBlend(diagonal, sun);
+}
+
+fn shineLayer(uv: vec2f, bg: vec2f, alpha: f32, after: bool) -> vec3f {
+    return stripeLayer(uv, bg, alpha, after, vec2f(bg.x + bg.y * 0.2, bg.y));
 }
 
 // The parent mask clips the exclusion layer and any white glow.

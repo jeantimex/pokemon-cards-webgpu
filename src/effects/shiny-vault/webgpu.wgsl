@@ -1,24 +1,3 @@
-struct Uniforms {
-    resolution: vec2f,
-    pointer: vec2f,
-    rotation: vec2f,
-    time: f32,
-    dpr: f32,
-    perspective: f32,
-    opacity: f32,
-    foilBrightness: f32,
-    patternScaleX: f32,
-    patternScaleY: f32,
-    cosmosOffsetX: f32,
-    cosmosOffsetY: f32,
-    clipMode: f32,
-    shinyKind: f32,
-    hasMask: f32,
-    _pad0: f32,
-    _pad1: f32,
-};
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var linearSampler: sampler;
 @group(0) @binding(2) var cardTexture: texture_2d<f32>;
 @group(0) @binding(3) var foilTexture: texture_2d<f32>;
@@ -56,11 +35,6 @@ fn vertexMain(@location(0) pos: vec2f, @location(1) uv: vec2f) -> VertexOutput {
     output.uv = uv;
     output.localPos = pos;
     return output;
-}
-
-fn sdRoundedRect(p: vec2f, b: vec2f, r: f32) -> f32 {
-    let q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
 }
 
 fn getCardSize() -> vec2f {
@@ -177,12 +151,12 @@ fn vmaxGlareGroup(uv: vec2f, mask: f32) -> vec4f {
     return vec4f(applyFilter(group.rgb, 1.0, 1.25, 1.0), group.a);
 }
 
-fn vmaxShine(pos: vec2f, lod: f32, base: vec3f, radial: vec4f, foil: vec4f, hue: vec3f) -> vec3f {
+fn vmaxShine(pos: vec2f, base: vec3f, radial: vec4f, foil: vec4f, hue: vec3f) -> vec3f {
     // CSS percentage positions refer to the free space around the 25% tile.
     let a = (pos - vec2f(0.40, 0.45) * 0.75) / 0.25;
     let b = (pos - vec2f(0.55) * 0.75) / 0.25;
-    let glitterA = textureSampleLevel(glitterTexture, repeatSampler, a, lod).rgb;
-    let glitterB = textureSampleLevel(glitterTexture, repeatSampler, b, lod).rgb;
+    let glitterA = paintTile(glitterTexture, a, 0.25);
+    let glitterB = paintTile(glitterTexture, b, 0.25);
     let shine = softLightBlend(overlayBlend(base, glitterB), glitterA);
     let burn = mix(foil.rgb, colorBurnBlend(radial.rgb, foil.rgb), radial.a);
     let etched = alphaOver(radial, vec4f(burn, foil.a));
@@ -194,31 +168,18 @@ fn vmaxShine(pos: vec2f, lod: f32, base: vec3f, radial: vec4f, foil: vec4f, hue:
 @fragment
 fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @location(0) vec4f {
     let cardSize = getCardSize();
-    let cornerRadius = 0.04;
-    let pxToLocal = 2.0 * uniforms.dpr / uniforms.resolution.y;
-    let dist = sdRoundedRect(localPos, cardSize, cornerRadius);
-
-    let shadowOffset = 22.0 * pxToLocal;
-    let shadowBlur = 34.0 * pxToLocal;
-    let shadowSpread = -7.0 * pxToLocal;
-    let shadowPos = localPos - vec2f(0.0, -shadowOffset);
-    let shadowSize = cardSize + vec2f(shadowSpread);
-    let shadowRadius = max(cornerRadius + shadowSpread, 0.0);
-    let shadowDist = sdRoundedRect(shadowPos, shadowSize, shadowRadius);
-    let shadowAlpha = 1.0 - smoothstep(-shadowBlur, shadowBlur, shadowDist);
-    let shadowColor = vec4f(0.0, 0.0, 0.0, shadowAlpha);
-
+    let box = cardBox(localPos, cardSize);
+    let dist = cardDistance(box.xy, box.zw);
     let cardUV = vec2f(
         (localPos.x / (cardSize.x * 2.0)) + 0.5,
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
+    let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
     var card: vec4f;
     if (uniforms.opacity == 0.0) {
         card = sampleCard(cardUV);
     } else {
-        let mask = select(1.0, sampleCover(maskTexture, cardUV).a, uniforms.hasMask > 0.5);
         let pfc = pointerFromCenter();
         let bg = cssBackgroundPosition();
         let isVmax = uniforms.shinyKind > 1.5;
@@ -237,7 +198,6 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
             let tile = fract(backgroundSampleUv(cardUV, layerSize, 0.5 + (0.5 - bg) * 3.0));
             let t = cssLinearGradientT(tile, -30.0, cardSize * layerSize);
             after = sunpillar(t, true) * (0.75 - pfc * 0.5);
-            glare = vmaxGlareGroup(cardUV, mask);
         } else {
             let alpha = radialAlpha(cardUV, bg);
             front = shineLayer(cardUV, bg, alpha, false);
@@ -257,32 +217,22 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         let f = fract(pixel);
         let footprint = vec2f(textureDimensions(cardTexture)) / size;
         let lod = max(0.0, log2(max(footprint.x, footprint.y)) - 0.4);
-        let ratio = size / vec2f(textureDimensions(foilTexture));
-        let scale = max(ratio.x, ratio.y);
-        // Snap the cover image to the same pixel grid as the card.
-        let foilSize = max(size, floor(vec2f(textureDimensions(foilTexture)) * scale));
-        let foilOrigin = floor((size - foilSize) * 0.5 + 0.5);
-        // Compensate for the second bilinear filter during projection.
-        let foilLod = max(0.0, -log2(scale) - 0.8);
         // background-size: 33% auto, centered.
         let illusion = vec2f(textureDimensions(illusionTexture));
         let fallbackSize = 0.33 * size.x * illusion / (illusion.x * size);
         let fallbackRatio = illusion / (size * fallbackSize);
         let fallbackLod = max(0.0, log2(max(fallbackRatio.x, fallbackRatio.y)));
-        // The repeating glitter uses fractional CSS dimensions, while
-        // the cover image above snaps to the rasterized artwork.
+        // Repeating glitter uses fractional CSS dimensions.
         let layoutSize = cardSize * uniforms.resolution.y;
-        let glitterRatio = vec2f(textureDimensions(glitterTexture)) / (layoutSize * 0.25);
-        let glitterLod = max(0.0, log2(min(glitterRatio.x, glitterRatio.y)) - 1.0);
         card = vec4f(0);
         for (var i = 0u; i < 4u; i++) {
             let corner = vec2f(f32(i & 1u), f32(i >> 1u));
             let weight = mix(1.0 - f, f, corner);
             let pos = (origin + corner) / size;
+            let mask = select(1.0, paintCover(maskTexture, pos, size, 0.3).a, uniforms.hasMask > 0.5);
             var foil: vec4f;
             if (uniforms.hasMask > 0.5) {
-                let foilUv = (pos * size - foilOrigin) / foilSize;
-                foil = textureSampleLevel(foilTexture, linearSampler, foilUv, foilLod);
+                foil = blendedFoil(foilTexture, pos);
             } else {
                 let tile = (pos - 0.5) / fallbackSize + 0.5;
                 foil = textureSampleLevel(illusionTexture, repeatSampler, tile, fallbackLod);
@@ -292,8 +242,9 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
             var shine: vec3f;
             var coverage = mask;
             if (isVmax) {
+                glare = vmaxGlareGroup(pos, glareMask(maskTexture, pos));
                 reflected = overlayBlend(art.rgb, glare.rgb);
-                shine = vmaxShine((origin + corner) / layoutSize, glitterLod, front, radial, foil, after);
+                shine = vmaxShine((origin + corner) / layoutSize, front, radial, foil, after);
             } else {
                 reflected = select(art.rgb * glare.rgb, min(art.rgb, glare.rgb), isV);
                 coverage *= select(artworkClip(pos), 1.0, isV);
@@ -314,7 +265,5 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         }
     }
     let finalCard = vec4f(card.rgb, card.a * cardMask);
-    let finalColor = alphaOver(shadowColor, finalCard);
-    if (finalColor.a <= 0.0) { discard; }
-    return finalColor;
+    return compositeCard(finalCard, box.xy, box.zw);
 }

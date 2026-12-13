@@ -1,16 +1,3 @@
-struct Uniforms {
-    resolution: vec2f,
-    pointer: vec2f,
-    rotation: vec2f,
-    time: f32,
-    dpr: f32,
-    perspective: f32,
-    opacity: f32,
-    _pad0: f32,
-    _pad1: f32,
-};
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var linearSampler: sampler;
 @group(0) @binding(2) var cardTexture: texture_2d<f32>;
 @group(0) @binding(3) var foilTexture: texture_2d<f32>;
@@ -47,11 +34,6 @@ fn vertexMain(@location(0) pos: vec2f, @location(1) uv: vec2f) -> VertexOutput {
     output.uv = uv;
     output.localPos = pos;
     return output;
-}
-
-fn sdRoundedRect(p: vec2f, b: vec2f, r: f32) -> f32 {
-    let q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
 }
 
 fn getCardSize() -> vec2f {
@@ -150,12 +132,12 @@ fn burnOver(radial: vec4f, image: vec3f) -> vec3f {
 const PALE = vec3f(0.92, 0.913, 0.88);
 const GREEN = vec3f(0.24, 0.36, 0.30);
 
-fn paintLayer(uv: vec2f, t: f32, foil: vec3f, mask: f32, opacity: f32) -> vec4f {
+fn paintLayer(uv: vec2f, t: f32, opacity: f32) -> vec4f {
     let radial = radialStops(t, vec3f(0.1, 0.5, 0.9),
         vec4f(0.08, 0.12, 0.10, 1), vec4f(0.756, 0.844, 0.84, 0.1), vec4f(0.95, 0.95, 0.95, 0.98));
     let underFoil = radialStops(t, vec3f(0.1, 0.5, 0.6),
         vec4f(PALE, 0.95), vec4f(0.710, 0.545, 0.643, 0.5), vec4f(0, 0, 0, 1));
-    let etched = burnOver(underFoil, foil);
+
     let saturation = stripeSaturation(uv);
 
     // Composite the two 25% tiles on the card grid before projecting the shine.
@@ -163,9 +145,7 @@ fn paintLayer(uv: vec2f, t: f32, foil: vec3f, mask: f32, opacity: f32) -> vec4f 
     let pixel = paintedUv(uv) * size - 0.5;
     let origin = floor(pixel) + 0.5;
     let f = fract(pixel);
-    let footprint = vec2f(textureDimensions(glitterTexture)) / (size * 0.25);
-    let lod = max(0.0, log2(min(footprint.x, footprint.y)) - 1.0);
-    let glare = glareLayer(t, mask);
+
     let cardFootprint = vec2f(textureDimensions(cardTexture)) / size;
     // The four projected samples add a second bilinear filter. A small negative
     // bias keeps type and fine artwork close to the browser's rasterized layer.
@@ -175,11 +155,14 @@ fn paintLayer(uv: vec2f, t: f32, foil: vec3f, mask: f32, opacity: f32) -> vec4f 
         let corner = vec2f(f32(i & 1u), f32(i >> 1u));
         let weight = mix(1.0 - f, f, corner);
         let pos = (origin + corner) / size;
-        let a = (pos - vec2f(0.40, 0.45) * 0.75) / 0.25;
-        let b = (pos - vec2f(0.55) * 0.75) / 0.25;
-        let glitterA = textureSampleLevel(glitterTexture, repeatSampler, a, lod).rgb;
-        let glitterB = textureSampleLevel(glitterTexture, repeatSampler, b, lod).rgb;
+        let glare = glareLayer(t, glareMask(maskTexture, pos));
+        let coverage = paintCover(maskTexture, pos, size, 0.3).a;
+        let a = (pos * size / (getCardSize() * uniforms.resolution.y) - vec2f(0.40, 0.45) * 0.75) / 0.25;
+        let b = (pos * size / (getCardSize() * uniforms.resolution.y) - vec2f(0.55) * 0.75) / 0.25;
+        let glitterA = paintTile(glitterTexture, a, 0.25);
+        let glitterB = paintTile(glitterTexture, b, 0.25);
         let base = softLightBlend(burnOver(radial, glitterB), glitterA);
+        let etched = burnOver(underFoil, blendedFoil(foilTexture, pos).rgb);
         let combined = mix(base, max(base, etched), 0.5);
         let saturated = saturationBlend(combined, saturation);
         let gray = dot(saturated, vec3f(0.2126, 0.7152, 0.0722));
@@ -188,7 +171,7 @@ fn paintLayer(uv: vec2f, t: f32, foil: vec3f, mask: f32, opacity: f32) -> vec4f 
         // The shine has z-index 3. Dodge against the card after the glare overlay.
         let card = textureSampleLevel(cardTexture, linearSampler, pos, cardLod);
         let lit = mix(card.rgb, overlayBlend(card.rgb, glare.rgb), glare.a * opacity);
-        let rgb = mix(lit, colorDodgeBlend(lit, shine), opacity * mask);
+        let rgb = mix(lit, colorDodgeBlend(lit, shine), opacity * coverage);
         result += weight.x * weight.y * vec4f(rgb, card.a);
     }
     return result;
@@ -211,41 +194,23 @@ fn glareLayer(t: f32, mask: f32) -> vec4f {
 @fragment
 fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @location(0) vec4f {
     let cardSize = getCardSize();
-    let cornerRadius = 0.04;
-    let pxToLocal = 2.0 * uniforms.dpr / uniforms.resolution.y;
-
-    let dist = sdRoundedRect(localPos, cardSize, cornerRadius);
-
-    // Shadow
-    let shadowOffset = 22.0 * pxToLocal;
-    let shadowBlur = 34.0 * pxToLocal;
-    let shadowSpread = -7.0 * pxToLocal;
-    let shadowPos = localPos - vec2f(0.0, -shadowOffset);
-    let shadowSize = cardSize + vec2f(shadowSpread);
-    let shadowRadius = max(cornerRadius + shadowSpread, 0.0);
-    let shadowDist = sdRoundedRect(shadowPos, shadowSize, shadowRadius);
-    let shadowAlpha = 1.0 - smoothstep(-shadowBlur, shadowBlur, shadowDist);
-    let shadowColor = vec4f(0.0, 0.0, 0.0, shadowAlpha);
-
+    let box = cardBox(localPos, cardSize);
+    let dist = cardDistance(box.xy, box.zw);
     let cardUV = vec2f(
         (localPos.x / (cardSize.x * 2.0)) + 0.5,
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let foilColor = sampleCover(foilTexture, cardUV).rgb;
-    let maskColor = sampleCover(maskTexture, cardUV);
-    let foilMask = maskColor.a;
-    let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
+    let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
 
     let t = circleRadiusFraction(cardUV, uniforms.pointer);
     let opacity = uniforms.opacity * cardMask;
-    let painted = paintLayer(cardUV, t, foilColor, foilMask, opacity);
+    var painted: vec4f;
+    if (uniforms.opacity == 0.0) {
+        painted = sampleCard(cardUV);
+    } else {
+        painted = paintLayer(cardUV, t, opacity);
+    }
     let finalCard = vec4f(painted.rgb, painted.a * cardMask);
-    let finalColor = vec4f(
-        mix(shadowColor.rgb, finalCard.rgb, finalCard.a),
-        max(shadowColor.a, finalCard.a)
-    );
-
-    if (finalColor.a <= 0.0) { discard; }
-    return finalColor;
+    return compositeCard(finalCard, box.xy, box.zw);
 }

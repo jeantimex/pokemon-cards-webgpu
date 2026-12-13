@@ -12,3 +12,8 @@ public/img
 *.jpeg
 *.gif
 *.webp
+
+# Generated measurements and viewer data
+reports/parity/**/data.js
+reports/parity/**/manifest.json
+reports/parity/**/results.md

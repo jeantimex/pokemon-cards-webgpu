@@ -1,17 +1,3 @@
-struct Uniforms {
-    resolution: vec2f,
-    pointer: vec2f,
-    rotation: vec2f,
-    time: f32,
-    dpr: f32,
-    perspective: f32,
-    opacity: f32,
-    _reserved: vec2f,
-    _padding: vec4f,
-    glowKind: f32,
-};
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var linearSampler: sampler;
 @group(0) @binding(2) var cardTexture: texture_2d<f32>;
 @group(0) @binding(5) var glitterTexture: texture_2d<f32>;
@@ -47,11 +33,6 @@ fn vertexMain(@location(0) pos: vec2f, @location(1) uv: vec2f) -> VertexOutput {
     output.uv = uv;
     output.localPos = pos;
     return output;
-}
-
-fn sdRoundedRect(p: vec2f, b: vec2f, r: f32) -> f32 {
-    let q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
 }
 
 fn getCardSize() -> vec2f {
@@ -121,7 +102,7 @@ fn ellipseFraction(uv: vec2f) -> f32 {
 
 // Type-specific --card-glow colors from base.css.
 fn cardGlow() -> vec3f {
-    switch u32(uniforms.glowKind) {
+    switch u32(uniforms.shinyKind) {
         case 1u: { return vec3f(0.922, 0.358, 0.258); }
         case 2u: { return vec3f(0.675, 0.32, 0.84); }
         case 3u: { return vec3f(0.64, 0.752, 0.76); }
@@ -175,28 +156,14 @@ fn glitterBackdrop(uv: vec2f) -> vec4f {
 @fragment
 fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @location(0) vec4f {
     let cardSize = getCardSize();
-    let cornerRadius = 0.04;
-    let pxToLocal = 2.0 * uniforms.dpr / uniforms.resolution.y;
-
-    let dist = sdRoundedRect(localPos, cardSize, cornerRadius);
-
-    // Shadow
-    let shadowOffset = 22.0 * pxToLocal;
-    let shadowBlur = 34.0 * pxToLocal;
-    let shadowSpread = -7.0 * pxToLocal;
-    let shadowPos = localPos - vec2f(0.0, -shadowOffset);
-    let shadowSize = cardSize + vec2f(shadowSpread);
-    let shadowRadius = max(cornerRadius + shadowSpread, 0.0);
-    let shadowDist = sdRoundedRect(shadowPos, shadowSize, shadowRadius);
-    let shadowAlpha = 1.0 - smoothstep(-shadowBlur, shadowBlur, shadowDist);
-    let shadowColor = vec4f(0.0, 0.0, 0.0, shadowAlpha);
-
+    let box = cardBox(localPos, cardSize);
+    let dist = cardDistance(box.xy, box.zw);
     let cardUV = vec2f(
         (localPos.x / (cardSize.x * 2.0)) + 0.5,
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
+    let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
     var card: vec4f;
     if (uniforms.opacity == 0.0) {
         card = sampleCard(cardUV);
@@ -219,11 +186,9 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         // CSS centers both tiles. The artwork texture keeps its aspect ratio.
         let dims = vec2f(textureDimensions(trainerTexture));
         let tile = dims * (0.25 * size.x / dims.x);
-        let foilLod = max(0.0, log2(dims.x / tile.x));
-        let glitterSize = size * 0.15;
-        let ratio = vec2f(textureDimensions(glitterTexture)) / glitterSize;
-        // Preserve fine highlights through the second bilinear filter at projection.
-        let glitterLod = max(0.0, log2(min(ratio.x, ratio.y)) - 1.5);
+        let foilLod = max(0.0, floor(log2(dims.x / tile.x)));
+        let layoutSize = cardSize * uniforms.resolution.y;
+        let glitterSize = layoutSize * 0.15;
 
         card = vec4f(0);
         for (var i = 0u; i < 4u; i++) {
@@ -235,7 +200,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
             var rgb = mix(art.rgb, hardLightBlend(art.rgb, glareRgb), glare.a * opacity);
             if (insideShine(point)) {
                 var shine = exclusionBlend(vec3f(crissCrossPattern(point)), radial);
-                let centered = pos - size * 0.5;
+                let centered = pos - layoutSize * 0.5;
                 if (isInArtworkArea(point) > 0.0) {
                     let foil = textureSampleLevel(trainerTexture, repeatSampler, centered / tile + 0.5, foilLod);
                     let artwork = applyFilter(abs(rainbow - foil.rgb), 0.52, 2.6, 1.8);
@@ -244,7 +209,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
 
                 // ::before has z-index 2 and overlays the artwork-only ::after.
                 let glitterUv = centered / glitterSize + 0.5;
-                let glitter = textureSampleLevel(glitterTexture, repeatSampler, glitterUv, glitterLod).rgb;
+                let glitter = paintTile(glitterTexture, glitterUv, 0.15);
                 let grain = mix(glitter, colorDodgeBlend(backdrop.rgb, glitter), backdrop.a);
                 let overlay = applyFilter(grain, 0.56, 1.75, 0.45);
                 shine = applyFilter(overlayBlend(shine, overlay), 0.44, 1.85, 1.5);
@@ -254,11 +219,5 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         }
     }
     let finalCard = vec4f(card.rgb, card.a * cardMask);
-    let finalColor = vec4f(
-        mix(shadowColor.rgb, finalCard.rgb, finalCard.a),
-        max(shadowColor.a, finalCard.a)
-    );
-
-    if (finalColor.a <= 0.0) { discard; }
-    return finalColor;
+    return compositeCard(finalCard, box.xy, box.zw);
 }

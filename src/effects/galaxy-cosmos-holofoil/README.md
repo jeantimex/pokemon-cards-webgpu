@@ -76,11 +76,11 @@ Mean absolute RGB differences from Chrome 158 on NVIDIA hardware, in 8-bit
 channel levels. Each active score averages nine pointer positions. The
 card-face measurements exclude the shadow.
 
-| Card | Active before | Active after | Artwork before | Artwork after |
-| --- | ---: | ---: | ---: | ---: |
-| Eevee | 10.12 | 0.65 | 14.91 | 0.74 |
-| Morpeko | 9.76 | 0.66 | 14.49 | 0.77 |
-| Professor's Research | 6.52 | 0.62 | 12.07 | 0.69 |
+| Card                 | Active before | Active after | Artwork before | Artwork after |
+| -------------------- | ------------: | -----------: | -------------: | ------------: |
+| Eevee                |         10.12 |         0.65 |          14.91 |          0.74 |
+| Morpeko              |          9.76 |         0.66 |          14.49 |          0.77 |
+| Professor's Research |          6.52 |         0.62 |          12.07 |          0.69 |
 
 All 27 active card-face comparisons improved. Mean idle error fell from
 1.57 to 0.36. The artwork columns use a projected inset inside the illustration

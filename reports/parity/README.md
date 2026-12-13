@@ -1,6 +1,6 @@
 # CSS and WebGPU card-face comparison
 
-**Baseline report** | [See the updated results and reductions](updated/README.md). The findings below document the original renderer. The viewer opens on the updated WebGPU result and can switch back to the original at the same pose.
+**[Final report including shadows and drag checks](final/README.md)** · [Earlier update](updated/README.md). This page documents the original renderer. The viewer opens on the final run and can switch between all three runs at the same pose.
 
 Measured on 2026-12-13 at commit `04425bd` in Chrome 158.0.8127.109 on Windows with an NVIDIA Blackwell adapter.
 
@@ -12,13 +12,13 @@ Measured on 2026-12-13 at commit `04425bd` in Chrome 158.0.8127.109 on Windows w
 
 Across the nine active poses the average absolute RGB error was **18.16 levels out of 255**. On average, **44.32%** of face pixels differed by more than 20 levels in at least one channel. At rest the corresponding numbers were 9.67 and 17.59%. All averages give each card and pose equal weight.
 
-|Category|Idle|Center|Eight tilts|Active mean|What stands out|
-|---|---:|---:|---:|---:|---|
-|Radiant Holofoil|9.73|33.73|29.91|30.33|WebGPU is brighter across all three channels. All three cards average above 29.|
-|Secret Rare (Gold)|8.56|27.51|27.92|27.87|The gap persists across poses. Blue has the largest positive bias at +18.0.|
-|Rainbow Rare|7.98|12.57|23.77|22.52|Tilt adds 11.20 levels over center. Opposite local errors largely cancel in the average color.|
-|Shiny Vault|8.36|12.85|21.71|20.72|The largest difference is Lapras V at bottom left, 30.03.|
-|Reverse Holo non-rares|7.86|27.68|19.65|20.54|The centered effect is especially bright on WebGPU. Dedenne reaches 40.31.|
+| Category               | Idle | Center | Eight tilts | Active mean | What stands out                                                                                |
+| ---------------------- | ---: | -----: | ----------: | ----------: | ---------------------------------------------------------------------------------------------- |
+| Radiant Holofoil       | 9.73 |  33.73 |       29.91 |       30.33 | WebGPU is brighter across all three channels. All three cards average above 29.                |
+| Secret Rare (Gold)     | 8.56 |  27.51 |       27.92 |       27.87 | The gap persists across poses. Blue has the largest positive bias at +18.0.                    |
+| Rainbow Rare           | 7.98 |  12.57 |       23.77 |       22.52 | Tilt adds 11.20 levels over center. Opposite local errors largely cancel in the average color. |
+| Shiny Vault            | 8.36 |  12.85 |       21.71 |       20.72 | The largest difference is Lapras V at bottom left, 30.03.                                      |
+| Reverse Holo non-rares | 7.86 |  27.68 |       19.65 |       20.54 | The centered effect is especially bright on WebGPU. Dedenne reaches 40.31.                     |
 
 **Largest single difference** — Reverse Holo Dedenne, centered. The lower purple area is much lighter on WebGPU. The mean signed RGB change is +32.0, +42.3, +39.8. At 77.2% of face pixels at least one channel differs by over 20. The example shows CSS, WebGPU and absolute per-channel difference amplified threefold.
 

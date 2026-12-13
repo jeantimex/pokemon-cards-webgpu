@@ -77,11 +77,11 @@ Mean absolute RGB differences from Chrome 158 on NVIDIA hardware, in 8-bit
 channel levels. Active scores average nine pointer positions. The comparison
 excludes shadows.
 
-| Card | Active before | Active after | Idle before | Idle after |
-| --- | ---: | ---: | ---: | ---: |
-| Ditto VMAX | 8.75 | 1.48 | 0.31 | 0.31 |
-| Gyarados VMAX | 9.24 | 1.32 | 3.48 | 0.54 |
-| Kingler VMAX | 8.73 | 1.35 | 3.52 | 0.54 |
+| Card          | Active before | Active after | Idle before | Idle after |
+| ------------- | ------------: | -----------: | ----------: | ---------: |
+| Ditto VMAX    |          8.75 |         1.48 |        0.31 |       0.31 |
+| Gyarados VMAX |          9.24 |         1.32 |        3.48 |       0.54 |
+| Kingler VMAX  |          8.73 |         1.35 |        3.52 |       0.54 |
 
 All 27 active comparisons improved. In an 11-frame slow drag per card,
 neither renderer showed pixels in the central crop exceeding both adjacent

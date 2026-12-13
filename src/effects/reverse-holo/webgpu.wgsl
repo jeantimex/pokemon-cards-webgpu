@@ -1,20 +1,3 @@
-struct Uniforms {
-    resolution: vec2f,
-    pointer: vec2f,
-    rotation: vec2f,
-    time: f32,
-    dpr: f32,
-    perspective: f32,
-    opacity: f32,
-    foilBrightness: f32,
-    patternScaleX: f32,
-    patternScaleY: f32,
-    cosmosOffsetX: f32,
-    cosmosOffsetY: f32,
-    clipMode: f32,
-};
-
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
 @group(0) @binding(1) var linearSampler: sampler;
 @group(0) @binding(2) var cardTexture: texture_2d<f32>;
 @group(0) @binding(3) var foilTexture: texture_2d<f32>;
@@ -50,11 +33,6 @@ fn vertexMain(@location(0) pos: vec2f, @location(1) uv: vec2f) -> VertexOutput {
     output.uv = uv;
     output.localPos = pos;
     return output;
-}
-
-fn sdRoundedRect(p: vec2f, b: vec2f, r: f32) -> f32 {
-    let q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
 }
 
 fn getCardSize() -> vec2f {
@@ -128,12 +106,12 @@ fn artworkClip(uv: vec2f) -> f32 {
         return select(0.0, 1.0, uv.x >= 0.08 && uv.x <= 0.92 && uv.y >= 0.0985 && uv.y <= 0.4715);
     }
     if (uniforms.clipMode < 1.5) {
-        let base = uv.x >= 0.08 && uv.x <= 0.92 && uv.y >= 0.16 && uv.y <= 0.4715;
-        let topLeft = uv.x >= 0.12 && uv.x < 0.17 && uv.y >= mix(0.16, 0.12, linearStep(0.12, 0.17, uv.x)) && uv.y <= 0.4715;
-        let topMid = uv.x >= 0.17 && uv.x < 0.54 && uv.y >= 0.12 && uv.y <= 0.4715;
-        let topRight = uv.x >= 0.54 && uv.x < 0.57 && uv.y >= mix(0.12, 0.0985, linearStep(0.54, 0.57, uv.x)) && uv.y <= 0.4715;
-        let right = uv.x >= 0.57 && uv.x <= 0.915 && uv.y >= 0.0985 && uv.y <= 0.4715;
-        return select(0.0, 1.0, base || topLeft || topMid || topRight || right);
+        // --clip-stage leaves space for the evolution badge at top left.
+        let top = 0.16 - 0.02 * linearStep(0.12, 0.16, uv.x)
+                       - 0.02 * linearStep(0.16, 0.17, uv.x)
+                       - 0.0215 * linearStep(0.54, 0.57, uv.x);
+        let right = mix(0.915, 0.92, linearStep(0.0985, 0.4715, uv.y));
+        return select(0.0, 1.0, uv.x >= 0.08 && uv.x <= right && uv.y >= top && uv.y <= 0.4715);
     }
     return select(0.0, 1.0, uv.x >= 0.085 && uv.x <= 0.915 && uv.y >= 0.145 && uv.y <= 0.518);
 }
@@ -156,54 +134,37 @@ fn glareLayer(uv: vec2f) -> vec4f {
 @fragment
 fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @location(0) vec4f {
     let cardSize = getCardSize();
-    let cornerRadius = 0.04;
-    let pxToLocal = 2.0 * uniforms.dpr / uniforms.resolution.y;
-
-    let dist = sdRoundedRect(localPos, cardSize, cornerRadius);
-
-    let shadowOffset = 22.0 * pxToLocal;
-    let shadowBlur = 34.0 * pxToLocal;
-    let shadowSpread = -7.0 * pxToLocal;
-    let shadowPos = localPos - vec2f(0.0, -shadowOffset);
-    let shadowSize = cardSize + vec2f(shadowSpread);
-    let shadowRadius = max(cornerRadius + shadowSpread, 0.0);
-    let shadowDist = sdRoundedRect(shadowPos, shadowSize, shadowRadius);
-    let shadowAlpha = 1.0 - smoothstep(-shadowBlur, shadowBlur, shadowDist);
-    let shadowColor = vec4f(0.0, 0.0, 0.0, shadowAlpha);
-
+    let box = cardBox(localPos, cardSize);
+    let dist = cardDistance(box.xy, box.zw);
     let cardUV = vec2f(
         (localPos.x / (cardSize.x * 2.0)) + 0.5,
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = sampleCard(cardUV);
-    let foilColor = sampleCover(foilTexture, cardUV).rgb;
-    let maskColor = sampleCover(maskTexture, cardUV);
-    let foilMask = maskColor.a;
-    let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
-
-    let pointerCenter = length(uniforms.pointer - vec2f(0.5)) * 2.0;
-    let reverseOpacity = clamp((1.5 * uniforms.opacity) - pointerCenter, 0.0, 1.0);
-
-    var shine = foilColor;
-    shine = differenceBlend(shine, diagonalPattern(cardUV));
-    shine = softLightBlend(shine, radialReversePattern(cardUV));
-    shine = adjustBrightnessContrast(shine, uniforms.foilBrightness, 1.5);
-
-    var cardRgb = textureColor.rgb;
-    let dodged = colorDodgeBlend(cardRgb, shine);
-    cardRgb = mix(cardRgb, dodged, reverseOpacity * foilMask * cardMask);
-
-    let glare = glareLayer(cardUV);
-    let glareCombined = overlayBlend(cardRgb, glare.rgb);
-    cardRgb = mix(cardRgb, glareCombined, glare.a * cardMask);
-
-    let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
-    let finalColor = vec4f(
-        mix(shadowColor.rgb, finalCard.rgb, finalCard.a),
-        max(shadowColor.a, finalCard.a)
-    );
-
-    if (finalColor.a <= 0.0) { discard; }
-    return finalColor;
+    let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
+    var card: vec4f;
+    if (uniforms.opacity == 0.0) {
+        card = sampleCard(cardUV);
+    } else {
+        let grid = paintGrid(cardUV);
+        let pfc = min(1.0, length(uniforms.pointer - 0.5) * 2.0);
+        let opacity = clamp(1.5 * uniforms.opacity - pfc, 0.0, 1.0) * cardMask;
+        let diagonal = diagonalPattern(cardUV);
+        let radial = radialReversePattern(cardUV);
+        card = vec4f(0);
+        for (var i = 0u; i < 4u; i++) {
+            let tap = paintSample(grid, i);
+            let art = textureSampleLevel(cardTexture, linearSampler, tap.xy, grid.lod);
+            let foil = blendedFoil(foilTexture, tap.xy);
+            let mask = paintCover(maskTexture, tap.xy, grid.size, 0.0).a;
+            let pattern = softLightBlend(differenceBlend(foil.rgb, diagonal), radial);
+            let shine = adjustBrightnessContrast(pattern, uniforms.foilBrightness, 1.5);
+            let glare = glareLayer(tap.xy);
+            let lit = mix(art.rgb, overlayBlend(art.rgb, glare.rgb), glare.a * cardMask);
+            let rgb = mix(lit, colorDodgeBlend(lit, shine), opacity * mask);
+            card += tap.z * vec4f(rgb, art.a);
+        }
+    }
+    let finalCard = vec4f(card.rgb, card.a * cardMask);
+    return compositeCard(finalCard, box.xy, box.zw);
 }

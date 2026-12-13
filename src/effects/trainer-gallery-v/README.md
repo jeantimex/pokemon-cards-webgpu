@@ -59,11 +59,11 @@ Mean absolute RGB differences from Chrome 158 on NVIDIA hardware, in 8-bit
 channel levels. Each active score averages nine pointer positions. The
 measurements exclude shadows.
 
-| Card | Active before | Active after | Idle before | Idle after |
-| --- | ---: | ---: | ---: | ---: |
-| Mimikyu V | 8.32 | 1.00 | 0.41 | 0.41 |
-| Pikachu V | 7.48 | 1.13 | 2.46 | 0.38 |
-| Single Strike Urshifu V | 8.14 | 1.08 | 4.06 | 0.61 |
+| Card                    | Active before | Active after | Idle before | Idle after |
+| ----------------------- | ------------: | -----------: | ----------: | ---------: |
+| Mimikyu V               |          8.32 |         1.00 |        0.41 |       0.41 |
+| Pikachu V               |          7.48 |         1.13 |        2.46 |       0.38 |
+| Single Strike Urshifu V |          8.14 |         1.08 |        4.06 |       0.61 |
 
 All 27 active comparisons improved. An 11-frame slow drag per card found
 no pixels in the central crop exceeding both adjacent frames by more than

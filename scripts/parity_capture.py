@@ -17,6 +17,7 @@ def instrument(route):
     source = res.text()
     if '/main.ts' in route.request.url:
         source = source.split('  setupCardLibraryGui({')[0] + """
+        cssPane.hidden = false;
         window.audit = {cardLibrary, cards, updateCard, cssCardController, webgpuRenderer};
         }
         void init();
@@ -44,9 +45,15 @@ with sync_playwright() as pw:
     page.route('https://tcg.pokemon.com/**',lambda r:r.fulfill(status=204))
     page.goto('http://127.0.0.1:5187/',wait_until='networkidle')
     print(browser.version, page.evaluate('window.hardware'),errors,flush=True)
-    page.wait_for_function('!!window.audit',timeout=10000)
-    page.add_style_tag(content=""".pane+.pane{border:0}.pane-label,.github-link{display:none}
+    page.wait_for_function('!!window.audit && !!window.gpuDevice',timeout=10000)
+    page.add_style_tag(content=""".pane-label,.github-link{display:none}
         *,*::before,*::after{transition:none!important}""")
+    page.wait_for_function("""() => {
+        const canvas = document.querySelector('#webgpu-canvas');
+        const rect = canvas.getBoundingClientRect();
+        return rect.x === 500 && rect.width === 500 && rect.height === 600 &&
+            canvas.width === 500 && canvas.height === 600;
+    }""")
     items = page.evaluate("""()=>Object.entries(audit.cardLibrary.categories).flatMap(
         ([category,cards])=>cards.map(({name,id},index)=>({category,name,id,index})))""")
     meta = dict(browser=browser.version, hardware=page.evaluate('hardware'),items=items,poses=poses,
@@ -69,7 +76,16 @@ with sync_playwright() as pw:
           audit.webgpuRenderer.resetPointer();
           await new Promise(r=>setTimeout(r,10));
         }""",item)
-        for pose,xy in poses.items():
+        drag = {}
+        if os.getenv('PARITY_DRAG') == '1':
+            drag = {f'drag{j}': [.645 + j * .0025, .32] for j in range(11)}
+        focus = {}
+        if os.getenv('PARITY_FOCUS') == '1':
+            focus = {'focus': poses['center'], 'focusBR': poses['BR']}
+        for pose,xy in {**poses, **drag, **focus}.items():
+            if pose == 'focus':
+                page.locator('.card__rotator').focus()
+                page.wait_for_timeout(450)
             page.evaluate("""async xy=>{
               const {cssCardController:c,webgpuRenderer:g}=audit;
               if(xy){const p={x:xy[0],y:xy[1]};c.setPointer(p);g.setPointer(p)}
@@ -85,4 +101,7 @@ with sync_playwright() as pw:
             page.screenshot(path=raw/f'{i:03}-{pose}.png')
             if errors:
                 raise RuntimeError(errors)
+        if focus:
+            page.locator('.card__rotator').blur()
+            page.wait_for_timeout(450)
     browser.close()
