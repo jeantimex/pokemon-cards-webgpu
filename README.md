@@ -4,6 +4,18 @@ A **WebGPU / WGSL** port of the holographic card effects from [pokemon-cards-css
 
 WebGPU fills the viewport by default. Open **Card Library** and check **Show CSS** to compare both renderers.
 
+**[Watch the CSS and WebGPU comparison](docs/css-vs-webgpu.mp4)** · 25 seconds · 1600 × 900 · 30 fps
+
+CSS appears on the left and WebGPU on the right. Both follow the same tilt path for each card. The angle readout shows yaw and pitch in degrees.
+
+| Start | Card              | Effect             |
+| ----- | ----------------- | ------------------ |
+| 0:00  | Pikachu           | Secret Rare (Gold) |
+| 0:05  | Giratina V        | V Alternate Art    |
+| 0:10  | Radiant Charizard | Radiant Holofoil   |
+| 0:15  | Gengar VMAX       | VMAX Alternate Art |
+| 0:20  | Mewtwo VSTAR      | VSTAR              |
+
 ## [CSS and WebGPU comparison report](reports/parity/final/README.md)
 
 All **88 cards across 19 categories** averaged less than one 8-bit RGB level of error over nine active poses. The overall mean fell from **18.16 to 0.692**. Of 792 active views, 13 exceeded 1, with a maximum of 1.138. Four idle captures exceeded 1, with a maximum of 3.487.
