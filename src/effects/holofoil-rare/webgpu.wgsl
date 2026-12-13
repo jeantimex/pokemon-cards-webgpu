@@ -14,7 +14,7 @@ struct Uniforms {
     clipMode: f32,
     shinyKind: f32,
     hasMask: f32,
-    _pad0: f32,
+    viewportWidth: f32,
     _pad1: f32,
 };
 
@@ -121,14 +121,18 @@ fn colorDodgeBlend(base: vec3f, blend: vec3f) -> vec3f {
 }
 
 fn luminosityBlend(base: vec3f, blend: vec3f) -> vec3f {
-    let baseLum = dot(base, vec3f(0.299, 0.587, 0.114));
-    let blendLum = dot(blend, vec3f(0.299, 0.587, 0.114));
-    return clamp(base + (blendLum - baseLum), vec3f(0.0), vec3f(1.0));
+    let weights = vec3f(0.30, 0.59, 0.11);
+    let lum = dot(blend, weights);
+    let delta = base - dot(base, weights);
+    let lo = min(delta.r, min(delta.g, delta.b));
+    let hi = max(delta.r, max(delta.g, delta.b));
+    let limit = min(lum / max(-lo, 0.00001), (1.0 - lum) / max(hi, 0.00001));
+    return lum + delta * min(1.0, limit);
 }
 
 fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> vec3f {
     var c = color * brightness;
-    c = (c - 0.5) * contrast + 0.5;
+    c = clamp((c - 0.5) * contrast + 0.5, vec3f(0), vec3f(1));
     let gray = dot(c, vec3f(0.2126, 0.7152, 0.0722));
     c = mix(vec3f(gray), c, saturate);
     return clamp(c, vec3f(0.0), vec3f(1.0));
@@ -155,20 +159,17 @@ fn holoRainbowColor(index: i32) -> vec3f {
 fn holoRainbow(uv: vec2f, cardBox: vec2f) -> vec3f {
     let bg = cssBackgroundPosition();
     let pos = vec2f((0.5 - bg.x) * 2.6 + 0.5, (0.5 - bg.y) * 3.5 + 0.5);
-    let layerUv = backgroundSampleUv(uv, vec2f(4.0, 4.0), pos);
+    let layerUv = fract(backgroundSampleUv(uv, vec2f(4.0), pos));
     let t = clamp(cssLinearGradientT(layerUv, 110.0, cardBox * 4.0), 0.0, 1.0) * 14.0;
     let idx = i32(floor(min(t, 13.0)));
     let f = t - floor(t);
     return mix(holoRainbowColor(idx), holoRainbowColor(idx + 1), f);
 }
 
-// Vertical scanlines: 90deg repeating gradient, 2px dark / 2px light (#666),
-// measured in CSS layout pixels.
-fn scanlines(uv: vec2f) -> vec3f {
-    let cardSize = getCardSize();
-    let cardWidthPx = max(cardSize.x * uniforms.resolution.y / uniforms.dpr, 1.0);
-    let px = uv.x * cardWidthPx;
-    return select(vec3f(0.4), vec3f(0.0), fract(px / 4.0) < 0.5);
+// The media query follows viewport width even when the panes stack.
+fn scanlines(pixelX: f32) -> vec3f {
+    let period = select(4.0, 2.0, uniforms.viewportWidth <= 900.0);
+    return select(vec3f(0.4), vec3f(0.0), fract(pixelX / (period * uniforms.dpr)) < 0.5);
 }
 
 // :before bar gradient: black background with two gray beams per tile.
@@ -193,7 +194,7 @@ fn beamLayer(uv: vec2f) -> vec3f {
     let pos2 = vec2f((0.5 - bg.x) * -0.9 + 0.5 - bg.y * 0.75, bg.y);
     let x1 = backgroundSampleUv(uv, vec2f(2.0, 2.0), pos1).x;
     let x2 = backgroundSampleUv(uv, vec2f(2.0, 2.0), pos2).x;
-    let layer = screenBlend(barGradient(x2, 0.30), barGradient(x1, 0.42));
+    let layer = screenBlend(barGradient(fract(x2), 0.30), barGradient(fract(x1), 0.42));
     return applyFilter(layer, 1.15, 1.1, 1.0);
 }
 
@@ -204,9 +205,9 @@ fn luminosityRadial(uv: vec2f) -> vec4f {
     let mid = vec4f(0.78, 0.78, 0.78, 0.1);
     let dark = vec4f(0.0, 0.0, 0.0, 1.0);
     if (t < 0.25) {
-        return mix(light, mid, linearStep(0.0, 0.25, t));
+        return gradientMix(light, mid, linearStep(0.0, 0.25, t));
     }
-    return mix(mid, dark, linearStep(0.25, 0.90, t));
+    return gradientMix(mid, dark, linearStep(0.25, 0.90, t));
 }
 
 // Artwork clip: 0 = basic (--clip), 1 = stage, 2 = trainer/item/supporter.
@@ -215,12 +216,12 @@ fn artworkClip(uv: vec2f) -> f32 {
         return select(0.0, 1.0, uv.x >= 0.08 && uv.x <= 0.92 && uv.y >= 0.0985 && uv.y <= 0.4715);
     }
     if (uniforms.clipMode < 1.5) {
-        let base = uv.x >= 0.08 && uv.x <= 0.92 && uv.y >= 0.16 && uv.y <= 0.4715;
-        let topLeft = uv.x >= 0.12 && uv.x < 0.17 && uv.y >= mix(0.16, 0.12, linearStep(0.12, 0.17, uv.x)) && uv.y <= 0.4715;
-        let topMid = uv.x >= 0.17 && uv.x < 0.54 && uv.y >= 0.12 && uv.y <= 0.4715;
-        let topRight = uv.x >= 0.54 && uv.x < 0.57 && uv.y >= mix(0.12, 0.0985, linearStep(0.54, 0.57, uv.x)) && uv.y <= 0.4715;
-        let right = uv.x >= 0.57 && uv.x <= 0.915 && uv.y >= 0.0985 && uv.y <= 0.4715;
-        return select(0.0, 1.0, base || topLeft || topMid || topRight || right);
+        // --clip-stage leaves space for the evolution badge at top left.
+        let top = 0.16 - 0.02 * linearStep(0.12, 0.16, uv.x)
+                       - 0.02 * linearStep(0.16, 0.17, uv.x)
+                       - 0.0215 * linearStep(0.54, 0.57, uv.x);
+        let right = mix(0.915, 0.92, linearStep(0.0985, 0.4715, uv.y));
+        return select(0.0, 1.0, uv.x >= 0.08 && uv.x <= right && uv.y >= top && uv.y <= 0.4715);
     }
     return select(0.0, 1.0, uv.x >= 0.085 && uv.x <= 0.915 && uv.y >= 0.145 && uv.y <= 0.518);
 }
@@ -235,7 +236,7 @@ fn glareRadial(uv: vec2f) -> vec4f {
         return vec4f(1.0, 1.0, 1.0, mix(0.8, 0.65, linearStep(0.10, 0.20, t)));
     }
     let f = linearStep(0.20, 0.90, t);
-    return vec4f(vec3f(1.0 - f), mix(0.65, 0.5, f));
+    return gradientMix(vec4f(1, 1, 1, 0.65), vec4f(0, 0, 0, 0.5), f);
 }
 
 // Glare :after radial: cyan-white 5%, gray(0.25) 55%, black(0.36) 110%.
@@ -245,9 +246,9 @@ fn glareAfterRadial(uv: vec2f) -> vec4f {
     let mid = vec4f(0.39, 0.39, 0.39, 0.25);
     let dark = vec4f(0.0, 0.0, 0.0, 0.36);
     if (t < 0.55) {
-        return mix(light, mid, linearStep(0.05, 0.55, t));
+        return gradientMix(light, mid, linearStep(0.05, 0.55, t));
     }
-    return mix(mid, dark, linearStep(0.55, 1.10, t));
+    return gradientMix(mid, dark, linearStep(0.55, 1.10, t));
 }
 
 @fragment
@@ -272,51 +273,52 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = sampleCard(cardUV);
-    let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
-    let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
-    let clipMask = artworkClip(cardUV);
-    let cardBox = vec2f(0.718, 1.0);
+    var card: vec4f;
+    if (uniforms.opacity == 0.0) {
+        card = sampleCard(cardUV);
+    } else {
+        let mask = select(1.0, sampleCover(maskTexture, cardUV).a, uniforms.hasMask > 0.5);
+        let opacity = uniforms.opacity * cardMask;
+        let bg = glareRadial(cardUV);
+        let after = glareAfterRadial(cardUV);
+        let filtered = applyFilter(after.rgb, 0.6, 3.0, 1.0);
+        let blended = mix(filtered, overlayBlend(bg.rgb, filtered), bg.a);
+        let lum = luminosityRadial(cardUV);
+        let lumColor = applyFilter(lum.rgb, 0.6, 4.0, 1.0);
 
-    // Shine group: rainbow (overlay) over scanlines, beams hard-light,
-    // luminosity radial, then the parent filter over the composite.
-    var group = overlayBlend(scanlines(cardUV), holoRainbow(cardUV, cardBox));
-    group = hardLightBlend(group, beamLayer(cardUV));
-    let lumRadial = luminosityRadial(cardUV);
-    let lumFiltered = applyFilter(lumRadial.rgb, 0.6, 4.0, 1.0);
-    group = mix(group, luminosityBlend(group, lumFiltered), lumRadial.a);
-    group = applyFilter(group, 1.1, 1.1, 1.2);
+        // Reconstruct the browser's flat artwork grid before projecting it.
+        let size = floor(cardSize * uniforms.resolution.y / uniforms.dpr + 0.5) * uniforms.dpr;
+        let pixel = paintedUv(cardUV) * size - 0.5;
+        let origin = floor(pixel) + 0.5;
+        let f = fract(pixel);
+        let footprint = vec2f(textureDimensions(cardTexture)) / size;
+        let lod = max(0.0, log2(max(footprint.x, footprint.y)) - 0.4);
+        card = vec4f(0);
+        for (var i = 0u; i < 4u; i++) {
+            let corner = vec2f(f32(i & 1u), f32(i >> 1u));
+            let weight = mix(1.0 - f, f, corner);
+            let pos = origin + corner;
+            let point = pos / size;
+            let art = textureSampleLevel(cardTexture, linearSampler, point, lod);
+            let clip = artworkClip(point);
+            let glare = alphaOver(bg, vec4f(blended, after.a * clip));
+            let glareRgb = applyFilter(glare.rgb, 0.8, 1.5, 1.0);
+            var rgb = mix(art.rgb, overlayBlend(art.rgb, glareRgb), glare.a * 0.8 * opacity);
 
-    var cardRgb = textureColor.rgb;
-    cardRgb = mix(
-        cardRgb,
-        colorDodgeBlend(cardRgb, group),
-        clipMask * foilMask * uniforms.opacity * cardMask
-    );
-
-    // Glare group: :after overlays onto the base glare radial, parent filter
-    // brightness(0.8) contrast(1.5), overlay onto the card at 0.8 opacity.
-    let glareBg = glareRadial(cardUV);
-    var glareAfter = glareAfterRadial(cardUV);
-    var afterAlpha = glareAfter.a;
-    // Stage/trainer cards clip the glare :after to the artwork.
-    if (uniforms.clipMode > 0.5) {
-        afterAlpha *= clipMask;
+            // Blend at fixed card pixel centers so tilting never switches
+            // a whole screen pixel between the dark and bright scanlines.
+            if (clip * mask > 0.0) {
+                var group = overlayBlend(scanlines(pos.x), holoRainbow(point, cardSize));
+                group = mix(group, hardLightBlend(group, beamLayer(point)), mask);
+                group = mix(group, luminosityBlend(group, lumColor), lum.a * mask);
+                let shine = applyFilter(group, 1.1, 1.1, 1.2);
+                rgb = mix(rgb, colorDodgeBlend(rgb, shine), mask * opacity);
+            }
+            card += weight.x * weight.y * vec4f(rgb, art.a);
+        }
     }
-    let glareAfterFiltered = applyFilter(glareAfter.rgb, 0.6, 3.0, 1.0);
-    let glareRgb = applyFilter(
-        mix(glareBg.rgb, overlayBlend(glareBg.rgb, glareAfterFiltered), afterAlpha),
-        0.8, 1.5, 1.0
-    );
-    let glareAlpha = afterAlpha + glareBg.a * (1.0 - afterAlpha);
-    cardRgb = mix(
-        cardRgb,
-        overlayBlend(cardRgb, glareRgb),
-        glareAlpha * 0.8 * uniforms.opacity * cardMask
-    );
-
-    let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
+    let finalCard = vec4f(card.rgb, card.a * cardMask);
     let finalColor = alphaOver(shadowColor, finalCard);
     if (finalColor.a <= 0.0) { discard; }
     return finalColor;

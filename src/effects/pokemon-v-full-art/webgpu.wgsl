@@ -209,24 +209,7 @@ fn shineLayer(uv: vec2f, bg: vec2f, alpha: f32, after: bool) -> vec3f {
     return hueBlend(diagonal, sun);
 }
 
-fn glareGradient(uv: vec2f) -> vec3f {
-    let size = vec2f(1.2, 1.5);
-    let layerUv = backgroundSampleUv(uv, size, vec2f(0.5, 0.5));
-    let box = getCardSize() * size;
-    let farthest = max(uniforms.pointer, 1.0 - uniforms.pointer);
-    let t = length((layerUv - uniforms.pointer) * box) / length(farthest * box);
-
-    let light = vec3f(0.750, 0.750, 0.750);
-    let mid = vec3f(0.332, 0.356, 0.367);
-    let dark = vec3f(0.140, 0.060, 0.113);
-    if (t < 0.60) {
-        return mix(light, mid, linearStep(0.05, 0.60, t));
-    }
-    return mix(mid, dark, linearStep(0.60, 1.50, t));
-}
-
-// The masked ::after uses exclusion. The white ::before glow sits above
-// it at z-index 1, and the parent clips both layers to the artwork.
+// The parent mask clips the exclusion layer and any white glow.
 fn combinedShine(front: vec3f, after: vec3f, foil: vec4f, pfc: f32, mask: f32, glow: f32) -> vec3f {
     if (uniforms.hasMask < 0.5) {
         let base = exclusionBlend(front, foil.rgb);
@@ -274,8 +257,8 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         let alpha = radialAlpha(cardUV, bg);
         let front = shineLayer(cardUV, bg, alpha, false);
         let after = shineLayer(cardUV, bg, alpha, true);
-        let glare = applyFilter(glareGradient(cardUV), 1.0, 1.2, 1.0);
-        let glow = (1.0 - linearStep(0.0, 0.4, circleRadiusFraction(cardUV, uniforms.pointer))) * 0.75;
+        let glare = cardGlare(cardUV);
+        let glow = glowAlpha(cardUV);
         let opacity = uniforms.opacity * cardMask;
 
         // Reconstruct the browser's flat artwork grid before projecting it.
@@ -312,7 +295,7 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
             }
             let shine = combinedShine(front, after, foil, pfc, mask, glow);
             let art = textureSampleLevel(cardTexture, linearSampler, pos, lod);
-            let lit = mix(art.rgb, hardLightBlend(art.rgb, glare), 0.75 * opacity);
+            let lit = mix(art.rgb, hardLightBlend(art.rgb, glare.rgb), glare.a * opacity);
             let rgb = mix(lit, colorDodgeBlend(lit, shine), mask * opacity);
             card += weight.x * weight.y * vec4f(rgb, art.a);
         }

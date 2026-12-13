@@ -138,7 +138,7 @@ export async function createWebGpuCardRenderer({
   device.queue.writeBuffer(indexBuffer, 0, indices);
 
   // Uniform layout (80 bytes / 20 floats):
-  // resolution(2) + pointer(2) + rotation(2) + time(1) + dpr(1) + perspective(1) + opacity(1) + foilBrightness(1) + reserved(2) + cosmosOffset(2) + clipMode(1) + shinyKind(1) + hasMask(1) + padding(2)
+  // resolution(2) + pointer(2) + rotation(2) + time(1) + dpr(1) + perspective(1) + opacity(1) + foilBrightness(1) + reserved(2) + cosmosOffset(2) + clipMode(1) + shinyKind(1) + hasMask(1) + viewportWidth(1) + padding(1)
   const uniformBuffer = device.createBuffer({
     size: 80,
     usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
@@ -450,7 +450,7 @@ export async function createWebGpuCardRenderer({
       artworkClipMode,
       shinyKind,
       activeHasMask,
-      0,
+      window.innerWidth,
       0,
     ]);
     device.queue.writeBuffer(uniformBuffer, 0, uniformData);

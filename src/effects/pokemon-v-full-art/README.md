@@ -51,6 +51,10 @@ The original CSS also falls back to `illusion.png` when the card is not masked.
 
 ## WebGPU compositing
 
+The registry pairs the shared foil shader in `webgpu.wgsl` with `glare.wgsl`
+for Alternate Art and Full Art. Trainer Gallery V uses the same foil shader
+with its own glare functions in `../trainer-gallery-v/webgpu.wgsl`.
+
 The two sunpillar gradients repeat every 30% starting at 5%. The secondary
 layer starts with purple and moves its diagonal stripes in the opposite
 direction. Wrapping the negative background position keeps the stripes

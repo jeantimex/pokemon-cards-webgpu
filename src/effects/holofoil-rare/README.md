@@ -2,7 +2,7 @@
 
 This folder contains the CSS reference implementation for the left-hand card when the selected type is `Holofoil Rare`.
 
-The goal is to preserve the original `pokemon-cards-css` behavior so the later WebGPU implementation can be built against a clear visual and technical target.
+The WebGPU shader follows the computed CSS for Basic, Stage and Trainer cards.
 
 ## Files
 
@@ -173,13 +173,9 @@ This matters for the current category:
 - Gengar, Tyranitar: `Stage 2`
 - Boss's Orders: `Supporter`
 
-For WebGPU, these clip regions can be represented as:
-
-- UV rectangles/polygons matching `--clip`, `--clip-stage`, and `--clip-trainer`
-- signed distance masks
-- alpha masks
-
-The subtype-based switch should match the CSS selector logic.
+The shader clips both the shine and the secondary glare to the artwork.
+The Stage polygon follows the evolution badge and the sloping right edge.
+The base glare covers the entire card face.
 
 ## Shine Layers
 
@@ -310,7 +306,11 @@ The original CSS tightens scanlines on smaller screens:
 }
 ```
 
-For WebGPU, the scanline spacing should be expressed in CSS pixels or derived from the canvas DPR so it stays visually comparable.
+The renderer passes the viewport width in CSS pixels to the shader. The
+scanline period is four CSS pixels above 900px and two at or below 900px.
+Viewport width determines the breakpoint even when the panes stack.
+The shader samples the scanlines and artwork at four neighboring card pixel
+centers, then interpolates the blended colors for the tilted view.
 
 ## Glare Layers
 
@@ -389,35 +389,35 @@ For Holofoil Rare, the most important variables are:
 
 The moving holo effect is mostly driven by `--background-x/y`, while glare follows `--pointer-x/y`.
 
-## Blend/Filter Porting Checklist
+## WebGPU compositing
 
-When porting this effect to WebGPU, implement or approximate:
+The shader interpolates translucent radial stops with premultiplied alpha.
+It composites the secondary glare over the base glare before applying the
+parent filter and overlaying the result on the artwork. The scanlines,
+moving beams and luminosity radial form the masked color-dodge shine.
+Both beam backgrounds wrap at tile boundaries.
 
-```text
-color-dodge
-overlay
-screen
-hard-light
-luminosity
-brightness()
-contrast()
-saturate()
-radial-gradient()
-repeating-linear-gradient()
-clip-path regions
-mask-image alpha sampling
-```
+## Focused comparison
 
-Expected high-level layer order:
+Mean absolute RGB error against Chrome 158 on NVIDIA hardware, in 8-bit
+channel levels. Each score averages nine active poses and excludes shadows.
+The desktop viewport measured 1000 ? 600 and the stacked viewport measured
+500 ? 1200. Both used a device pixel ratio of 1.
 
-1. Card face image.
-2. `.card__shine` rainbow + scanline layer.
-3. `.card__shine::before` vertical beam/bar layer.
-4. `.card__shine::after` luminosity radial layer.
-5. `.card__glare`.
-6. `.card__glare::after`.
+| Card | Desktop before | Desktop after | Stacked before | Stacked after |
+| --- | ---: | ---: | ---: | ---: |
+| Articuno | 9.72 | 0.77 | 9.96 | 0.84 |
+| Boss's Orders | 4.89 | 0.86 | 5.47 | 0.97 |
+| Gengar | 6.04 | 0.79 | 6.52 | 0.88 |
+| Moltres | 10.44 | 0.93 | 10.89 | 1.05 |
+| Tyranitar | 6.03 | 0.88 | 6.32 | 0.95 |
+| Zapdos | 7.79 | 0.83 | 8.12 | 0.93 |
 
-Each shine/glare overlay must use the correct clip region for Basic, Stage, or Trainer cards.
+All 108 active comparisons improved. Mean idle error fell from 2.37 to
+0.42 in both layouts. In each layout, an 11-frame slow drag per card
+showed five WebGPU brightness spikes before the change and zero afterward.
+The check counted pixels in a central crop exceeding both neighboring
+frames by more than 15 mean RGB levels. It covers one drag path.
 
 ## Assets
 

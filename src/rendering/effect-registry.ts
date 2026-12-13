@@ -7,12 +7,13 @@ import radiantHoloShaderCode from '../effects/radiant-holofoil/webgpu.wgsl?raw';
 import rainbowRareShaderCode from '../effects/rainbow-rare/webgpu.wgsl?raw';
 import secretRareShaderCode from '../effects/secret-rare/webgpu.wgsl?raw';
 import trainerGalleryHoloShaderCode from '../effects/trainer-gallery-holo/webgpu.wgsl?raw';
-import trainerGalleryVShaderCode from '../effects/trainer-gallery-v/webgpu.wgsl?raw';
+import trainerGalleryVGlare from '../effects/trainer-gallery-v/webgpu.wgsl?raw';
 import trainerGalleryVMaxShaderCode from '../effects/trainer-gallery-v-max/webgpu.wgsl?raw';
 import trainerHoloShaderCode from '../effects/trainer-holo/webgpu.wgsl?raw';
 import vMaxAltShaderCode from '../effects/v-max-alt/webgpu.wgsl?raw';
 import vStarShaderCode from '../effects/v-star/webgpu.wgsl?raw';
 import pokemonVShaderCode from '../effects/pokemon-v/webgpu.wgsl?raw';
+import fullArtGlare from '../effects/pokemon-v-full-art/glare.wgsl?raw';
 import pokemonVFullArtShaderCode from '../effects/pokemon-v-full-art/webgpu.wgsl?raw';
 import vMaxShaderCode from '../effects/v-max/webgpu.wgsl?raw';
 import shinyVaultShaderCode from '../effects/shiny-vault/webgpu.wgsl?raw';
@@ -71,7 +72,7 @@ const TRAINER_GALLERY_HOLO_EFFECT: CardEffect = {
 
 const TRAINER_GALLERY_V_EFFECT: CardEffect = {
   id: 'trainer-gallery-v',
-  shaderCode: trainerGalleryVShaderCode,
+  shaderCode: pokemonVFullArtShaderCode + trainerGalleryVGlare,
   auxiliaryTextureUrl: 'img/illusion.png',
 };
 
@@ -96,7 +97,7 @@ const POKEMON_V_EFFECT: CardEffect = {
 // rare ultra); the visual difference comes from each card's foil texture.
 const POKEMON_V_FULL_ART_EFFECT: CardEffect = {
   id: 'pokemon-v-full-art',
-  shaderCode: pokemonVFullArtShaderCode,
+  shaderCode: pokemonVFullArtShaderCode + fullArtGlare,
   auxiliaryTextureUrl: 'img/illusion.png',
 };
 
