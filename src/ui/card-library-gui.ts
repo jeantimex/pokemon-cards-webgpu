@@ -1,3 +1,4 @@
+import { createCardSearch } from './card-search';
 import { GUI } from 'lil-gui';
 import type { Card } from '../types';
 import type { CardLibrary } from '../effects/library';
@@ -45,7 +46,9 @@ export function setupCardLibraryGui({
   };
 
   const setSelection = async (card: Card, categoryName: string) => {
+    search.clear();
     guiState.category = categoryName;
+    typeController.updateDisplay();
     guiState.activeId = card.id;
     descEl.textContent = cardLibrary.descriptions[categoryName];
     cardDropdown.options(getCardMap(categoryName));
@@ -65,7 +68,9 @@ export function setupCardLibraryGui({
       }
     });
 
-  typeController.domElement.parentElement?.appendChild(descEl);
+  const search = createCardSearch(cardLibrary, setSelection);
+  typeController.domElement.before(search.element);
+  typeController.domElement.after(descEl);
   descEl.textContent = cardLibrary.descriptions[guiState.category];
 
   const cardDropdown = gui

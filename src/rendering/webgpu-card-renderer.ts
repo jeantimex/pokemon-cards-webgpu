@@ -384,7 +384,7 @@ export async function createWebGpuCardRenderer({
     return tex;
   }
 
-  async function createTextureFromUrl(url: string) {
+  async function createTextureFromUrl(url: string, gallery = false) {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Unable to load texture: ${url}`);
     const blob = await response.blob();
@@ -403,7 +403,7 @@ export async function createWebGpuCardRenderer({
       source.height,
     ]);
     source.close();
-    generateMipmaps(tex);
+    generateMipmaps(tex, gallery);
     return tex;
   }
 
@@ -421,7 +421,7 @@ export async function createWebGpuCardRenderer({
     const foilUrl = getLocalFoilImageUrl(card, 'foils', categoryName, variant);
     const maskUrl = getLocalFoilImageUrl(card, 'masks', categoryName, variant);
     const [nextCardTexture, nextFoilTexture, nextMaskTexture, nextAuxiliary] = await Promise.all([
-      createTextureFromUrl(url),
+      createTextureFromUrl(url, categoryName === 'Trainer Gallery Holofoil' && !maskUrl),
       foilUrl ? createTextureFromUrl(foilUrl) : Promise.resolve(createSolidTexture([0, 0, 0, 255])),
       maskUrl ? createTextureFromUrl(maskUrl) : Promise.resolve(createSolidTexture([0, 0, 0, 0])),
       getAuxiliaryTextures(effect),

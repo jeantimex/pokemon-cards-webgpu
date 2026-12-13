@@ -191,9 +191,18 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     );
 
     let cardMask = clamp(0.5 - dist * uniforms.dpr, 0.0, 1.0);
+    let size = floor(cardSize * uniforms.resolution.y / uniforms.dpr + 0.5) * uniforms.dpr;
+    let footprint = vec2f(textureDimensions(cardTexture)) / size;
+    // Unmasked illustrations use the browser-style mip chain for both idle and tilt.
+    let bias = select(0.47, 0.4, uniforms.hasMask > 0.5);
+    let lod = max(0.0, log2(max(footprint.x, footprint.y)) - bias);
     var card: vec4f;
     if (uniforms.opacity == 0.0) {
-        card = sampleCard(cardUV);
+        if (uniforms.hasMask > 0.5) {
+            card = sampleCard(cardUV);
+        } else {
+            card = textureSampleLevel(cardTexture, linearSampler, paintedUv(cardUV), lod);
+        }
     } else {
         let opacity = uniforms.opacity * cardMask;
         let pfc = pointerFromCenter();
@@ -205,12 +214,9 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         let blended = mix(filtered, hardLightBlend(rainbow, filtered), 0.75);
 
         // Reconstruct the browser's flat artwork grid before projecting it.
-        let size = floor(cardSize * uniforms.resolution.y / uniforms.dpr + 0.5) * uniforms.dpr;
         let pixel = paintedUv(cardUV) * size - 0.5;
         let origin = floor(pixel) + 0.5;
         let f = fract(pixel);
-        let footprint = vec2f(textureDimensions(cardTexture)) / size;
-        let lod = max(0.0, log2(max(footprint.x, footprint.y)) - 0.4);
         let maskDims = vec2f(textureDimensions(maskTexture));
         let ratio = size / maskDims;
         let scale = max(ratio.x, ratio.y);

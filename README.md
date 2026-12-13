@@ -2,13 +2,15 @@
 
 A **WebGPU / WGSL** port of the holographic card effects from [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css) by [@simeydotme](https://github.com/simeydotme).
 
-The library includes **169 cards across 19 effects**. Development starts with CSS and WebGPU side by side. Production starts with WebGPU alone. Toggle **Card Library > Show CSS** to switch views.
+The library includes **419 cards across 19 effects**. Development starts with CSS and WebGPU side by side. Production starts with WebGPU alone. Toggle **Card Library > Show CSS** to switch views.
 
-Explore the [new cards and import guide](docs/card-expansion.md), including three 151 illustrations under **Trainer Gallery Holofoil**. The [new card measurements](docs/expansion-parity.csv) cover 85 added card and effect combinations at ten poses each.
+Open **Card Library** to search across all categories by name, ID, rarity or effect. Try `Magikarp`, `sv3pt5-173` or `Eevee reverse`. Use the arrow keys to browse matches, Enter to select and Escape to clear the query. Selecting a result updates the effect and the shareable URL.
+
+The [latest expansion](docs/card-expansion.md) adds 250 Scarlet & Violet Illustration Rares to **Trainer Gallery Holofoil**. That category now includes 261 cards. See the [gallery measurements](docs/gallery-parity.csv) for card-face comparisons at ten poses each.
 
 Both renderers default to the 4× card artwork. Turn off **4× AI Upscale** to inspect the original lettering. Small print and fine lines can change during enhancement.
 
-The [4× comparison](docs/upscaled-parity.csv) covers all 173 card and effect combinations. Across 1,557 active views, the mean absolute RGB difference was **0.814** on a 0 to 255 scale. See [the import and measurement notes](docs/card-expansion.md#comparison-results).
+The [original 4× comparison](docs/upscaled-parity.csv) covers the first 173 card and effect combinations. Across 1,557 active views, the mean absolute RGB difference was **0.814** on a 0 to 255 scale. See [the import and measurement notes](docs/card-expansion.md#comparison-results).
 
 ## CSS vs. WebGPU in motion
 

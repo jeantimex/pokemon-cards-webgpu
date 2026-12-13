@@ -3,13 +3,22 @@ import shader from './mipmaps.wgsl?raw';
 // Downsample once per card upload. Each pass reads only the preceding level.
 export function createMipmapGenerator(device: GPUDevice, sampler: GPUSampler) {
   const module = device.createShaderModule({ code: shader });
-  const pipeline = device.createRenderPipeline({
-    layout: 'auto',
-    vertex: { module, entryPoint: 'vertexMain' },
-    fragment: { module, entryPoint: 'fragmentMain', targets: [{ format: 'rgba8unorm' }] },
-  });
-  const layout = pipeline.getBindGroupLayout(0);
-  return (texture: GPUTexture) => {
+  const createPipeline = (gallery: boolean) =>
+    device.createRenderPipeline({
+      layout: 'auto',
+      vertex: { module, entryPoint: 'vertexMain' },
+      fragment: {
+        module,
+        entryPoint: 'fragmentMain',
+        constants: { gallery: Number(gallery) },
+        targets: [{ format: 'rgba8unorm' }],
+      },
+    });
+  const standardPipeline = createPipeline(false);
+  const galleryPipeline = createPipeline(true);
+  return (texture: GPUTexture, gallery = false) => {
+    const pipeline = gallery ? galleryPipeline : standardPipeline;
+    const layout = pipeline.getBindGroupLayout(0);
     const encoder = device.createCommandEncoder();
     let source = texture.createView({ mipLevelCount: 1 });
     for (let level = 1; level < texture.mipLevelCount; level++) {

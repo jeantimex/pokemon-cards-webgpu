@@ -94,7 +94,7 @@ export function foilImagePath(
   categoryName: string,
   variant: EffectVariant,
 ) {
-  // The 151 illustrations share the gallery finish without a per-card SWSH mask.
+  // Illustration Rares share the gallery finish without a per-card SWSH mask.
   if (card.rarity.toLowerCase() === 'illustration rare') return '';
   const rarity = getDisplayRarity(card, categoryName, variant);
   const assetRarity = rarity === 'trainer gallery rare holo' ? 'rare holo' : rarity;

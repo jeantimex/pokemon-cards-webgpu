@@ -1,5 +1,48 @@
 # Expanding the card library
 
+## Scarlet & Violet Illustration Rares
+
+The second expansion adds 250 distinct cards from 13 English sets, bringing the library to 419 cards and 423 menu entries across the existing 19 effects. All 261 cards in Trainer Gallery Holofoil are searchable by name, ID, rarity or effect. The 253 Illustration Rares keep their printed rarity and share the gallery effect without a dedicated foil mask. The remaining eight gallery cards retain their masks.
+
+Each new [English card record](https://github.com/PokemonTCG/pokemon-tcg-data/tree/master/cards/en) was matched to [TCGdex artwork](https://tcgdex.dev/assets) by set, number and name. The 600 by 825 originals and 2400 by 3300 WebP enhancements are both available locally. The 250 enhanced images add 476 MB in total. Only the selected card is loaded.
+
+| Expansion           | New cards |
+| ------------------- | --------: |
+| Scarlet & Violet    |        24 |
+| Paldea Evolved      |        36 |
+| Obsidian Flames     |        12 |
+| 151                 |        13 |
+| Paradox Rift        |        34 |
+| Paldean Fates       |         3 |
+| Temporal Forces     |        22 |
+| Twilight Masquerade |        21 |
+| Shrouded Fable      |        15 |
+| Stellar Crown       |        13 |
+| Surging Sparks      |        23 |
+| Journey Together    |        11 |
+| Destined Rivals     |        23 |
+
+### Gallery comparisons
+
+The [per-view results](gallery-parity.csv) compare the 4× artwork in Chrome at 1000 by 600 pixels and DPR 1. Each view measures mean absolute RGB difference in 8-bit levels inside the card face, excluding edges and shadows. The nine active poses cover the center, four sides and four corners. The WebGPU path for unmasked illustrations uses a weighted three-texel filter when a mip level has an odd dimension, preserving the alignment of small lettering.
+
+| Scope             | Idle mean | Active mean | Active views over 1 |                   Highest active error |
+| ----------------- | --------: | ----------: | ------------------: | -------------------------------------: |
+| 250 additions     |     0.071 |       0.543 |          2 of 2,250 |           1.022 (sv2-203, bottom left) |
+| 261 gallery cards |     0.088 |       0.553 |         16 of 2,349 | 1.218 (swsh12pt5gg-GG10, bottom right) |
+
+To rerun with Vite on port 5187, use a fresh output directory in PowerShell. The CSV uses card IDs and poses to identify views across runs.
+
+```powershell
+$env:PARITY_CATEGORY = 'Trainer Gallery Holofoil'
+$env:PARITY_4X = '1'
+$env:PARITY_OUT = 'node_modules/gallery-check'
+python scripts/parity_capture.py
+python scripts/parity_measure.py
+```
+
+## First expansion
+
 The [Sword & Shield import list](card-candidates.csv) adds 78 cards to the menu. Three were already on disk. Four support both regular and reverse printings. The three additional 151 cards bring the total to 169 distinct IDs and 173 menu entries.
 
 ## 151 cards in Trainer Gallery Holofoil
@@ -21,7 +64,7 @@ npm run check:cards
 
 ## Comparison results
 
-The [4× measurements](upscaled-parity.csv) cover all 169 cards and 173 menu entries in 19 categories. The 1,557 active views averaged **0.814**. Of those, 176 exceeded 1 and the highest was 1.306 for `swsh4-138` at center. The 173 idle views averaged **0.596** with a maximum of 1.073. To reproduce the comparison with Vite on port 5187, set `PARITY_4X=1` and set `PARITY_OUT` to a fresh directory before running `scripts/parity_capture.py` and `scripts/parity_measure.py`. The same capture tools use original artwork when `PARITY_4X` is unset.
+The [first 4× measurements](upscaled-parity.csv) cover the initial 169 cards and 173 menu entries in 19 categories. The 1,557 active views averaged **0.814**. Of those, 176 exceeded 1 and the highest was 1.306 for `swsh4-138` at center. The 173 idle views averaged **0.596** with a maximum of 1.073. To reproduce the comparison with Vite on port 5187, set `PARITY_4X=1` and set `PARITY_OUT` to a fresh directory before running `scripts/parity_capture.py` and `scripts/parity_measure.py`. The same capture tools use original artwork when `PARITY_4X` is unset.
 
 [Original-resolution measurements](expansion-parity.csv) cover 85 new menu entries in Chrome 158 on NVIDIA Blackwell, at 1000 by 600 pixels and DPR 1. The [card-face mask](../scripts/parity_measure.py) excludes edges and shadows. The mean absolute RGB error over 765 active views was **0.569** on a 0 to 255 scale. Twelve views exceeded 1. The highest was 1.159 for Giratina VSTAR GG69 at bottom left. The three 151 cards averaged **0.747** across 27 active views with a maximum of 0.905. These scores measure renderer agreement. Physical foil accuracy remains unverified.
 

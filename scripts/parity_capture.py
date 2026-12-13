@@ -56,6 +56,12 @@ with sync_playwright() as pw:
     }""")
     items = page.evaluate("""()=>Object.entries(audit.cardLibrary.categories).flatMap(
         ([category,cards])=>cards.map(({name,id},index)=>({category,name,id,index})))""")
+    if category := os.getenv('PARITY_CATEGORY'):
+        if not os.getenv('PARITY_OUT'):
+            raise ValueError('Set PARITY_OUT for a single category run')
+        items = [item for item in items if item['category']==category]
+        if not items:
+            raise ValueError(f'Unknown category {category}')
     if os.getenv('PARITY_4X')=='1' and not os.getenv('PARITY_OUT'):
         raise ValueError('Set PARITY_OUT for an upscaled run')
     meta = dict(browser=browser.version, hardware=page.evaluate('hardware'),items=items,poses=poses,

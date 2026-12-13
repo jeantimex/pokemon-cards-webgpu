@@ -3830,5 +3830,5259 @@
     "categories": [
       "Trainer Gallery Holofoil"
     ]
+  },
+  {
+    "id": "sv1-199",
+    "set": "sv1",
+    "name": "Tarountula",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "199",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/199/high.webp",
+      "upscaled": "cards-4x/sv1-199.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-200",
+    "set": "sv1",
+    "name": "Dolliv",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "200",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/200/high.webp",
+      "upscaled": "cards-4x/sv1-200.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-201",
+    "set": "sv1",
+    "name": "Toedscool",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "201",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/201/high.webp",
+      "upscaled": "cards-4x/sv1-201.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-202",
+    "set": "sv1",
+    "name": "Scovillain",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "202",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/202/high.webp",
+      "upscaled": "cards-4x/sv1-202.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-203",
+    "set": "sv1",
+    "name": "Armarouge",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "203",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/203/high.webp",
+      "upscaled": "cards-4x/sv1-203.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-204",
+    "set": "sv1",
+    "name": "Slowpoke",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "204",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/204/high.webp",
+      "upscaled": "cards-4x/sv1-204.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-205",
+    "set": "sv1",
+    "name": "Clauncher",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "205",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/205/high.webp",
+      "upscaled": "cards-4x/sv1-205.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-206",
+    "set": "sv1",
+    "name": "Wiglett",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "206",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/206/high.webp",
+      "upscaled": "cards-4x/sv1-206.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-207",
+    "set": "sv1",
+    "name": "Dondozo",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "207",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/207/high.webp",
+      "upscaled": "cards-4x/sv1-207.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-208",
+    "set": "sv1",
+    "name": "Pachirisu",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "208",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/208/high.webp",
+      "upscaled": "cards-4x/sv1-208.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-209",
+    "set": "sv1",
+    "name": "Pawmot",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "209",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/209/high.webp",
+      "upscaled": "cards-4x/sv1-209.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-210",
+    "set": "sv1",
+    "name": "Drowzee",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "210",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/210/high.webp",
+      "upscaled": "cards-4x/sv1-210.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-211",
+    "set": "sv1",
+    "name": "Ralts",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "211",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/211/high.webp",
+      "upscaled": "cards-4x/sv1-211.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-212",
+    "set": "sv1",
+    "name": "Kirlia",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "212",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/212/high.webp",
+      "upscaled": "cards-4x/sv1-212.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-213",
+    "set": "sv1",
+    "name": "Fidough",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "213",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/213/high.webp",
+      "upscaled": "cards-4x/sv1-213.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-214",
+    "set": "sv1",
+    "name": "Greavard",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "214",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/214/high.webp",
+      "upscaled": "cards-4x/sv1-214.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-215",
+    "set": "sv1",
+    "name": "Riolu",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "215",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/215/high.webp",
+      "upscaled": "cards-4x/sv1-215.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-216",
+    "set": "sv1",
+    "name": "Sandile",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "216",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/216/high.webp",
+      "upscaled": "cards-4x/sv1-216.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-217",
+    "set": "sv1",
+    "name": "Klawf",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "217",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/217/high.webp",
+      "upscaled": "cards-4x/sv1-217.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-218",
+    "set": "sv1",
+    "name": "Mabosstiff",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "218",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/218/high.webp",
+      "upscaled": "cards-4x/sv1-218.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-219",
+    "set": "sv1",
+    "name": "Bombirdier",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "219",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/219/high.webp",
+      "upscaled": "cards-4x/sv1-219.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-220",
+    "set": "sv1",
+    "name": "Kingambit",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "220",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/220/high.webp",
+      "upscaled": "cards-4x/sv1-220.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-221",
+    "set": "sv1",
+    "name": "Starly",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "221",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/221/high.webp",
+      "upscaled": "cards-4x/sv1-221.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv1-222",
+    "set": "sv1",
+    "name": "Skwovet",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "222",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv01/222/high.webp",
+      "upscaled": "cards-4x/sv1-222.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-194",
+    "set": "sv2",
+    "name": "Heracross",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "194",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/194/high.webp",
+      "upscaled": "cards-4x/sv2-194.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-195",
+    "set": "sv2",
+    "name": "Tropius",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "195",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/195/high.webp",
+      "upscaled": "cards-4x/sv2-195.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-196",
+    "set": "sv2",
+    "name": "Sprigatito",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "196",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/196/high.webp",
+      "upscaled": "cards-4x/sv2-196.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-197",
+    "set": "sv2",
+    "name": "Floragato",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "197",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/197/high.webp",
+      "upscaled": "cards-4x/sv2-197.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-198",
+    "set": "sv2",
+    "name": "Bramblin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "198",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/198/high.webp",
+      "upscaled": "cards-4x/sv2-198.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-199",
+    "set": "sv2",
+    "name": "Fletchinder",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "199",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/199/high.webp",
+      "upscaled": "cards-4x/sv2-199.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-200",
+    "set": "sv2",
+    "name": "Pyroar",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "200",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/200/high.webp",
+      "upscaled": "cards-4x/sv2-200.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-201",
+    "set": "sv2",
+    "name": "Fuecoco",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "201",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/201/high.webp",
+      "upscaled": "cards-4x/sv2-201.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-202",
+    "set": "sv2",
+    "name": "Crocalor",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "202",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/202/high.webp",
+      "upscaled": "cards-4x/sv2-202.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-203",
+    "set": "sv2",
+    "name": "Magikarp",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "203",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/203/high.webp",
+      "upscaled": "cards-4x/sv2-203.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-204",
+    "set": "sv2",
+    "name": "Marill",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "204",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/204/high.webp",
+      "upscaled": "cards-4x/sv2-204.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-205",
+    "set": "sv2",
+    "name": "Eiscue",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "205",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/205/high.webp",
+      "upscaled": "cards-4x/sv2-205.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-206",
+    "set": "sv2",
+    "name": "Quaxly",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "206",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/206/high.webp",
+      "upscaled": "cards-4x/sv2-206.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-207",
+    "set": "sv2",
+    "name": "Quaxwell",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "207",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/207/high.webp",
+      "upscaled": "cards-4x/sv2-207.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-208",
+    "set": "sv2",
+    "name": "Frigibax",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "208",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/208/high.webp",
+      "upscaled": "cards-4x/sv2-208.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-209",
+    "set": "sv2",
+    "name": "Arctibax",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "209",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/209/high.webp",
+      "upscaled": "cards-4x/sv2-209.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-210",
+    "set": "sv2",
+    "name": "Baxcalibur",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "210",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/210/high.webp",
+      "upscaled": "cards-4x/sv2-210.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-211",
+    "set": "sv2",
+    "name": "Raichu",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "211",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/211/high.webp",
+      "upscaled": "cards-4x/sv2-211.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-212",
+    "set": "sv2",
+    "name": "Mismagius",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "212",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/212/high.webp",
+      "upscaled": "cards-4x/sv2-212.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-213",
+    "set": "sv2",
+    "name": "Gothorita",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "213",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/213/high.webp",
+      "upscaled": "cards-4x/sv2-213.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-214",
+    "set": "sv2",
+    "name": "Sandygast",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "214",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/214/high.webp",
+      "upscaled": "cards-4x/sv2-214.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-215",
+    "set": "sv2",
+    "name": "Rabsca",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "215",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/215/high.webp",
+      "upscaled": "cards-4x/sv2-215.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-216",
+    "set": "sv2",
+    "name": "Tinkatink",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "216",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/216/high.webp",
+      "upscaled": "cards-4x/sv2-216.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-217",
+    "set": "sv2",
+    "name": "Tinkatuff",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "217",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/217/high.webp",
+      "upscaled": "cards-4x/sv2-217.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-218",
+    "set": "sv2",
+    "name": "Paldean Tauros",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "218",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/218/high.webp",
+      "upscaled": "cards-4x/sv2-218.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-219",
+    "set": "sv2",
+    "name": "Sudowoodo",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "219",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/219/high.webp",
+      "upscaled": "cards-4x/sv2-219.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-220",
+    "set": "sv2",
+    "name": "Nacli",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "220",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/220/high.webp",
+      "upscaled": "cards-4x/sv2-220.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-221",
+    "set": "sv2",
+    "name": "Paldean Wooper",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "221",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/221/high.webp",
+      "upscaled": "cards-4x/sv2-221.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-222",
+    "set": "sv2",
+    "name": "Tyranitar",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "222",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/222/high.webp",
+      "upscaled": "cards-4x/sv2-222.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-223",
+    "set": "sv2",
+    "name": "Grafaiai",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "223",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/223/high.webp",
+      "upscaled": "cards-4x/sv2-223.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-224",
+    "set": "sv2",
+    "name": "Orthworm",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "224",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/224/high.webp",
+      "upscaled": "cards-4x/sv2-224.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-225",
+    "set": "sv2",
+    "name": "Rookidee",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "225",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/225/high.webp",
+      "upscaled": "cards-4x/sv2-225.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-226",
+    "set": "sv2",
+    "name": "Maushold",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "226",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/226/high.webp",
+      "upscaled": "cards-4x/sv2-226.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-227",
+    "set": "sv2",
+    "name": "Flamigo",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "227",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/227/high.webp",
+      "upscaled": "cards-4x/sv2-227.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-228",
+    "set": "sv2",
+    "name": "Farigiraf",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "228",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/228/high.webp",
+      "upscaled": "cards-4x/sv2-228.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv2-229",
+    "set": "sv2",
+    "name": "Dudunsparce",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "229",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv02/229/high.webp",
+      "upscaled": "cards-4x/sv2-229.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-198",
+    "set": "sv3",
+    "name": "Gloom",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "198",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/198/high.webp",
+      "upscaled": "cards-4x/sv3-198.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-199",
+    "set": "sv3",
+    "name": "Ninetales",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "199",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/199/high.webp",
+      "upscaled": "cards-4x/sv3-199.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-200",
+    "set": "sv3",
+    "name": "Palafin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "200",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/200/high.webp",
+      "upscaled": "cards-4x/sv3-200.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-201",
+    "set": "sv3",
+    "name": "Bellibolt",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "201",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/201/high.webp",
+      "upscaled": "cards-4x/sv3-201.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-202",
+    "set": "sv3",
+    "name": "Cleffa",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "202",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/202/high.webp",
+      "upscaled": "cards-4x/sv3-202.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-203",
+    "set": "sv3",
+    "name": "Larvitar",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "203",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/203/high.webp",
+      "upscaled": "cards-4x/sv3-203.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-204",
+    "set": "sv3",
+    "name": "Houndour",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "204",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/204/high.webp",
+      "upscaled": "cards-4x/sv3-204.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-205",
+    "set": "sv3",
+    "name": "Scizor",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "205",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/205/high.webp",
+      "upscaled": "cards-4x/sv3-205.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-206",
+    "set": "sv3",
+    "name": "Varoom",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "206",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/206/high.webp",
+      "upscaled": "cards-4x/sv3-206.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-207",
+    "set": "sv3",
+    "name": "Pidgey",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "207",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/207/high.webp",
+      "upscaled": "cards-4x/sv3-207.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-208",
+    "set": "sv3",
+    "name": "Pidgeotto",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "208",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/208/high.webp",
+      "upscaled": "cards-4x/sv3-208.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3-209",
+    "set": "sv3",
+    "name": "Lechonk",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "209",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03/209/high.webp",
+      "upscaled": "cards-4x/sv3-209.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-167",
+    "set": "sv3pt5",
+    "name": "Ivysaur",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "167",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/167/high.webp",
+      "upscaled": "cards-4x/sv3pt5-167.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-169",
+    "set": "sv3pt5",
+    "name": "Charmeleon",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "169",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/169/high.webp",
+      "upscaled": "cards-4x/sv3pt5-169.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-171",
+    "set": "sv3pt5",
+    "name": "Wartortle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "171",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/171/high.webp",
+      "upscaled": "cards-4x/sv3pt5-171.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-172",
+    "set": "sv3pt5",
+    "name": "Caterpie",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "172",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/172/high.webp",
+      "upscaled": "cards-4x/sv3pt5-172.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-173",
+    "set": "sv3pt5",
+    "name": "Pikachu",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "173",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/173/high.webp",
+      "upscaled": "cards-4x/sv3pt5-173.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-174",
+    "set": "sv3pt5",
+    "name": "Nidoking",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "174",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/174/high.webp",
+      "upscaled": "cards-4x/sv3pt5-174.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-175",
+    "set": "sv3pt5",
+    "name": "Psyduck",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "175",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/175/high.webp",
+      "upscaled": "cards-4x/sv3pt5-175.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-176",
+    "set": "sv3pt5",
+    "name": "Poliwhirl",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "176",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/176/high.webp",
+      "upscaled": "cards-4x/sv3pt5-176.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-177",
+    "set": "sv3pt5",
+    "name": "Machoke",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "177",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/177/high.webp",
+      "upscaled": "cards-4x/sv3pt5-177.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-178",
+    "set": "sv3pt5",
+    "name": "Tangela",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "178",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/178/high.webp",
+      "upscaled": "cards-4x/sv3pt5-178.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-179",
+    "set": "sv3pt5",
+    "name": "Mr. Mime",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "179",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/179/high.webp",
+      "upscaled": "cards-4x/sv3pt5-179.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-180",
+    "set": "sv3pt5",
+    "name": "Omanyte",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "180",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/180/high.webp",
+      "upscaled": "cards-4x/sv3pt5-180.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv3pt5-181",
+    "set": "sv3pt5",
+    "name": "Dragonair",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "181",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv03.5/181/high.webp",
+      "upscaled": "cards-4x/sv3pt5-181.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-183",
+    "set": "sv4",
+    "name": "Crustle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "183",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/183/high.webp",
+      "upscaled": "cards-4x/sv4-183.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-184",
+    "set": "sv4",
+    "name": "Dottler",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "184",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/184/high.webp",
+      "upscaled": "cards-4x/sv4-184.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-185",
+    "set": "sv4",
+    "name": "Toedscruel",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "185",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/185/high.webp",
+      "upscaled": "cards-4x/sv4-185.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-186",
+    "set": "sv4",
+    "name": "Magby",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "186",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/186/high.webp",
+      "upscaled": "cards-4x/sv4-186.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-187",
+    "set": "sv4",
+    "name": "Iron Moth",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic",
+      "Future"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "187",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/187/high.webp",
+      "upscaled": "cards-4x/sv4-187.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-188",
+    "set": "sv4",
+    "name": "Snorunt",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "188",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/188/high.webp",
+      "upscaled": "cards-4x/sv4-188.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-189",
+    "set": "sv4",
+    "name": "Mantyke",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "189",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/189/high.webp",
+      "upscaled": "cards-4x/sv4-189.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-190",
+    "set": "sv4",
+    "name": "Vanillish",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "190",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/190/high.webp",
+      "upscaled": "cards-4x/sv4-190.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-191",
+    "set": "sv4",
+    "name": "Wimpod",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "191",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/191/high.webp",
+      "upscaled": "cards-4x/sv4-191.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-192",
+    "set": "sv4",
+    "name": "Veluza",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "192",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/192/high.webp",
+      "upscaled": "cards-4x/sv4-192.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-193",
+    "set": "sv4",
+    "name": "Plusle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "193",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/193/high.webp",
+      "upscaled": "cards-4x/sv4-193.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-194",
+    "set": "sv4",
+    "name": "Minun",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "194",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/194/high.webp",
+      "upscaled": "cards-4x/sv4-194.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-195",
+    "set": "sv4",
+    "name": "Blitzle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "195",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/195/high.webp",
+      "upscaled": "cards-4x/sv4-195.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-196",
+    "set": "sv4",
+    "name": "Joltik",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "196",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/196/high.webp",
+      "upscaled": "cards-4x/sv4-196.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-197",
+    "set": "sv4",
+    "name": "Espathra",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "197",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/197/high.webp",
+      "upscaled": "cards-4x/sv4-197.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-198",
+    "set": "sv4",
+    "name": "Gimmighoul",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "198",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/198/high.webp",
+      "upscaled": "cards-4x/sv4-198.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-199",
+    "set": "sv4",
+    "name": "Groudon",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "199",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/199/high.webp",
+      "upscaled": "cards-4x/sv4-199.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-200",
+    "set": "sv4",
+    "name": "Mienshao",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "200",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/200/high.webp",
+      "upscaled": "cards-4x/sv4-200.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-201",
+    "set": "sv4",
+    "name": "Minior",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "201",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/201/high.webp",
+      "upscaled": "cards-4x/sv4-201.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-202",
+    "set": "sv4",
+    "name": "Garganacl",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "202",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/202/high.webp",
+      "upscaled": "cards-4x/sv4-202.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-203",
+    "set": "sv4",
+    "name": "Slither Wing",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic",
+      "Ancient"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "203",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/203/high.webp",
+      "upscaled": "cards-4x/sv4-203.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-204",
+    "set": "sv4",
+    "name": "Garbodor",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "204",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/204/high.webp",
+      "upscaled": "cards-4x/sv4-204.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-205",
+    "set": "sv4",
+    "name": "Yveltal",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "205",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/205/high.webp",
+      "upscaled": "cards-4x/sv4-205.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-206",
+    "set": "sv4",
+    "name": "Morpeko",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "206",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/206/high.webp",
+      "upscaled": "cards-4x/sv4-206.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-207",
+    "set": "sv4",
+    "name": "Brute Bonnet",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic",
+      "Ancient"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "207",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/207/high.webp",
+      "upscaled": "cards-4x/sv4-207.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-208",
+    "set": "sv4",
+    "name": "Steelix",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "208",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/208/high.webp",
+      "upscaled": "cards-4x/sv4-208.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-209",
+    "set": "sv4",
+    "name": "Ferrothorn",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "209",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/209/high.webp",
+      "upscaled": "cards-4x/sv4-209.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-210",
+    "set": "sv4",
+    "name": "Aegislash",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "210",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/210/high.webp",
+      "upscaled": "cards-4x/sv4-210.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-211",
+    "set": "sv4",
+    "name": "Aipom",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "211",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/211/high.webp",
+      "upscaled": "cards-4x/sv4-211.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-212",
+    "set": "sv4",
+    "name": "Loudred",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "212",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/212/high.webp",
+      "upscaled": "cards-4x/sv4-212.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-213",
+    "set": "sv4",
+    "name": "Swablu",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "213",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/213/high.webp",
+      "upscaled": "cards-4x/sv4-213.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-214",
+    "set": "sv4",
+    "name": "Porygon-Z",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "214",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/214/high.webp",
+      "upscaled": "cards-4x/sv4-214.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-215",
+    "set": "sv4",
+    "name": "Cyclizar",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "215",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/215/high.webp",
+      "upscaled": "cards-4x/sv4-215.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4-216",
+    "set": "sv4",
+    "name": "Iron Jugulis",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic",
+      "Future"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "216",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04/216/high.webp",
+      "upscaled": "cards-4x/sv4-216.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4pt5-224",
+    "set": "sv4pt5",
+    "name": "Wugtrio",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "224",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04.5/224/high.webp",
+      "upscaled": "cards-4x/sv4pt5-224.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4pt5-225",
+    "set": "sv4pt5",
+    "name": "Palafin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "225",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04.5/225/high.webp",
+      "upscaled": "cards-4x/sv4pt5-225.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv4pt5-226",
+    "set": "sv4pt5",
+    "name": "Pawmi",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "226",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv04.5/226/high.webp",
+      "upscaled": "cards-4x/sv4pt5-226.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-163",
+    "set": "sv5",
+    "name": "Shiftry",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "163",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/163/high.webp",
+      "upscaled": "cards-4x/sv5-163.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-164",
+    "set": "sv5",
+    "name": "Grotle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "164",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/164/high.webp",
+      "upscaled": "cards-4x/sv5-164.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-165",
+    "set": "sv5",
+    "name": "Deerling",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "165",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/165/high.webp",
+      "upscaled": "cards-4x/sv5-165.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-166",
+    "set": "sv5",
+    "name": "Sawsbuck",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "166",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/166/high.webp",
+      "upscaled": "cards-4x/sv5-166.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-167",
+    "set": "sv5",
+    "name": "Litten",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "167",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/167/high.webp",
+      "upscaled": "cards-4x/sv5-167.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-168",
+    "set": "sv5",
+    "name": "Snom",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "168",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/168/high.webp",
+      "upscaled": "cards-4x/sv5-168.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-169",
+    "set": "sv5",
+    "name": "Charjabug",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "169",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/169/high.webp",
+      "upscaled": "cards-4x/sv5-169.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-170",
+    "set": "sv5",
+    "name": "Bronzor",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "170",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/170/high.webp",
+      "upscaled": "cards-4x/sv5-170.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-171",
+    "set": "sv5",
+    "name": "Reuniclus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "171",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/171/high.webp",
+      "upscaled": "cards-4x/sv5-171.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-172",
+    "set": "sv5",
+    "name": "Cutiefly",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "172",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/172/high.webp",
+      "upscaled": "cards-4x/sv5-172.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-173",
+    "set": "sv5",
+    "name": "Relicanth",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "173",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/173/high.webp",
+      "upscaled": "cards-4x/sv5-173.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-174",
+    "set": "sv5",
+    "name": "Excadrill",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "174",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/174/high.webp",
+      "upscaled": "cards-4x/sv5-174.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-175",
+    "set": "sv5",
+    "name": "Mudsdale",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "175",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/175/high.webp",
+      "upscaled": "cards-4x/sv5-175.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-176",
+    "set": "sv5",
+    "name": "Arbok",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "176",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/176/high.webp",
+      "upscaled": "cards-4x/sv5-176.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-177",
+    "set": "sv5",
+    "name": "Gastly",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "177",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/177/high.webp",
+      "upscaled": "cards-4x/sv5-177.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-178",
+    "set": "sv5",
+    "name": "Metagross",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "178",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/178/high.webp",
+      "upscaled": "cards-4x/sv5-178.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-179",
+    "set": "sv5",
+    "name": "Meltan",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "179",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/179/high.webp",
+      "upscaled": "cards-4x/sv5-179.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-180",
+    "set": "sv5",
+    "name": "Lickitung",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "180",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/180/high.webp",
+      "upscaled": "cards-4x/sv5-180.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-181",
+    "set": "sv5",
+    "name": "Chatot",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "181",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/181/high.webp",
+      "upscaled": "cards-4x/sv5-181.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-182",
+    "set": "sv5",
+    "name": "Minccino",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "182",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/182/high.webp",
+      "upscaled": "cards-4x/sv5-182.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-183",
+    "set": "sv5",
+    "name": "Cinccino",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "183",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/183/high.webp",
+      "upscaled": "cards-4x/sv5-183.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv5-184",
+    "set": "sv5",
+    "name": "Drampa",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "184",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv05/184/high.webp",
+      "upscaled": "cards-4x/sv5-184.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-168",
+    "set": "sv6",
+    "name": "Pinsir",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "168",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/168/high.webp",
+      "upscaled": "cards-4x/sv6-168.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-169",
+    "set": "sv6",
+    "name": "Sunflora",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "169",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/169/high.webp",
+      "upscaled": "cards-4x/sv6-169.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-170",
+    "set": "sv6",
+    "name": "Dipplin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "170",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/170/high.webp",
+      "upscaled": "cards-4x/sv6-170.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-171",
+    "set": "sv6",
+    "name": "Poltchageist",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "171",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/171/high.webp",
+      "upscaled": "cards-4x/sv6-171.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-172",
+    "set": "sv6",
+    "name": "Torkoal",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "172",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/172/high.webp",
+      "upscaled": "cards-4x/sv6-172.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-173",
+    "set": "sv6",
+    "name": "Infernape",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "173",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/173/high.webp",
+      "upscaled": "cards-4x/sv6-173.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-174",
+    "set": "sv6",
+    "name": "Froslass",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "174",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/174/high.webp",
+      "upscaled": "cards-4x/sv6-174.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-175",
+    "set": "sv6",
+    "name": "Phione",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "175",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/175/high.webp",
+      "upscaled": "cards-4x/sv6-175.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-176",
+    "set": "sv6",
+    "name": "Cramorant",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "176",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/176/high.webp",
+      "upscaled": "cards-4x/sv6-176.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-177",
+    "set": "sv6",
+    "name": "Heliolisk",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "177",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/177/high.webp",
+      "upscaled": "cards-4x/sv6-177.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-178",
+    "set": "sv6",
+    "name": "Wattrel",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "178",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/178/high.webp",
+      "upscaled": "cards-4x/sv6-178.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-179",
+    "set": "sv6",
+    "name": "Chimecho",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "179",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/179/high.webp",
+      "upscaled": "cards-4x/sv6-179.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-180",
+    "set": "sv6",
+    "name": "Enamorus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "180",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/180/high.webp",
+      "upscaled": "cards-4x/sv6-180.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-181",
+    "set": "sv6",
+    "name": "Hisuian Growlithe",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "181",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/181/high.webp",
+      "upscaled": "cards-4x/sv6-181.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-182",
+    "set": "sv6",
+    "name": "Probopass",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "182",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/182/high.webp",
+      "upscaled": "cards-4x/sv6-182.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-183",
+    "set": "sv6",
+    "name": "Timburr",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "183",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/183/high.webp",
+      "upscaled": "cards-4x/sv6-183.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-184",
+    "set": "sv6",
+    "name": "Lairon",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "184",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/184/high.webp",
+      "upscaled": "cards-4x/sv6-184.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-185",
+    "set": "sv6",
+    "name": "Applin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "185",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/185/high.webp",
+      "upscaled": "cards-4x/sv6-185.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-186",
+    "set": "sv6",
+    "name": "Tatsugiri",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "186",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/186/high.webp",
+      "upscaled": "cards-4x/sv6-186.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-187",
+    "set": "sv6",
+    "name": "Chansey",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "187",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/187/high.webp",
+      "upscaled": "cards-4x/sv6-187.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6-188",
+    "set": "sv6",
+    "name": "Eevee",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "188",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06/188/high.webp",
+      "upscaled": "cards-4x/sv6-188.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-65",
+    "set": "sv6pt5",
+    "name": "Tapu Bulu",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "65",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/065/high.webp",
+      "upscaled": "cards-4x/sv6pt5-65.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-66",
+    "set": "sv6pt5",
+    "name": "Houndoom",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "66",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/066/high.webp",
+      "upscaled": "cards-4x/sv6pt5-66.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-67",
+    "set": "sv6pt5",
+    "name": "Horsea",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "67",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/067/high.webp",
+      "upscaled": "cards-4x/sv6pt5-67.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-68",
+    "set": "sv6pt5",
+    "name": "Duskull",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "68",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/068/high.webp",
+      "upscaled": "cards-4x/sv6pt5-68.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-69",
+    "set": "sv6pt5",
+    "name": "Dusclops",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "69",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/069/high.webp",
+      "upscaled": "cards-4x/sv6pt5-69.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-70",
+    "set": "sv6pt5",
+    "name": "Dusknoir",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "70",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/070/high.webp",
+      "upscaled": "cards-4x/sv6pt5-70.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-71",
+    "set": "sv6pt5",
+    "name": "Cresselia",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "71",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/071/high.webp",
+      "upscaled": "cards-4x/sv6pt5-71.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-72",
+    "set": "sv6pt5",
+    "name": "Munkidori",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "72",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/072/high.webp",
+      "upscaled": "cards-4x/sv6pt5-72.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-73",
+    "set": "sv6pt5",
+    "name": "Fezandipiti",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "73",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/073/high.webp",
+      "upscaled": "cards-4x/sv6pt5-73.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-74",
+    "set": "sv6pt5",
+    "name": "Okidogi",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "74",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/074/high.webp",
+      "upscaled": "cards-4x/sv6pt5-74.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-75",
+    "set": "sv6pt5",
+    "name": "Zorua",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "75",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/075/high.webp",
+      "upscaled": "cards-4x/sv6pt5-75.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-76",
+    "set": "sv6pt5",
+    "name": "Cufant",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "76",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/076/high.webp",
+      "upscaled": "cards-4x/sv6pt5-76.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-77",
+    "set": "sv6pt5",
+    "name": "Fraxure",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "77",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/077/high.webp",
+      "upscaled": "cards-4x/sv6pt5-77.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-78",
+    "set": "sv6pt5",
+    "name": "Persian",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "78",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/078/high.webp",
+      "upscaled": "cards-4x/sv6pt5-78.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv6pt5-79",
+    "set": "sv6pt5",
+    "name": "Bewear",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "79",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv06.5/079/high.webp",
+      "upscaled": "cards-4x/sv6pt5-79.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-143",
+    "set": "sv7",
+    "name": "Bulbasaur",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "143",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/143/high.webp",
+      "upscaled": "cards-4x/sv7-143.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-144",
+    "set": "sv7",
+    "name": "Ledian",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "144",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/144/high.webp",
+      "upscaled": "cards-4x/sv7-144.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-145",
+    "set": "sv7",
+    "name": "Lileep",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "145",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/145/high.webp",
+      "upscaled": "cards-4x/sv7-145.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-146",
+    "set": "sv7",
+    "name": "Turtonator",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "146",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/146/high.webp",
+      "upscaled": "cards-4x/sv7-146.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-147",
+    "set": "sv7",
+    "name": "Raboot",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "147",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/147/high.webp",
+      "upscaled": "cards-4x/sv7-147.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-148",
+    "set": "sv7",
+    "name": "Squirtle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "148",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/148/high.webp",
+      "upscaled": "cards-4x/sv7-148.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-149",
+    "set": "sv7",
+    "name": "Crabominable",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "149",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/149/high.webp",
+      "upscaled": "cards-4x/sv7-149.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-150",
+    "set": "sv7",
+    "name": "Joltik",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "150",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/150/high.webp",
+      "upscaled": "cards-4x/sv7-150.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-151",
+    "set": "sv7",
+    "name": "Zeraora",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "151",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/151/high.webp",
+      "upscaled": "cards-4x/sv7-151.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-152",
+    "set": "sv7",
+    "name": "Milcery",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "152",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/152/high.webp",
+      "upscaled": "cards-4x/sv7-152.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-153",
+    "set": "sv7",
+    "name": "Meditite",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "153",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/153/high.webp",
+      "upscaled": "cards-4x/sv7-153.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-154",
+    "set": "sv7",
+    "name": "Gulpin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "154",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/154/high.webp",
+      "upscaled": "cards-4x/sv7-154.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv7-155",
+    "set": "sv7",
+    "name": "Archaludon",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "155",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv07/155/high.webp",
+      "upscaled": "cards-4x/sv7-155.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-192",
+    "set": "sv8",
+    "name": "Exeggcute",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "192",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/192/high.webp",
+      "upscaled": "cards-4x/sv8-192.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-193",
+    "set": "sv8",
+    "name": "Vivillon",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "193",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/193/high.webp",
+      "upscaled": "cards-4x/sv8-193.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-194",
+    "set": "sv8",
+    "name": "Shiinotic",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "194",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/194/high.webp",
+      "upscaled": "cards-4x/sv8-194.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-195",
+    "set": "sv8",
+    "name": "Castform Sunny Form",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "195",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/195/high.webp",
+      "upscaled": "cards-4x/sv8-195.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-196",
+    "set": "sv8",
+    "name": "Larvesta",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "196",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/196/high.webp",
+      "upscaled": "cards-4x/sv8-196.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-197",
+    "set": "sv8",
+    "name": "Ceruledge",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "197",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/197/high.webp",
+      "upscaled": "cards-4x/sv8-197.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-198",
+    "set": "sv8",
+    "name": "Feebas",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "198",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/198/high.webp",
+      "upscaled": "cards-4x/sv8-198.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-199",
+    "set": "sv8",
+    "name": "Spheal",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "199",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/199/high.webp",
+      "upscaled": "cards-4x/sv8-199.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-200",
+    "set": "sv8",
+    "name": "Bruxish",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "200",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/200/high.webp",
+      "upscaled": "cards-4x/sv8-200.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-201",
+    "set": "sv8",
+    "name": "Cetitan",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "201",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/201/high.webp",
+      "upscaled": "cards-4x/sv8-201.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-202",
+    "set": "sv8",
+    "name": "Stunfisk",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "202",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/202/high.webp",
+      "upscaled": "cards-4x/sv8-202.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-203",
+    "set": "sv8",
+    "name": "Latios",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "203",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/203/high.webp",
+      "upscaled": "cards-4x/sv8-203.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-204",
+    "set": "sv8",
+    "name": "Mesprit",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "204",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/204/high.webp",
+      "upscaled": "cards-4x/sv8-204.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-205",
+    "set": "sv8",
+    "name": "Phanpy",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "205",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/205/high.webp",
+      "upscaled": "cards-4x/sv8-205.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-206",
+    "set": "sv8",
+    "name": "Vibrava",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "206",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/206/high.webp",
+      "upscaled": "cards-4x/sv8-206.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-207",
+    "set": "sv8",
+    "name": "Clobbopus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "207",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/207/high.webp",
+      "upscaled": "cards-4x/sv8-207.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-208",
+    "set": "sv8",
+    "name": "Alolan Dugtrio",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "208",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/208/high.webp",
+      "upscaled": "cards-4x/sv8-208.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-209",
+    "set": "sv8",
+    "name": "Skarmory",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "209",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/209/high.webp",
+      "upscaled": "cards-4x/sv8-209.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-210",
+    "set": "sv8",
+    "name": "Flapple",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "210",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/210/high.webp",
+      "upscaled": "cards-4x/sv8-210.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-211",
+    "set": "sv8",
+    "name": "Appletun",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "211",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/211/high.webp",
+      "upscaled": "cards-4x/sv8-211.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-212",
+    "set": "sv8",
+    "name": "Slakoth",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "212",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/212/high.webp",
+      "upscaled": "cards-4x/sv8-212.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-213",
+    "set": "sv8",
+    "name": "Kecleon",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "213",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/213/high.webp",
+      "upscaled": "cards-4x/sv8-213.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv8-214",
+    "set": "sv8",
+    "name": "Braviary",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "214",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv08/214/high.webp",
+      "upscaled": "cards-4x/sv8-214.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-160",
+    "set": "sv9",
+    "name": "Maractus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "160",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/160/high.webp",
+      "upscaled": "cards-4x/sv9-160.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-161",
+    "set": "sv9",
+    "name": "Articuno",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "161",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/161/high.webp",
+      "upscaled": "cards-4x/sv9-161.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-162",
+    "set": "sv9",
+    "name": "Wailord",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "162",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/162/high.webp",
+      "upscaled": "cards-4x/sv9-162.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-163",
+    "set": "sv9",
+    "name": "Iono's Kilowattrel",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "163",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/163/high.webp",
+      "upscaled": "cards-4x/sv9-163.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-164",
+    "set": "sv9",
+    "name": "Lillie's Ribombee",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "164",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/164/high.webp",
+      "upscaled": "cards-4x/sv9-164.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-165",
+    "set": "sv9",
+    "name": "Swinub",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "165",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/165/high.webp",
+      "upscaled": "cards-4x/sv9-165.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-166",
+    "set": "sv9",
+    "name": "Lycanroc",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "166",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/166/high.webp",
+      "upscaled": "cards-4x/sv9-166.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-167",
+    "set": "sv9",
+    "name": "N's Reshiram",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "167",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/167/high.webp",
+      "upscaled": "cards-4x/sv9-167.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-168",
+    "set": "sv9",
+    "name": "Furret",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "168",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/168/high.webp",
+      "upscaled": "cards-4x/sv9-168.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-169",
+    "set": "sv9",
+    "name": "Noibat",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "169",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/169/high.webp",
+      "upscaled": "cards-4x/sv9-169.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv9-170",
+    "set": "sv9",
+    "name": "Hop's Wooloo",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "170",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv09/170/high.webp",
+      "upscaled": "cards-4x/sv9-170.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-183",
+    "set": "sv10",
+    "name": "Yanma",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "183",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/183/high.webp",
+      "upscaled": "cards-4x/sv10-183.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-184",
+    "set": "sv10",
+    "name": "Cynthia's Roserade",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "184",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/184/high.webp",
+      "upscaled": "cards-4x/sv10-184.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-185",
+    "set": "sv10",
+    "name": "Shaymin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "185",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/185/high.webp",
+      "upscaled": "cards-4x/sv10-185.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-186",
+    "set": "sv10",
+    "name": "Crustle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "186",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/186/high.webp",
+      "upscaled": "cards-4x/sv10-186.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-187",
+    "set": "sv10",
+    "name": "Team Rocket's Spidops",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "187",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/187/high.webp",
+      "upscaled": "cards-4x/sv10-187.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-188",
+    "set": "sv10",
+    "name": "Hydrapple",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "188",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/188/high.webp",
+      "upscaled": "cards-4x/sv10-188.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-189",
+    "set": "sv10",
+    "name": "Rapidash",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "189",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/189/high.webp",
+      "upscaled": "cards-4x/sv10-189.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-190",
+    "set": "sv10",
+    "name": "Ethan's Typhlosion",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "190",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/190/high.webp",
+      "upscaled": "cards-4x/sv10-190.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-191",
+    "set": "sv10",
+    "name": "Team Rocket's Houndoom",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "191",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/191/high.webp",
+      "upscaled": "cards-4x/sv10-191.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-192",
+    "set": "sv10",
+    "name": "Blaziken",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "192",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/192/high.webp",
+      "upscaled": "cards-4x/sv10-192.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-193",
+    "set": "sv10",
+    "name": "Misty's Psyduck",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "193",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/193/high.webp",
+      "upscaled": "cards-4x/sv10-193.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-194",
+    "set": "sv10",
+    "name": "Misty's Lapras",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "194",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/194/high.webp",
+      "upscaled": "cards-4x/sv10-194.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-195",
+    "set": "sv10",
+    "name": "Clamperl",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "195",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/195/high.webp",
+      "upscaled": "cards-4x/sv10-195.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-196",
+    "set": "sv10",
+    "name": "Electrike",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "196",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/196/high.webp",
+      "upscaled": "cards-4x/sv10-196.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-197",
+    "set": "sv10",
+    "name": "Rotom",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "197",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/197/high.webp",
+      "upscaled": "cards-4x/sv10-197.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-198",
+    "set": "sv10",
+    "name": "Team Rocket's Orbeetle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "198",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/198/high.webp",
+      "upscaled": "cards-4x/sv10-198.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-199",
+    "set": "sv10",
+    "name": "Team Rocket's Weezing",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "199",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/199/high.webp",
+      "upscaled": "cards-4x/sv10-199.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-200",
+    "set": "sv10",
+    "name": "Team Rocket's Murkrow",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "200",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/200/high.webp",
+      "upscaled": "cards-4x/sv10-200.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-201",
+    "set": "sv10",
+    "name": "Zamazenta",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "201",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/201/high.webp",
+      "upscaled": "cards-4x/sv10-201.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-202",
+    "set": "sv10",
+    "name": "Team Rocket's Raticate",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "202",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/202/high.webp",
+      "upscaled": "cards-4x/sv10-202.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-203",
+    "set": "sv10",
+    "name": "Team Rocket's Meowth",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "203",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/203/high.webp",
+      "upscaled": "cards-4x/sv10-203.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-204",
+    "set": "sv10",
+    "name": "Kangaskhan",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "204",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/204/high.webp",
+      "upscaled": "cards-4x/sv10-204.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
+  },
+  {
+    "id": "sv10-205",
+    "set": "sv10",
+    "name": "Arven's Greedent",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "205",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10/205/high.webp",
+      "upscaled": "cards-4x/sv10-205.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ]
   }
 ]
