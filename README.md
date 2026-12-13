@@ -4,7 +4,11 @@ A **WebGPU / WGSL** port of the holographic card effects from [pokemon-cards-css
 
 WebGPU fills the viewport by default. Open **Card Library** and check **Show CSS** to compare both renderers.
 
-**[Watch the CSS and WebGPU comparison](docs/css-vs-webgpu.mp4)** · 25 seconds · 1600 × 900 · 30 fps
+## CSS vs. WebGPU in motion
+
+[![Five cards tilting in sync, with CSS on the left and WebGPU on the right](docs/css-vs-webgpu.webp)](docs/css-vs-webgpu.mp4)
+
+**[Open the full-resolution MP4](docs/css-vs-webgpu.mp4)** · 25 seconds · 1600 × 900 · 30 fps
 
 CSS appears on the left and WebGPU on the right. Both follow the same tilt path for each card. The angle readout shows yaw and pitch in degrees.
 
