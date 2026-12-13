@@ -24,7 +24,7 @@ Imports the effect CSS:
 
 ## Trigger
 
-The current category is `Pokemon V (Full Art)`.
+The same WebGPU shader renders `Pokemon V (Alternate Art)` and `Pokemon V (Full Art)`.
 The main selector uses:
 
 ```text
@@ -49,27 +49,41 @@ The local resolver maps this family to the etched sunpillar files:
 
 The original CSS also falls back to `illusion.png` when the card is not masked.
 
-## CSS Behavior
+## WebGPU compositing
 
-This branch is a layered gradient stack rather than a single texture:
+The two sunpillar gradients repeat every 30% starting at 5%. The secondary
+layer starts with purple and moves its diagonal stripes in the opposite
+direction. Wrapping the negative background position keeps the stripes
+aligned with CSS. Hue blending preserves the stripe luminosity and channel
+range.
 
-- a sunpillar base layer
-- a diagonal metallic layer
-- a radial pointer gradient
-- a secondary after-layer with inverted movement
-- a glare layer that stays tied to the pointer
+The etched foil soft-lights each gradient stack. The filtered `::after`
+layer uses exclusion. The white `::before` glow overlays the result at
+z-index 1. The parent mask clips the entire group. The shader applies
+hard-light glare to the artwork before the final color dodge.
 
-The trainer-gallery V branch keeps the same shine family and only changes the
-selector and glare response.
+The shader samples the artwork and foil at four neighboring pixel centers
+on the flat card. It interpolates the blended results when projecting the
+tilted card. Both texture mip levels are independent of tilt.
 
-## WebGPU Notes
+## Focused comparison
 
-The important porting pieces are:
+Mean absolute RGB error against Chrome 158 in 8-bit channel levels. Each
+active score averages nine pointer positions and excludes the shadow.
 
-1. the 4-layer shine stack
-2. the opposite-direction motion in the after-layer
-3. the trainer-gallery selector branch
-4. the no-mask fallback texture
+| Category | Card | Before | After |
+| --- | --- | ---: | ---: |
+| Alternate Art | Celebi V | 7.70 | 1.61 |
+| Alternate Art | Flareon V | 8.35 | 1.84 |
+| Alternate Art | Giratina V | 10.99 | 1.58 |
+| Alternate Art | Jolteon V | 8.48 | 1.85 |
+| Alternate Art | Origin Forme Dialga V | 8.73 | 1.75 |
+| Alternate Art | Vaporeon V | 8.01 | 1.68 |
+| Full Art | Mew V | 5.86 | 1.61 |
+| Full Art | Scizor V | 6.14 | 1.58 |
+| Full Art | Unown V | 6.22 | 1.52 |
 
-This effect is close to regular V, but it is broader and flatter, so the
-geometry and brightness curve should not be reused blindly.
+All 81 active comparisons improved. A separate 11-frame slow drag per card
+found no pixels in the central crop that exceeded both adjacent frames by
+more than 15 mean RGB levels in either renderer. This check covers one
+drag path. All nine cards use masks, so the illusion fallback is untested.

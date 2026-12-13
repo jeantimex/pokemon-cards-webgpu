@@ -139,7 +139,7 @@ fn colorBurnBlend(base: vec3f, blend: vec3f) -> vec3f {
 
 fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> vec3f {
     var c = color * brightness;
-    c = (c - 0.5) * contrast + 0.5;
+    c = clamp((c - 0.5) * contrast + 0.5, vec3f(0), vec3f(1));
     let gray = dot(c, vec3f(0.2126, 0.7152, 0.0722));
     c = mix(vec3f(gray), c, saturate);
     return clamp(c, vec3f(0.0), vec3f(1.0));
@@ -200,12 +200,6 @@ fn rainbow82(uv: vec2f, pos: vec2f, cardBox: vec2f) -> vec3f {
     return mix(c0, c1, f);
 }
 
-// The galaxy textures tile with a per-card pixel offset (--cosmosbg).
-fn cosmosUv(uv: vec2f) -> vec2f {
-    let offset = vec2f(uniforms.cosmosOffsetX, uniforms.cosmosOffsetY) / vec2f(734.0, 1024.0);
-    return uv - offset;
-}
-
 // Element bottom layer: radial with per-stop alpha (0.5 / 0.3 / 1.0).
 fn shineRadial(uv: vec2f) -> vec4f {
     let t = circleRadiusFraction(uv, uniforms.pointer);
@@ -213,9 +207,9 @@ fn shineRadial(uv: vec2f) -> vec4f {
     let mid = vec4f(0.510, 0.630, 0.630, 0.3);
     let dark = vec4f(0.0, 0.0, 0.0, 1.0);
     if (t < 0.40) {
-        return mix(light, mid, linearStep(0.05, 0.40, t));
+        return gradientMix(light, mid, linearStep(0.05, 0.40, t));
     }
-    return mix(mid, dark, linearStep(0.40, 1.30, t));
+    return gradientMix(mid, dark, linearStep(0.40, 1.30, t));
 }
 
 // Artwork clip: 0 = basic (--clip), 1 = stage (--clip-stage approximated as
@@ -237,31 +231,31 @@ fn artworkClip(uv: vec2f) -> f32 {
 
 // Combined shine content of the element and its pseudo-layers, before the
 // parent filter. Each pseudo has its own filter, then blends into the group.
-fn combinedShine(uv: vec2f, cardBox: vec2f) -> vec3f {
-    let galaxyUv = cosmosUv(uv);
+fn combinedShine(uv: vec2f, galaxyUv: vec2f, lod: f32, mask: f32) -> vec3f {
+    let cardBox = getCardSize();
     let pfl = clamp(uniforms.pointer.x, 0.0, 1.0);
     let pft = clamp(uniforms.pointer.y, 0.0, 1.0);
 
     // Element: cosmos-bottom (color-burn) over rainbow (multiply) over radial.
-    let bottomTex = textureSample(cosmosBottomTexture, repeatSampler, galaxyUv);
+    let bottomTex = textureSampleLevel(cosmosBottomTexture, repeatSampler, galaxyUv, lod);
     var layer = shineRadial(uv);
     let rainbowA = rainbow82(uv, vec2f(0.10 + pfl * 0.80, 0.10 + pft * 0.80), cardBox);
     layer = compositeBackgroundLayer(layer, vec4f(rainbowA, 1.0), 0);
     layer = compositeBackgroundLayer(layer, bottomTex, 1);
 
     // :before — cosmos-middle (lighten) over rainbow, overlay into the group.
-    let middleTex = textureSample(cosmosMiddleTexture, repeatSampler, galaxyUv);
+    let middleTex = textureSampleLevel(cosmosMiddleTexture, repeatSampler, galaxyUv, lod);
     let rainbowB = rainbow82(uv, vec2f(0.15 + pfl * 0.70, 0.15 + pft * 0.70), cardBox);
     var before = compositeBackgroundLayer(vec4f(rainbowB, 1.0), middleTex, 2);
     let beforeFiltered = applyFilter(before.rgb, 1.25, 1.75, 0.8);
-    var group = overlayBlend(layer.rgb, beforeFiltered);
+    var group = mix(layer.rgb, overlayBlend(layer.rgb, beforeFiltered), mask);
 
     // :after — cosmos-top (multiply) over rainbow, multiply into the group.
-    let topTex = textureSample(cosmosTopTexture, repeatSampler, galaxyUv);
+    let topTex = textureSampleLevel(cosmosTopTexture, repeatSampler, galaxyUv, lod);
     let rainbowC = rainbow82(uv, vec2f(0.20 + pfl * 0.60, 0.20 + pft * 0.60), cardBox);
     var after = compositeBackgroundLayer(vec4f(rainbowC, 1.0), topTex, 0);
     let afterFiltered = applyFilter(after.rgb, 1.25, 1.75, 0.8);
-    group = multiplyBlend(group, afterFiltered);
+    group = mix(group, multiplyBlend(group, afterFiltered), mask);
 
     // Parent filter: brightness(1) contrast(1) saturate(0.8).
     return applyFilter(group, 1.0, 1.0, 0.8);
@@ -272,7 +266,7 @@ fn glareRadial(uv: vec2f) -> vec4f {
     let t = circleRadiusFraction(uv, uniforms.pointer);
     let light = vec4f(0.900, 0.960, 1.000, 0.8);
     let dark = vec4f(0.180, 0.170, 0.230, 1.0);
-    return mix(light, dark, linearStep(0.05, 1.50, t));
+    return gradientMix(light, dark, linearStep(0.05, 1.50, t));
 }
 
 // Glare :after: soft-light radial, opacity 1 - pointer-from-top * 0.75.
@@ -305,44 +299,54 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
         0.5 - (localPos.y / (cardSize.y * 2.0))
     );
 
-    let textureColor = sampleCard(cardUV);
     let maskColor = sampleCover(maskTexture, cardUV);
     let cardMask = 1.0 - smoothstep(-0.002, 0.002, dist);
     let foilMask = select(1.0, maskColor.a, uniforms.hasMask > 0.5);
     let clipMask = artworkClip(cardUV);
-    let pfc = pointerFromCenter();
-    let cardBox = vec2f(0.718, 1.0);
 
-    var cardRgb = textureColor.rgb;
+    // Soft-light only blends with the covered part of the translucent radial.
+    let bg = glareRadial(cardUV);
+    let after = applyFilter(glareAfterRadial(cardUV), 0.75, 2.5, 2.0);
+    let afterOpacity = (1.0 - uniforms.pointer.y * 0.75) * clipMask;
+    let blended = mix(after, softLightBlend(bg.rgb, after), bg.a);
+    let glare = alphaOver(bg, vec4f(blended, afterOpacity));
+    let glareRgb = applyFilter(glare.rgb, 0.75, 2.0, 2.0);
+    let glareAlpha = glare.a * min((0.25 + pointerFromCenter()) * uniforms.opacity, 1.0) * cardMask;
 
-    let shine = combinedShine(cardUV, cardBox);
-    cardRgb = mix(
-        cardRgb,
-        colorDodgeBlend(cardRgb, shine),
-        clipMask * foilMask * uniforms.opacity * cardMask
-    );
-
-    // Glare group: :after soft-lights over the glare radial, parent filter on
-    // the composite, overlay onto the card at (0.25 + pfc) * card-opacity.
-    let glareBg = glareRadial(cardUV);
-    let glareAfter = applyFilter(glareAfterRadial(cardUV), 0.75, 2.5, 2.0);
-    var afterOpacity = 1.0 - clamp(uniforms.pointer.y, 0.0, 1.0) * 0.75;
-    // Stage/supporter cards clip the glare :after to the artwork.
-    if (uniforms.clipMode > 0.5) {
-        afterOpacity *= clipMask;
+    var card: vec4f;
+    if (uniforms.opacity == 0.0) {
+        card = sampleCard(cardUV);
+    } else {
+        // Reconstruct the browser's flat artwork grid before projecting it.
+        let size = floor(cardSize * uniforms.resolution.y / uniforms.dpr + 0.5) * uniforms.dpr;
+        let pixel = paintedUv(cardUV) * size - 0.5;
+        let origin = floor(pixel) + 0.5;
+        let f = fract(pixel);
+        let footprint = vec2f(textureDimensions(cardTexture)) / size;
+        let lod = max(0.0, log2(max(footprint.x, footprint.y)) - 0.4);
+        // CSS cover scales all three images together. The seeded background
+        // offset is in CSS pixels and stays fixed while the card rotates.
+        let image = vec2f(textureDimensions(cosmosBottomTexture));
+        let scale = max(size.x / image.x, size.y / image.y);
+        let offset = vec2f(uniforms.cosmosOffsetX, uniforms.cosmosOffsetY) * uniforms.dpr;
+        let galaxyLod = max(0.0, -log2(scale));
+        card = vec4f(0);
+        for (var i = 0u; i < 4u; i++) {
+            let corner = vec2f(f32(i & 1u), f32(i >> 1u));
+            let weight = mix(1.0 - f, f, corner);
+            let pos = origin + corner;
+            let art = textureSampleLevel(cardTexture, linearSampler, pos / size, lod);
+            let lit = mix(art.rgb, overlayBlend(art.rgb, glareRgb), glareAlpha);
+            var rgb = lit;
+            if (clipMask * foilMask > 0.0) {
+                let galaxyUv = (pos - offset) / (image * scale);
+                let shine = combinedShine(pos / size, galaxyUv, galaxyLod, foilMask);
+                rgb = mix(lit, colorDodgeBlend(lit, shine), foilMask * uniforms.opacity * cardMask);
+            }
+            card += weight.x * weight.y * vec4f(rgb, art.a);
+        }
     }
-    let glareRgb = applyFilter(
-        mix(glareBg.rgb, softLightBlend(glareBg.rgb, glareAfter), afterOpacity),
-        0.75, 2.0, 2.0
-    );
-    let glareAlpha = afterOpacity + glareBg.a * (1.0 - afterOpacity);
-    cardRgb = mix(
-        cardRgb,
-        overlayBlend(cardRgb, glareRgb),
-        glareAlpha * clamp(0.25 + pfc, 0.0, 1.0) * uniforms.opacity * cardMask
-    );
-
-    let finalCard = vec4f(cardRgb, textureColor.a * cardMask);
+    let finalCard = vec4f(card.rgb, card.a * cardMask);
     let finalColor = alphaOver(shadowColor, finalCard);
     if (finalColor.a <= 0.0) { discard; }
     return finalColor;

@@ -2,7 +2,7 @@
 
 This folder contains the CSS reference implementation for the left-hand card when the selected type is `Pokemon V`.
 
-The goal is to preserve the original `pokemon-cards-css` behavior so the later WebGPU implementation can be built against a clear visual and technical target.
+The WebGPU implementation in `webgpu.wgsl` follows the computed styles of the CSS card.
 
 ## Files
 
@@ -318,31 +318,37 @@ For Pokemon V, the most important variables are:
 
 The moving holo effect is driven mainly by `--background-x/y`; glare follows `--pointer-x/y`.
 
-## Blend/Filter Porting Checklist
+## WebGPU compositing
 
-When porting this effect to WebGPU, implement or approximate:
+The shader applies the hard-light glare to the artwork before adding the masked
+color-dodge shine. Glare stops interpolate with premultiplied alpha.
 
-```text
-screen
-hue
-hard-light
-soft-light
-brightness()
-contrast()
-saturate()
-radial-gradient()
-repeating-linear-gradient(0deg)
-repeating-linear-gradient(133deg)
-grain texture sampling
-mask-image alpha sampling
-```
+The sunpillar gradient repeats every 30% from its first stop at 5%. The
+`::after` layer starts with purple and wraps its diagonal gradient at negative
+positions. CSS hue blending preserves the diagonal layer's luminosity and
+channel range. The mask controls both the soft-light contribution from
+`::after` and the final shine.
 
-Expected high-level layer order:
+During interaction, four neighboring card pixels sample the artwork and the
+same centered 500px grain tile. The shader blends each pixel before interpolating
+the results for the tilted card. This keeps the grain anchored to the artwork.
 
-1. Card face image.
-2. `.card__shine` base grain + sunpillar + diagonal + radial layer.
-3. `.card__shine::after` opposite-motion shine layer.
-4. `.card__glare` hard-light radial glare.
+## Focused comparison
+
+Mean absolute RGB difference from Chrome 158 on NVIDIA hardware, in 8-bit
+channel levels. Each active score averages nine pointer positions and excludes
+the shadow.
+
+| Card | Active before | Active after | Idle before | Idle after |
+| --- | ---: | ---: | ---: | ---: |
+| Dragonite V | 8.97 | 0.67 | 0.29 | 0.29 |
+| Lugia V | 10.20 | 0.77 | 3.38 | 0.53 |
+| Rayquaza V | 9.49 | 0.77 | 3.02 | 0.47 |
+
+All 27 active comparisons improved. An 11-frame slow drag per card showed
+no single-frame brightness spikes in either renderer. This check counted
+pixels in a central crop whose mean RGB exceeded both neighboring frames
+by more than 15 levels. It covers one drag path.
 
 ## Assets
 

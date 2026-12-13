@@ -3,9 +3,7 @@
 This folder contains the shared galaxy and cosmos holofoil reference used by the
 card effects that need a bright textured foil under the art window.
 
-The point of this doc is to preserve the CSS behavior well enough that the
-later WebGPU implementation can reproduce the same pointer response, masking,
-and layer order without reverse engineering the effect again.
+The matching WebGPU implementation lives in `webgpu.wgsl`.
 
 ## Files
 
@@ -36,7 +34,7 @@ Imports both files:
 
 ## Trigger
 
-The current category is `Galaxy / Cosmos Holofoil`.
+The current category is `Galaxy/Cosmos Holofoil`.
 The runtime renders cards in this section with:
 
 ```text
@@ -55,28 +53,37 @@ The local resolver maps this family to the `cosmos` foil path:
 The visual texture itself comes from the shared image assets in `public/img`,
 especially the galaxy and cosmos textures.
 
-## CSS Behavior
+## WebGPU compositing
 
-This branch is not a single texture overlay. The effect is built from:
+The base glare covers the card. Its soft-light pseudo-element follows the
+artwork clip on both basic and Trainer cards, as defined in the shared
+`base.css` and the local `cosmos-holo.css`. The shader interpolates translucent
+radial stops with premultiplied alpha and overlays the filtered glare on the
+artwork before applying the color-dodge shine.
 
-- the shared card clipping and layer stack from `cards.css`
-- a texture-heavy galaxy/cosmos background
-- pointer-driven background movement
-- bright blending in the shine and glare layers
-- subtype-aware clipping for trainer/support cards
+The three cosmos textures use the same cover scale. The per-card seed sets
+the tile offset in CSS pixels. Each layer blends with its own moving rainbow
+gradient. The foil mask controls the two child layers and the final shine.
 
-The most important porting detail is that the card has to preserve the shared
-geometry and then layer the galaxy effect on top of it.
+During interaction, the shader composites four neighboring pixels on the
+flat card before interpolating their colors for the tilted view. The texture
+mip level follows the flat tile size so the star pattern stays anchored.
+Only pixels inside the masked artwork sample the three cosmos textures.
 
-## WebGPU Notes
+## Focused comparison
 
-For a WebGPU port, keep the following pieces separate:
+Mean absolute RGB differences from Chrome 158 on NVIDIA hardware, in 8-bit
+channel levels. Each active score averages nine pointer positions. The
+card-face measurements exclude the shadow.
 
-1. card geometry and clip variables
-2. the galaxy texture source
-3. the gradient/blend stack
-4. pointer-to-background position mapping
-5. the glare response
+| Card | Active before | Active after | Artwork before | Artwork after |
+| --- | ---: | ---: | ---: | ---: |
+| Eevee | 10.12 | 0.65 | 14.91 | 0.74 |
+| Morpeko | 9.76 | 0.66 | 14.49 | 0.77 |
+| Professor's Research | 6.52 | 0.62 | 12.07 | 0.69 |
 
-If the effect looks wrong, the usual failure mode is that the texture motion is
-correct but the blend order or clipping is not.
+All 27 active card-face comparisons improved. Mean idle error fell from
+1.57 to 0.36. The artwork columns use a projected inset inside the illustration
+window. An 11-frame slow drag on each card found no pixels in the central
+crop that exceeded both adjacent frames by more than 15 mean RGB levels
+in either renderer. This test covers one drag path.
