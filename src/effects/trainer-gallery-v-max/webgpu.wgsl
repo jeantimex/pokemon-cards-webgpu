@@ -120,7 +120,7 @@ fn luminosityBlend(base: vec3f, blend: vec3f) -> vec3f {
 
 fn applyFilter(color: vec3f, brightness: f32, contrast: f32, saturate: f32) -> vec3f {
     var c = color * brightness;
-    c = (c - 0.5) * contrast + 0.5;
+    c = clamp((c - 0.5) * contrast + 0.5, vec3f(0.0), vec3f(1.0));
     let gray = dot(c, vec3f(0.2126, 0.7152, 0.0722));
     c = mix(vec3f(gray), c, saturate);
     return clamp(c, vec3f(0.0), vec3f(1.0));
@@ -159,8 +159,8 @@ fn rainbowColor(index: i32) -> vec3f {
 
 fn rainbowGradient(t: f32) -> vec3f {
     let tt = clamp(t, 0.0, 1.0) * 21.0;
-    let idx = i32(floor(min(tt, 20.0)));
-    let f = tt - floor(tt);
+    let idx = i32(floor(tt));
+    let f = fract(tt);
     return mix(rainbowColor(idx), rainbowColor(idx + 1), f);
 }
 
@@ -185,37 +185,44 @@ fn hueStripeGradient(tRaw: f32) -> vec3f {
     return mix(hueStripeColor(idx), hueStripeColor(idx + 1), f);
 }
 
-// background-size: 25% 25% tiling with background-position: center.
-fn sampleGlitter(uv: vec2f) -> vec4f {
-    return textureSample(glitterTexture, repeatSampler, (uv - vec2f(0.375)) / 0.25);
+// The 400% rainbow backgrounds repeat, including at negative positions.
+fn rainbowLayer(uv: vec2f, angle: f32, pos: vec2f) -> vec3f {
+    let tile = fract(backgroundSampleUv(uv, vec2f(4.0), pos));
+    return rainbowGradient(cssLinearGradientT(tile, angle, getCardSize() * 4.0));
 }
 
-// Shine element background: 0.75-alpha hue stripes (luminosity) over
-// glitter (overlay) over the -30deg rainbow gradient.
-fn shineBackground(uv: vec2f, cardBox: vec2f) -> vec3f {
+fn filteredShine(uv: vec2f, foil: vec3f, foilMask: f32, pfc: f32) -> vec3f {
     let bg = cssBackgroundPosition();
-    let rainbowUv = backgroundSampleUv(uv, vec2f(4.0, 4.0), bg * 1.5);
-    var layer = rainbowGradient(cssLinearGradientT(rainbowUv, -30.0, cardBox * 4.0));
+    let base = rainbowLayer(uv, -30.0, bg * 1.5);
+    let upper = rainbowLayer(uv, -60.0, -bg * 1.5);
+    let hueSize = vec2f(2.0, 4.0);
+    let hueUv = backgroundSampleUv(uv, hueSize, vec2f(0.0, bg.y));
+    let hue = hueStripeGradient(cssLinearGradientT(hueUv, 133.0, getCardSize() * hueSize));
+    let beforeOpacity = (pfc + 0.6) * 0.4 * foilMask;
+    let afterOpacity = min(1.2 - pfc * 0.5, 1.0);
 
-    let glitter = sampleGlitter(uv);
-    layer = mix(layer, overlayBlend(layer, glitter.rgb), glitter.a);
-
-    let hueUv = backgroundSampleUv(uv, vec2f(2.0, 4.0), vec2f(0.0, bg.y));
-    let hue = hueStripeGradient(cssLinearGradientT(hueUv, 133.0, cardBox * vec2f(2.0, 4.0)));
-    return mix(layer, luminosityBlend(layer, hue), 0.75);
-}
-
-// :after layer: glitter (overlay) over the -60deg rainbow, own filter.
-// mask-image is forced to none in CSS, so this covers the whole card.
-fn afterLayer(uv: vec2f, cardBox: vec2f) -> vec3f {
-    let bg = cssBackgroundPosition();
-    let rainbowUv = backgroundSampleUv(uv, vec2f(4.0, 4.0), -bg * 1.5);
-    var layer = rainbowGradient(cssLinearGradientT(rainbowUv, -60.0, cardBox * 4.0));
-
-    let glitter = sampleGlitter(uv);
-    layer = mix(layer, overlayBlend(layer, glitter.rgb), glitter.a);
-
-    return applyFilter(layer, pointerFromCenter() * 0.5 + 0.6, 3.0, 1.0);
+    // Composite both backgrounds at the same card-local pixel centers. Filtering
+    // before the high-contrast color dodge would erase the bright grains.
+    let size = floor(getCardSize() * uniforms.resolution.y / uniforms.dpr + 0.5) * uniforms.dpr;
+    let pixel = paintedUv(uv) * size - 0.5;
+    let origin = floor(pixel) + 0.5;
+    let f = fract(pixel);
+    let footprint = vec2f(textureDimensions(glitterTexture)) / (size * 0.25);
+    let lod = max(0.0, log2(min(footprint.x, footprint.y)) - 1.5);
+    var result = vec3f(0);
+    for (var i = 0u; i < 4u; i++) {
+        let corner = vec2f(f32(i & 1u), f32(i >> 1u));
+        let weight = mix(1.0 - f, f, corner);
+        let tile = ((origin + corner) / size - 0.375) / 0.25;
+        let glitter = textureSampleLevel(glitterTexture, repeatSampler, tile, lod).rgb;
+        var shine = overlayBlend(base, glitter);
+        shine = mix(shine, luminosityBlend(shine, hue), 0.75);
+        shine = mix(shine, colorDodgeBlend(shine, foil), beforeOpacity);
+        let after = applyFilter(overlayBlend(upper, glitter), pfc * 0.5 + 0.6, 3.0, 1.0);
+        shine = mix(shine, colorDodgeBlend(shine, after), afterOpacity);
+        result += weight.x * weight.y * applyFilter(shine, pfc * 0.3 + 0.3, 3.0, 1.8);
+    }
+    return result;
 }
 
 // Trainer-gallery VMAX glare: hard-light radial, opacity driven by pointer.
@@ -224,10 +231,11 @@ fn glareGradient(uv: vec2f) -> vec3f {
     let light = vec3f(0.930, 0.920, 0.870);
     let mid = vec3f(0.380, 0.420, 0.408);
     let dark = vec3f(0.0, 0.0, 0.0);
-    if (t < 0.5) {
-        return mix(light, mid, linearStep(0.0, 0.5, t));
+    // The unspecified middle stop is halfway between 0% and 120%.
+    if (t < 0.6) {
+        return mix(light, mid, linearStep(0.0, 0.6, t));
     }
-    return mix(mid, dark, linearStep(0.5, 1.2, t));
+    return mix(mid, dark, linearStep(0.6, 1.2, t));
 }
 
 @fragment
@@ -259,37 +267,12 @@ fn fragmentMain(@location(0) uv: vec2f, @location(1) localPos: vec2f) -> @locati
     let foilMask = select(1.0, maskColor.a, hasMask);
 
     let pfc = pointerFromCenter();
-    // Only the layer aspect matters for gradient geometry.
-    let cardBox = vec2f(0.718, 1.0);
-
-    var shine = shineBackground(cardUV, cardBox);
-
-    // :before — foil texture, color-dodge, confined to the mask.
-    if (hasMask) {
-        let foil = sampleCover(foilTexture, cardUV);
-        let foilFiltered = applyFilter(foil.rgb, 1.5, 1.5, 1.0);
-        let beforeOpacity = (pfc + 0.6) * 0.4;
-        shine = mix(shine, colorDodgeBlend(shine, foilFiltered), beforeOpacity * foilMask);
-    }
-
-    let after = afterLayer(cardUV, cardBox);
-    let afterOpacity = clamp(1.2 - pfc * 0.5, 0.0, 1.0);
-
-    // Inside the mask: full stack (background + before + after), parent filter on top.
-    let shineIn = applyFilter(
-        mix(shine, colorDodgeBlend(shine, after), afterOpacity),
-        pfc * 0.3 + 0.3, 3.0, 1.8
-    );
-    // Outside the mask: only the unmasked :after paints.
-    let shineOut = applyFilter(after, pfc * 0.3 + 0.3, 3.0, 1.8);
-
-    var cardRgb = textureColor.rgb;
-    cardRgb = mix(cardRgb, colorDodgeBlend(cardRgb, shineIn), foilMask * uniforms.opacity * cardMask);
-    cardRgb = mix(
-        cardRgb,
-        colorDodgeBlend(cardRgb, shineOut),
-        (1.0 - foilMask) * afterOpacity * uniforms.opacity * cardMask
-    );
+    let foil = sampleCover(foilTexture, cardUV);
+    let foilFiltered = applyFilter(foil.rgb, 1.5, 1.5, 1.0);
+    let shine = filteredShine(cardUV, foilFiltered, select(0.0, foilMask, hasMask), pfc);
+    // The parent mask clips both children, including the unmasked ::after.
+    var cardRgb = mix(textureColor.rgb, colorDodgeBlend(textureColor.rgb, shine),
+                      foilMask * uniforms.opacity * cardMask);
 
     let glare = glareGradient(cardUV);
     cardRgb = mix(

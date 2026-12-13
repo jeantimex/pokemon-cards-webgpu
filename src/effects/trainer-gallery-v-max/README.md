@@ -43,30 +43,37 @@ data-trainer-gallery="true"
 
 ## Assets
 
-Trainer Gallery VMAX uses the same local etched/swsecret family as the VMAX
-alternate/rainbow branch:
+Trainer Gallery VMAX uses the etched sunpillar foil and mask selected by
+`getLocalFoilImageUrl`. The two shine backgrounds share `public/img/glitter.png`.
 
-```text
-/foils/<set>/foils/upscaled/<number>_foil_etched_swsecret_2x.webp
-/foils/<set>/masks/upscaled/<number>_foil_etched_swsecret_2x.webp
-```
+## Rendering
 
-## CSS Behavior
+The CSS inherits its rainbow shine from `../v-max-alt/rainbow-alt.css`.
+The shader wraps the second rainbow gradient at negative background positions
+and clips the full shine group to the parent mask. Both layers use one centered
+glitter tile. Compositing four card-local samples before interpolation preserves
+small highlights as the card tilts.
 
-The effect is mostly inherited from the rainbow-alt branch:
+The glare uses hard light. Its middle color has no explicit stop, so the browser
+places it at 60%, halfway between 0% and 120%.
 
-- rainbow stripe stack
-- glitter overlay
-- color-dodge after-layer
-- foil-influenced before-layer
+## Comparison with the CSS reference
 
-The trainer-gallery file only changes the glare composition and opacity.
+Mean absolute RGB error in 8-bit levels, averaged over the nine active positions
+in the [parity test](../../../reports/parity/README.md). The baseline is the
+anti-flicker checkpoint `6410338`. Each card face was measured in a 500 by 600
+pane at device scale 1 in Chrome 158. Shadows and the outer edge were excluded.
 
-## WebGPU Notes
+| Card | Checkpoint | Updated |
+| --- | ---: | ---: |
+| Mimikyu VMAX | 8.59 | 3.58 |
+| Pikachu VMAX | 8.39 | 2.98 |
+| Single Strike Urshifu VMAX | 8.60 | 3.52 |
+| **Mean** | **8.53** | **3.36** |
 
-For the port, keep the following separate:
-
-1. the shared rainbow-alt stack
-2. the trainer-gallery glare override
-3. the `rare holo vmax` display rarity
-4. the `data-trainer-gallery="true"` selector path
+The largest gains came at the diagonals. Center scores were unchanged to two
+decimal places. A separate slow-drag check used 11 settled positions at 32%
+height, moving horizontally from 64.5% to 67% in 0.25 percentage point steps.
+Neither pane showed any pixels whose mean RGB value exceeded both adjacent
+frames by more than 15 levels in the central 280 by 385 pixel crop. This check
+covers one short path and does not measure frame rate.
