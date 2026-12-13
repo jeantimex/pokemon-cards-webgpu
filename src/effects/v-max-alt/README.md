@@ -39,24 +39,34 @@ The local resolver maps these cards to the etched `swsecret` family:
 /foils/<set>/masks/upscaled/<number>_foil_etched_swsecret_2x.webp
 ```
 
-## CSS Behavior
+## CSS and WebGPU
 
-This effect is built from:
+The centered 25% glitter tile overlays two repeating 400% rainbow backgrounds.
+The upper gradient moves in the opposite direction. Its negative background
+position wraps across tile boundaries. The 133-degree stripes use 5% spacing.
 
-- a repeating rainbow stripe gradient
-- a glitter overlay
-- a large moving color gradient
-- an exclusion-blended after-layer
-- a color-dodge shine response
+The shader applies the radial overlay glare to the artwork using premultiplied
+interpolation through the 45% stop. The foil mask clips the full color-dodge
+shine, including the glitter in `::after`. Contrast is clamped before saturation.
 
-Trainer Gallery VMAX cards reuse the same visual family, so the port should
-keep the selector split but share the underlying shader logic.
+Before interaction the artwork is sampled directly. During interaction the
+shader blends artwork and glitter at four neighboring card pixel centers, then
+interpolates the results. This keeps grains anchored during tilt and preserves
+small highlights through the contrast and color-dodge operations.
 
-## WebGPU Notes
+## Focused comparison
 
-Preserve these parts separately:
+Mean absolute RGB difference from Chrome CSS on a 0?255 scale, averaged over
+nine active poses. The measurement excludes the card shadow.
 
-1. the rainbow banding
-2. the glitter texture
-3. the after-layer motion
-4. the glare response
+| Card | Before | After |
+| --- | ---: | ---: |
+| Espeon VMAX | 6.41 | 2.09 |
+| Gengar VMAX | 6.22 | 1.99 |
+| Umbreon VMAX | 7.08 | 2.83 |
+
+All 27 active comparisons improved. Mean idle error fell from 2.32 to 0.46
+when loading the cards in table order. In an 11-frame slow drag per card,
+the central crop had no WebGPU pixels exceeding both adjacent frames by
+more than 15 mean RGB levels, down from two. This short test covers one
+drag path in Chrome 158 on NVIDIA hardware.
