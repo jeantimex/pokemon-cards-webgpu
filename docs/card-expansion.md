@@ -53,7 +53,7 @@ Bulbasaur (`sv3pt5-166`), Charmander (`sv3pt5-168`) and Squirtle (`sv3pt5-170`) 
 
 The original images remain in `public/cards`. The local Image Studio pipeline runs Kandinsky ImageSR 2.0 at creativity 0. Each output uses four times the source width and height, with the source alpha channel scaled separately. The WebP exports in `public/cards-4x` use quality 94. Foils, masks and repeating textures keep their original sampling scale.
 
-The enhancement can alter lettering and invent fine details. Use **4× AI Upscale** to switch both renderers to the originals for comparison. Cards without a registered export use the source image.
+The enhancement can alter lettering and invent fine details. Production builds require a 4× export for every card and omit the original artwork directory.
 
 With the sibling upscaler environment and cached weights installed, run this from the card repository in PowerShell to generate missing exports and verify dimensions. To regenerate a changed source, move its old WebP out of the export directory first.
 

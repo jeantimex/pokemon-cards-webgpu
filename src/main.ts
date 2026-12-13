@@ -84,7 +84,7 @@ async function init() {
     element.addEventListener('blur', syncFocus);
   }
 
-  const updateCard = async (card: Card, categoryName: string, upscale = false) => {
+  const updateCard = async (card: Card, categoryName: string, upscale = true) => {
     const imageUrl =
       upscale && card.images.upscaled
         ? appUrl(card.images.upscaled)

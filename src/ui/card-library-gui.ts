@@ -9,7 +9,7 @@ interface CardLibraryGuiOptions {
   initialCategory: string;
   initialCardId: string;
   onShowCssChange: (visible: boolean) => void;
-  onCardChange: (card: Card, categoryName: string, upscale: boolean) => Promise<void> | void;
+  onCardChange: (card: Card, categoryName: string) => Promise<void> | void;
   onSelectionChange?: (card: Card, categoryName: string) => void;
 }
 
@@ -30,7 +30,6 @@ export function setupCardLibraryGui({
       ? initialCategory
       : cardLibrary.initialCategory,
     showCss: import.meta.env.DEV,
-    upscale: true,
     activeId: initialCardId,
   };
 
@@ -54,8 +53,7 @@ export function setupCardLibraryGui({
     cardDropdown.options(getCardMap(categoryName));
     cardDropdown.updateDisplay();
     onSelectionChange?.(card, categoryName);
-    upscaleController.enable(!!card.images.upscaled);
-    await onCardChange(card, categoryName, guiState.upscale);
+    await onCardChange(card, categoryName);
   };
 
   const typeController = gui
@@ -84,14 +82,6 @@ export function setupCardLibraryGui({
     });
 
   gui.add(guiState, 'showCss').name('Show CSS').onChange(onShowCssChange);
-
-  const upscaleController = gui
-    .add(guiState, 'upscale')
-    .name('4\u00d7 AI Upscale')
-    .onChange(async () => {
-      const card = cards.find((c) => c.id === guiState.activeId);
-      if (card) await onCardChange(card, guiState.category, guiState.upscale);
-    });
 
   const initialCard =
     cardLibrary.categories[guiState.category].find((card) => card.id === initialCardId) ??

@@ -8,7 +8,7 @@ Open **Card Library** to search across all categories by name, ID, rarity or eff
 
 The [latest expansion](docs/card-expansion.md) adds 250 Scarlet & Violet Illustration Rares to **Trainer Gallery Holofoil**. That category now includes 261 cards. See the [gallery measurements](docs/gallery-parity.csv) for card-face comparisons at ten poses each.
 
-Both renderers default to the 4× card artwork. Turn off **4× AI Upscale** to inspect the original lettering. Small print and fine lines can change during enhancement.
+Both renderers automatically use 4× card artwork. The original card images stay in the source repository for regeneration and comparison. Small print and fine lines can change during enhancement.
 
 The [original 4× comparison](docs/upscaled-parity.csv) covers the first 173 card and effect combinations. Across 1,557 active views, the mean absolute RGB difference was **0.814** on a 0 to 255 scale. See [the import and measurement notes](docs/card-expansion.md#comparison-results).
 
