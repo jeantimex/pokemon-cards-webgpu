@@ -2,15 +2,36 @@
 
 A **WebGPU / WGSL** port of the holographic card effects from [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css) by [@simeydotme](https://github.com/simeydotme).
 
-The library includes **558 cards across 19 effects**. Development starts with CSS and WebGPU side by side. Production starts with WebGPU alone. Toggle **Card Library > Show CSS** to switch views.
+## Card library
+
+Explore **558 unique cards across 19 effects** in the [live demo](https://jeantimex.github.io/pokemon-cards-webgpu/). The [catalog](public/cards.json) counts each card ID once. Four cards appear in both regular and reverse holo versions, giving you **562 selectable card and effect combinations**.
+
+The collection includes **169 cards featuring Pokémon introduced in Unova**, including 69 Illustration Rares from Black Bolt and 70 from White Flare.
+
+Development starts with CSS and WebGPU side by side. Production starts with WebGPU alone. Toggle **Card Library > Show CSS** to switch views.
 
 Open **Card Library** to search across all categories by name, ID, expansion, species region, rarity or effect. Try `Unova`, `Black Bolt`, `White Flare Zorua` or `Eevee reverse`. Use the arrow keys to browse matches, Enter to select and Escape to clear the query. Selecting a result updates the effect and the shareable URL.
 
-The [latest expansion](docs/card-expansion.md) adds 139 Illustration Rares from Black Bolt and White Flare to **Trainer Gallery Holofoil**. That category now includes 400 cards. See the [quality 90 measurements](docs/quality-90-parity.csv) for card-face comparisons at ten poses each.
-
-Both renderers automatically use 4× card artwork. The original card images stay in the source repository for regeneration and comparison. Small print and fine lines can change during enhancement.
+All 139 cards from the [latest expansion](docs/card-expansion.md) appear under **Trainer Gallery Holofoil**, bringing that category to 400 cards. The [full comparison](docs/quality-90-parity.csv) covers all 562 combinations at ten poses each.
 
 The [original 4× comparison](docs/upscaled-parity.csv) covers the first 173 card and effect combinations. Across 1,557 active views, the mean absolute RGB difference was **0.814** on a 0 to 255 scale. See [the import and measurement notes](docs/card-expansion.md#comparison-results).
+
+## Card images and 4× upscaling
+
+The [card catalog](public/cards.json) records each original image URL in `images.large`. The 558 card images come from four sources.
+
+| Image source                                                                           | Cards |
+| -------------------------------------------------------------------------------------- | ----: |
+| [TCGdex](https://tcgdex.dev/assets)                                                    |   392 |
+| [Pokémon TCG API](https://pokemontcg.io/)                                              |    91 |
+| [Official Pokémon card database](https://www.pokemon.com/us/pokemon-tcg/pokemon-cards) |    70 |
+| [PkmnCards](https://pkmncards.com/)                                                    |     5 |
+
+Our [upscaling script](scripts/upscale-cards.py) runs [Kandinsky ImageSR 2.0](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/tree/a4c0b6cdb9456c7dca23771303d5059d8b610807) locally on an NVIDIA GPU using PyTorch, CUDA and BF16 precision. We set **scale to 4×** and **creativity to 0** to preserve the printed design. A 600 × 825 card becomes 2400 × 3300 pixels.
+
+The model processes the RGB image. We resize the transparency channel separately with Lanczos filtering to preserve the rounded corners, then save the combined image as **WebP at quality 90**. CSS and WebGPU load the same [precomputed artwork](public/cards-4x), so the browser never runs the model. Foil textures and masks keep their original resolution.
+
+Small print and fine lines can change during AI upscaling. The [original images](public/cards) remain in the repository for comparison and [regeneration](docs/card-expansion.md#4-card-art).
 
 ## CSS vs. WebGPU in motion
 
