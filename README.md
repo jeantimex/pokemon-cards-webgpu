@@ -31,7 +31,9 @@ Our [upscaling script](scripts/upscale-cards.py) runs [Kandinsky ImageSR 2.0](ht
 
 The model processes the RGB image. We resize the transparency channel separately with Lanczos filtering to preserve the rounded corners, then save the combined image as **WebP at quality 90**. CSS and WebGPU load the same [precomputed artwork](public/cards-4x), so the browser never runs the model. Foil textures and masks keep their original resolution.
 
-Small print and fine lines can change during AI upscaling. The [original images](public/cards) remain in the repository for comparison and [regeneration](docs/card-expansion.md#4-card-art).
+> **Note:** AI-powered 4× upscaling can distort letters or make text unreadable on some cards, especially in attack descriptions and copyright notices. Check the [original card images](public/cards) for accurate wording.
+
+The original images also remain available for [regenerating the 4× artwork](docs/card-expansion.md#4-card-art).
 
 ## CSS vs. WebGPU in motion
 
