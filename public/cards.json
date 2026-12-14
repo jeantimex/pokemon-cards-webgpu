@@ -19,7 +19,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Crown Zenith",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sm10-33",
@@ -41,7 +43,9 @@
     },
     "categories": [
       "Common & Uncommon"
-    ]
+    ],
+    "setName": "Unbroken Bonds",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sm115-7",
@@ -63,7 +67,9 @@
     },
     "categories": [
       "Common & Uncommon"
-    ]
+    ],
+    "setName": "Hidden Fates",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sm35-1",
@@ -85,7 +91,9 @@
     },
     "categories": [
       "Common & Uncommon"
-    ]
+    ],
+    "setName": "Shining Legends",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12-127",
@@ -109,7 +117,9 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Alola"
   },
   {
     "id": "swsh12-85",
@@ -133,7 +143,9 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "swsh12-116",
@@ -157,7 +169,9 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Galar"
   },
   {
     "id": "pgo-24",
@@ -181,7 +195,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "pgo-29",
@@ -205,7 +221,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "pgo-12",
@@ -229,7 +247,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh1-85",
@@ -253,7 +273,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Sword & Shield",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9-132",
@@ -274,7 +296,8 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Brilliant Stars"
   },
   {
     "id": "pgo-43",
@@ -298,7 +321,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swshp-SWSH012",
@@ -322,7 +347,9 @@
     },
     "categories": [
       "Galaxy/Cosmos Holofoil"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Galar"
   },
   {
     "id": "swsh45-60",
@@ -343,7 +370,8 @@
     },
     "categories": [
       "Galaxy/Cosmos Holofoil"
-    ]
+    ],
+    "setName": "Shining Fates"
   },
   {
     "id": "swshp-SWSH127",
@@ -367,7 +395,9 @@
     },
     "categories": [
       "Galaxy/Cosmos Holofoil"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "pgo-11",
@@ -392,7 +422,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12-59",
@@ -417,7 +449,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12-120",
@@ -442,7 +476,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh11tg-TG03",
@@ -466,7 +502,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Lost Origin Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh11tg-TG05",
@@ -490,7 +528,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Lost Origin Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12tg-TG02",
@@ -514,7 +554,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Silver Tempest Trainer Gallery",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh7-110",
@@ -540,7 +582,9 @@
     },
     "categories": [
       "Pokemon V"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh12-138",
@@ -565,7 +609,9 @@
     },
     "categories": [
       "Pokemon V"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Johto"
   },
   {
     "id": "pgo-49",
@@ -590,7 +636,9 @@
     },
     "categories": [
       "Pokemon V"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh8-250",
@@ -616,7 +664,9 @@
     },
     "categories": [
       "Pokemon V (Full Art)"
-    ]
+    ],
+    "setName": "Fusion Strike",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh3-183",
@@ -641,7 +691,9 @@
     },
     "categories": [
       "Pokemon V (Full Art)"
-    ]
+    ],
+    "setName": "Darkness Ablaze",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh12-176",
@@ -666,7 +718,9 @@
     },
     "categories": [
       "Pokemon V (Full Art)"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swshp-SWSH179",
@@ -692,7 +746,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swshp-SWSH181",
@@ -718,7 +774,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swshp-SWSH183",
@@ -743,7 +801,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh8-245",
@@ -768,7 +828,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "Fusion Strike",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh11-186",
@@ -793,7 +855,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh10-177",
@@ -818,7 +882,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "Astral Radiance",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swshp-SWSH180",
@@ -841,7 +907,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swshp-SWSH182",
@@ -864,7 +932,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swshp-SWSH184",
@@ -886,7 +956,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh7-29",
@@ -910,7 +982,9 @@
     },
     "categories": [
       "VMax"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh45-51",
@@ -934,7 +1008,9 @@
     },
     "categories": [
       "VMax"
-    ]
+    ],
+    "setName": "Shining Fates",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9-29",
@@ -958,7 +1034,9 @@
     },
     "categories": [
       "VMax"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh8-270",
@@ -982,7 +1060,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "Fusion Strike",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh8-271",
@@ -1007,7 +1087,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "Fusion Strike",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh7-215",
@@ -1032,7 +1114,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Johto"
   },
   {
     "id": "pgo-31",
@@ -1056,7 +1140,9 @@
     },
     "categories": [
       "VStar"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swshp-SWSH214",
@@ -1080,7 +1166,9 @@
     },
     "categories": [
       "VStar"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh9-18",
@@ -1104,7 +1192,9 @@
     },
     "categories": [
       "VStar"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh6-196",
@@ -1125,7 +1215,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Chilling Reign"
   },
   {
     "id": "swsh9-167",
@@ -1146,7 +1237,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Brilliant Stars"
   },
   {
     "id": "swsh1-200",
@@ -1167,7 +1259,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Sword & Shield"
   },
   {
     "id": "swsh11tg-TG27",
@@ -1188,7 +1281,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Lost Origin Trainer Gallery"
   },
   {
     "id": "swsh12tg-TG26",
@@ -1209,7 +1303,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Silver Tempest Trainer Gallery"
   },
   {
     "id": "swsh11tg-TG26",
@@ -1230,7 +1325,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Lost Origin Trainer Gallery"
   },
   {
     "id": "swsh4-188",
@@ -1254,7 +1350,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12-197",
@@ -1278,7 +1376,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh10-204",
@@ -1299,7 +1399,8 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Astral Radiance"
   },
   {
     "id": "swsh8-268",
@@ -1324,7 +1425,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Fusion Strike",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9-175",
@@ -1348,7 +1451,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Unova"
   },
   {
     "id": "swsh12-205",
@@ -1369,7 +1474,8 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Silver Tempest"
   },
   {
     "id": "swsh2-209",
@@ -1390,7 +1496,8 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Rebel Clash"
   },
   {
     "id": "swsh9-186",
@@ -1411,7 +1518,8 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Brilliant Stars"
   },
   {
     "id": "swsh10-213",
@@ -1432,7 +1540,8 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Astral Radiance"
   },
   {
     "id": "swsh8-280",
@@ -1456,7 +1565,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Fusion Strike",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh9-184",
@@ -1480,7 +1591,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh11tg-TG30",
@@ -1505,7 +1618,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Lost Origin Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9tg-TG16",
@@ -1530,7 +1645,9 @@
     },
     "categories": [
       "Trainer Gallery (V)"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Alola"
   },
   {
     "id": "swsh9tg-TG18",
@@ -1556,7 +1673,9 @@
     },
     "categories": [
       "Trainer Gallery (V)"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Galar"
   },
   {
     "id": "swsh11tg-TG16",
@@ -1581,7 +1700,9 @@
     },
     "categories": [
       "Trainer Gallery (V)"
-    ]
+    ],
+    "setName": "Lost Origin Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9tg-TG17",
@@ -1605,7 +1726,9 @@
     },
     "categories": [
       "Trainer Gallery (VMax)"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Alola"
   },
   {
     "id": "swsh9tg-TG19",
@@ -1630,7 +1753,9 @@
     },
     "categories": [
       "Trainer Gallery (VMax)"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Galar"
   },
   {
     "id": "swsh11tg-TG17",
@@ -1654,7 +1779,9 @@
     },
     "categories": [
       "Trainer Gallery (VMax)"
-    ]
+    ],
+    "setName": "Lost Origin Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9-120",
@@ -1678,7 +1805,9 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh12-49",
@@ -1702,7 +1831,9 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh8-138",
@@ -1726,7 +1857,9 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Fusion Strike",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "pgo-69",
@@ -1747,7 +1880,8 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Pokémon GO"
   },
   {
     "id": "swsh1-173",
@@ -1768,7 +1902,8 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Sword & Shield"
   },
   {
     "id": "swsh9-150",
@@ -1789,7 +1924,8 @@
     },
     "categories": [
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Brilliant Stars"
   },
   {
     "id": "swsh4-9",
@@ -1813,7 +1949,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh4-50",
@@ -1837,7 +1975,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh4-82",
@@ -1861,7 +2001,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Galar"
   },
   {
     "id": "swsh4-102",
@@ -1885,7 +2027,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Galar"
   },
   {
     "id": "swsh4-119",
@@ -1909,7 +2053,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh4-138",
@@ -1933,7 +2079,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh45-17",
@@ -1957,7 +2105,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Shining Fates",
+    "speciesRegion": "Unova"
   },
   {
     "id": "swsh45-21",
@@ -1981,7 +2131,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Shining Fates",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh45-46",
@@ -2005,7 +2157,9 @@
     },
     "categories": [
       "Holofoil Amazing Rare"
-    ]
+    ],
+    "setName": "Shining Fates",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "swsh45sv-SV093",
@@ -2029,7 +2183,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Unova"
   },
   {
     "id": "swsh45sv-SV094",
@@ -2053,7 +2209,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Unova"
   },
   {
     "id": "swsh45sv-SV110",
@@ -2078,7 +2236,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh45sv-SV023",
@@ -2102,7 +2262,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Unova"
   },
   {
     "id": "swsh45sv-SV076",
@@ -2126,7 +2288,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh45sv-SV107",
@@ -2150,7 +2314,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh4-23",
@@ -2172,7 +2338,9 @@
     "categories": [
       "Common & Uncommon",
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh4-24",
@@ -2194,7 +2362,9 @@
     "categories": [
       "Common & Uncommon",
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh7-125",
@@ -2216,7 +2386,9 @@
     "categories": [
       "Common & Uncommon",
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh7-49",
@@ -2238,7 +2410,9 @@
     "categories": [
       "Common & Uncommon",
       "Reverse Holo non-rares"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swshp-SWSH042",
@@ -2259,7 +2433,9 @@
     },
     "categories": [
       "Galaxy/Cosmos Holofoil"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swshp-SWSH095",
@@ -2280,7 +2456,9 @@
     },
     "categories": [
       "Galaxy/Cosmos Holofoil"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swshp-SWSH118",
@@ -2301,7 +2479,9 @@
     },
     "categories": [
       "Galaxy/Cosmos Holofoil"
-    ]
+    ],
+    "setName": "SWSH Black Star Promos",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh11-66",
@@ -2322,7 +2502,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh11-143",
@@ -2343,7 +2525,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12-131",
@@ -2364,7 +2548,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh4-132",
@@ -2385,7 +2571,9 @@
     },
     "categories": [
       "Holofoil Rare"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh7-94",
@@ -2408,7 +2596,9 @@
     },
     "categories": [
       "Pokemon V"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh9-17",
@@ -2430,7 +2620,9 @@
     },
     "categories": [
       "Pokemon V"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh11-130",
@@ -2452,7 +2644,9 @@
     },
     "categories": [
       "Pokemon V"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh9-154",
@@ -2474,7 +2668,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh7-189",
@@ -2497,7 +2693,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh7-194",
@@ -2520,7 +2718,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh12-186",
@@ -2542,7 +2742,9 @@
     },
     "categories": [
       "Pokemon V (Alternate Art)"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh9-153",
@@ -2564,7 +2766,9 @@
     },
     "categories": [
       "Pokemon V (Full Art)"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh7-188",
@@ -2587,7 +2791,9 @@
     },
     "categories": [
       "Pokemon V (Full Art)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh7-193",
@@ -2610,7 +2816,9 @@
     },
     "categories": [
       "Pokemon V (Full Art)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh12-185",
@@ -2632,7 +2840,9 @@
     },
     "categories": [
       "Pokemon V (Full Art)"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh11-185",
@@ -2654,7 +2864,9 @@
     },
     "categories": [
       "Pokemon V (Full Art)"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "pgo-4",
@@ -2676,7 +2888,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "pgo-18",
@@ -2698,7 +2912,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Pokémon GO",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh10-27",
@@ -2720,7 +2936,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Astral Radiance",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh10-46",
@@ -2742,7 +2960,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Astral Radiance",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "swsh10-81",
@@ -2764,7 +2984,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Astral Radiance",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "swsh11-69",
@@ -2786,7 +3008,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh11-123",
@@ -2808,7 +3032,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Hisui"
   },
   {
     "id": "swsh11-124",
@@ -2830,7 +3056,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh12-16",
@@ -2852,7 +3080,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Alola"
   },
   {
     "id": "swsh12pt5-20",
@@ -2874,7 +3104,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Crown Zenith",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12pt5-51",
@@ -2896,7 +3128,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Crown Zenith",
+    "speciesRegion": "Alola"
   },
   {
     "id": "swsh12pt5-105",
@@ -2918,7 +3152,9 @@
     },
     "categories": [
       "Radiant Holofoil"
-    ]
+    ],
+    "setName": "Crown Zenith",
+    "speciesRegion": "Galar"
   },
   {
     "id": "swsh9-174",
@@ -2939,7 +3175,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh11-201",
@@ -2960,7 +3198,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh12-202",
@@ -2981,7 +3221,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh7-217",
@@ -3003,7 +3245,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh7-214",
@@ -3025,7 +3269,9 @@
     },
     "categories": [
       "Rainbow Rare"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh11-212",
@@ -3046,7 +3292,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh12-211",
@@ -3067,7 +3315,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh9-181",
@@ -3089,7 +3339,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12pt5gg-GG69",
@@ -3110,7 +3362,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Crown Zenith Galarian Gallery",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh12pt5gg-GG70",
@@ -3131,7 +3385,9 @@
     },
     "categories": [
       "Secret Rare (Gold)"
-    ]
+    ],
+    "setName": "Crown Zenith Galarian Gallery",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh45sv-SV022",
@@ -3152,7 +3408,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh45sv-SV118",
@@ -3174,7 +3432,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh45sv-SV111",
@@ -3195,7 +3455,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh45sv-SV119",
@@ -3216,7 +3478,9 @@
     },
     "categories": [
       "Shiny Vault"
-    ]
+    ],
+    "setName": "Shining Fates Shiny Vault",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9tg-TG22",
@@ -3239,7 +3503,9 @@
     },
     "categories": [
       "Trainer Gallery (V)"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh9tg-TG14",
@@ -3262,7 +3528,9 @@
     },
     "categories": [
       "Trainer Gallery (V)"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "swsh12pt5gg-GG38",
@@ -3284,7 +3552,9 @@
     },
     "categories": [
       "Trainer Gallery (V)"
-    ]
+    ],
+    "setName": "Crown Zenith Galarian Gallery",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh9tg-TG23",
@@ -3306,7 +3576,9 @@
     },
     "categories": [
       "Trainer Gallery (VMax)"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh9tg-TG15",
@@ -3328,7 +3600,9 @@
     },
     "categories": [
       "Trainer Gallery (VMax)"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "swsh12tg-TG20",
@@ -3350,7 +3624,9 @@
     },
     "categories": [
       "Trainer Gallery (VMax)"
-    ]
+    ],
+    "setName": "Silver Tempest Trainer Gallery",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh9tg-TG01",
@@ -3371,7 +3647,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9tg-TG02",
@@ -3392,7 +3670,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9tg-TG04",
@@ -3413,7 +3693,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh9tg-TG11",
@@ -3434,7 +3716,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12pt5gg-GG10",
@@ -3455,7 +3739,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Crown Zenith Galarian Gallery",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh12-193",
@@ -3474,7 +3760,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Silver Tempest"
   },
   {
     "id": "swsh9-169",
@@ -3493,7 +3780,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Brilliant Stars"
   },
   {
     "id": "swsh9-171",
@@ -3512,7 +3800,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Brilliant Stars"
   },
   {
     "id": "swsh9tg-TG26",
@@ -3531,7 +3820,8 @@
     },
     "categories": [
       "Trainer Holo"
-    ]
+    ],
+    "setName": "Brilliant Stars Trainer Gallery"
   },
   {
     "id": "swsh7-95",
@@ -3553,7 +3843,9 @@
     },
     "categories": [
       "VMax"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Johto"
   },
   {
     "id": "swsh7-111",
@@ -3575,7 +3867,9 @@
     },
     "categories": [
       "VMax"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh3-20",
@@ -3596,7 +3890,9 @@
     },
     "categories": [
       "VMax"
-    ]
+    ],
+    "setName": "Darkness Ablaze",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh4-44",
@@ -3617,7 +3913,9 @@
     },
     "categories": [
       "VMax"
-    ]
+    ],
+    "setName": "Vivid Voltage",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "swsh7-218",
@@ -3639,7 +3937,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "swsh7-205",
@@ -3660,7 +3960,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh7-209",
@@ -3681,7 +3983,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh7-212",
@@ -3703,7 +4007,9 @@
     },
     "categories": [
       "VMax (Alternate/Rainbow)"
-    ]
+    ],
+    "setName": "Evolving Skies",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "swsh9-123",
@@ -3724,7 +4030,9 @@
     },
     "categories": [
       "VStar"
-    ]
+    ],
+    "setName": "Brilliant Stars",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh11-131",
@@ -3745,7 +4053,9 @@
     },
     "categories": [
       "VStar"
-    ]
+    ],
+    "setName": "Lost Origin",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "swsh12-139",
@@ -3766,7 +4076,9 @@
     },
     "categories": [
       "VStar"
-    ]
+    ],
+    "setName": "Silver Tempest",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv3pt5-166",
@@ -3787,7 +4099,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-168",
@@ -3808,7 +4122,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-170",
@@ -3829,7 +4145,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv1-199",
@@ -3850,7 +4168,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-200",
@@ -3871,7 +4191,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-201",
@@ -3892,7 +4214,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-202",
@@ -3913,7 +4237,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-203",
@@ -3934,7 +4260,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-204",
@@ -3955,7 +4283,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv1-205",
@@ -3976,7 +4306,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "sv1-206",
@@ -3997,7 +4329,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-207",
@@ -4018,7 +4352,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-208",
@@ -4039,7 +4375,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv1-209",
@@ -4060,7 +4398,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-210",
@@ -4081,7 +4421,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv1-211",
@@ -4102,7 +4444,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv1-212",
@@ -4123,7 +4467,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv1-213",
@@ -4144,7 +4490,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-214",
@@ -4165,7 +4513,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-215",
@@ -4186,7 +4536,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv1-216",
@@ -4207,7 +4559,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv1-217",
@@ -4228,7 +4582,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-218",
@@ -4249,7 +4605,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-219",
@@ -4270,7 +4628,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-220",
@@ -4291,7 +4651,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv1-221",
@@ -4312,7 +4674,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv1-222",
@@ -4333,7 +4697,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Scarlet & Violet",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv2-194",
@@ -4354,7 +4720,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv2-195",
@@ -4375,7 +4743,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv2-196",
@@ -4396,7 +4766,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-197",
@@ -4417,7 +4789,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-198",
@@ -4438,7 +4812,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-199",
@@ -4459,7 +4835,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "sv2-200",
@@ -4480,7 +4858,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "sv2-201",
@@ -4501,7 +4881,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-202",
@@ -4522,7 +4904,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-203",
@@ -4543,7 +4927,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv2-204",
@@ -4564,7 +4950,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv2-205",
@@ -4585,7 +4973,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv2-206",
@@ -4606,7 +4996,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-207",
@@ -4627,7 +5019,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-208",
@@ -4648,7 +5042,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-209",
@@ -4669,7 +5065,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-210",
@@ -4690,7 +5088,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-211",
@@ -4711,7 +5111,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv2-212",
@@ -4732,7 +5134,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv2-213",
@@ -4753,7 +5157,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv2-214",
@@ -4774,7 +5180,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv2-215",
@@ -4795,7 +5203,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-216",
@@ -4816,7 +5226,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-217",
@@ -4837,7 +5249,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-218",
@@ -4858,7 +5272,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv2-219",
@@ -4879,7 +5295,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv2-220",
@@ -4900,7 +5318,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-221",
@@ -4921,7 +5341,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv2-222",
@@ -4942,7 +5364,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv2-223",
@@ -4963,7 +5387,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-224",
@@ -4984,7 +5410,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-225",
@@ -5005,7 +5433,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv2-226",
@@ -5026,7 +5456,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-227",
@@ -5047,7 +5479,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-228",
@@ -5068,7 +5502,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv2-229",
@@ -5089,7 +5525,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldea Evolved",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv3-198",
@@ -5110,7 +5548,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3-199",
@@ -5131,7 +5571,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3-200",
@@ -5152,7 +5594,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv3-201",
@@ -5173,7 +5617,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv3-202",
@@ -5194,7 +5640,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv3-203",
@@ -5215,7 +5663,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv3-204",
@@ -5236,7 +5686,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv3-205",
@@ -5257,7 +5709,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv3-206",
@@ -5278,7 +5732,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv3-207",
@@ -5299,7 +5755,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3-208",
@@ -5320,7 +5778,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3-209",
@@ -5341,7 +5801,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Obsidian Flames",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv3pt5-167",
@@ -5362,7 +5824,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-169",
@@ -5383,7 +5847,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-171",
@@ -5404,7 +5870,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-172",
@@ -5425,7 +5893,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-173",
@@ -5446,7 +5916,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-174",
@@ -5467,7 +5939,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-175",
@@ -5488,7 +5962,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-176",
@@ -5509,7 +5985,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-177",
@@ -5530,7 +6008,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-178",
@@ -5551,7 +6031,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-179",
@@ -5572,7 +6054,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-180",
@@ -5593,7 +6077,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv3pt5-181",
@@ -5614,7 +6100,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "151",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv4-183",
@@ -5635,7 +6123,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv4-184",
@@ -5656,7 +6146,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv4-185",
@@ -5677,7 +6169,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-186",
@@ -5698,7 +6192,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv4-187",
@@ -5720,7 +6216,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-188",
@@ -5741,7 +6239,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv4-189",
@@ -5762,7 +6262,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv4-190",
@@ -5783,7 +6285,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv4-191",
@@ -5804,7 +6308,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv4-192",
@@ -5825,7 +6331,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-193",
@@ -5846,7 +6354,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv4-194",
@@ -5867,7 +6377,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv4-195",
@@ -5888,7 +6400,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv4-196",
@@ -5909,7 +6423,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv4-197",
@@ -5930,7 +6446,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-198",
@@ -5951,7 +6469,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-199",
@@ -5972,7 +6492,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv4-200",
@@ -5993,7 +6515,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv4-201",
@@ -6014,7 +6538,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv4-202",
@@ -6035,7 +6561,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-203",
@@ -6057,7 +6585,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-204",
@@ -6078,7 +6608,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv4-205",
@@ -6099,7 +6631,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "sv4-206",
@@ -6120,7 +6654,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv4-207",
@@ -6142,7 +6678,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-208",
@@ -6163,7 +6701,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv4-209",
@@ -6184,7 +6724,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv4-210",
@@ -6205,7 +6747,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "sv4-211",
@@ -6226,7 +6770,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv4-212",
@@ -6247,7 +6793,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv4-213",
@@ -6268,7 +6816,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv4-214",
@@ -6289,7 +6839,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv4-215",
@@ -6310,7 +6862,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4-216",
@@ -6332,7 +6886,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paradox Rift",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4pt5-224",
@@ -6353,7 +6909,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldean Fates",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4pt5-225",
@@ -6374,7 +6932,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldean Fates",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv4pt5-226",
@@ -6395,7 +6955,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Paldean Fates",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv5-163",
@@ -6416,7 +6978,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv5-164",
@@ -6437,7 +7001,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv5-165",
@@ -6458,7 +7024,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv5-166",
@@ -6479,7 +7047,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv5-167",
@@ -6500,7 +7070,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv5-168",
@@ -6521,7 +7093,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv5-169",
@@ -6542,7 +7116,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv5-170",
@@ -6563,7 +7139,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv5-171",
@@ -6584,7 +7162,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv5-172",
@@ -6605,7 +7185,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv5-173",
@@ -6626,7 +7208,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv5-174",
@@ -6647,7 +7231,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv5-175",
@@ -6668,7 +7254,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv5-176",
@@ -6689,7 +7277,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv5-177",
@@ -6710,7 +7300,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv5-178",
@@ -6731,7 +7323,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv5-179",
@@ -6752,7 +7346,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv5-180",
@@ -6773,7 +7369,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv5-181",
@@ -6794,7 +7392,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv5-182",
@@ -6815,7 +7415,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv5-183",
@@ -6836,7 +7438,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv5-184",
@@ -6857,7 +7461,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Temporal Forces",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv6-168",
@@ -6878,7 +7484,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv6-169",
@@ -6899,7 +7507,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv6-170",
@@ -6920,7 +7530,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv6-171",
@@ -6941,7 +7553,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv6-172",
@@ -6962,7 +7576,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv6-173",
@@ -6983,7 +7599,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv6-174",
@@ -7004,7 +7622,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv6-175",
@@ -7025,7 +7645,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv6-176",
@@ -7046,7 +7668,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv6-177",
@@ -7067,7 +7691,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "sv6-178",
@@ -7088,7 +7714,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv6-179",
@@ -7109,7 +7737,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv6-180",
@@ -7130,7 +7760,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Hisui"
   },
   {
     "id": "sv6-181",
@@ -7151,7 +7783,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv6-182",
@@ -7172,7 +7806,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv6-183",
@@ -7193,7 +7829,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv6-184",
@@ -7214,7 +7852,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv6-185",
@@ -7235,7 +7875,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv6-186",
@@ -7256,7 +7898,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv6-187",
@@ -7277,7 +7921,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv6-188",
@@ -7298,7 +7944,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Twilight Masquerade",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv6pt5-65",
@@ -7319,7 +7967,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv6pt5-66",
@@ -7340,7 +7990,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv6pt5-67",
@@ -7361,7 +8013,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv6pt5-68",
@@ -7382,7 +8036,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv6pt5-69",
@@ -7403,7 +8059,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv6pt5-70",
@@ -7424,7 +8082,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv6pt5-71",
@@ -7445,7 +8105,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv6pt5-72",
@@ -7466,7 +8128,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv6pt5-73",
@@ -7487,7 +8151,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv6pt5-74",
@@ -7508,7 +8174,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv6pt5-75",
@@ -7529,7 +8197,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv6pt5-76",
@@ -7550,7 +8220,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv6pt5-77",
@@ -7571,7 +8243,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv6pt5-78",
@@ -7592,7 +8266,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv6pt5-79",
@@ -7613,7 +8289,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Shrouded Fable",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv7-143",
@@ -7634,7 +8312,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv7-144",
@@ -7655,7 +8335,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv7-145",
@@ -7676,7 +8358,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv7-146",
@@ -7697,7 +8381,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv7-147",
@@ -7718,7 +8404,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv7-148",
@@ -7739,7 +8427,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv7-149",
@@ -7760,7 +8450,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv7-150",
@@ -7781,7 +8473,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv7-151",
@@ -7802,7 +8496,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv7-152",
@@ -7823,7 +8519,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv7-153",
@@ -7844,7 +8542,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv7-154",
@@ -7865,7 +8565,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv7-155",
@@ -7886,7 +8588,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Stellar Crown",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv8-192",
@@ -7907,7 +8611,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv8-193",
@@ -7928,7 +8634,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "sv8-194",
@@ -7949,7 +8657,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv8-195",
@@ -7970,7 +8680,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv8-196",
@@ -7991,7 +8703,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv8-197",
@@ -8012,7 +8726,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv8-198",
@@ -8033,7 +8749,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv8-199",
@@ -8054,7 +8772,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv8-200",
@@ -8075,7 +8795,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv8-201",
@@ -8096,7 +8818,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv8-202",
@@ -8117,7 +8841,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv8-203",
@@ -8138,7 +8864,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv8-204",
@@ -8159,7 +8887,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv8-205",
@@ -8180,7 +8910,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv8-206",
@@ -8201,7 +8933,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv8-207",
@@ -8222,7 +8956,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv8-208",
@@ -8243,7 +8979,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv8-209",
@@ -8264,7 +9002,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv8-210",
@@ -8285,7 +9025,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv8-211",
@@ -8306,7 +9048,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv8-212",
@@ -8327,7 +9071,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv8-213",
@@ -8348,7 +9094,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv8-214",
@@ -8369,7 +9117,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Surging Sparks",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv9-160",
@@ -8390,7 +9140,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv9-161",
@@ -8411,7 +9163,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv9-162",
@@ -8432,7 +9186,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv9-163",
@@ -8453,7 +9209,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv9-164",
@@ -8474,7 +9232,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv9-165",
@@ -8495,7 +9255,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv9-166",
@@ -8516,7 +9278,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Alola"
   },
   {
     "id": "sv9-167",
@@ -8537,7 +9301,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv9-168",
@@ -8558,7 +9324,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv9-169",
@@ -8579,7 +9347,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Kalos"
   },
   {
     "id": "sv9-170",
@@ -8600,7 +9370,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Journey Together",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv10-183",
@@ -8621,7 +9393,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv10-184",
@@ -8642,7 +9416,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv10-185",
@@ -8663,7 +9439,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv10-186",
@@ -8684,7 +9462,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Unova"
   },
   {
     "id": "sv10-187",
@@ -8705,7 +9485,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv10-188",
@@ -8726,7 +9508,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Paldea"
   },
   {
     "id": "sv10-189",
@@ -8747,7 +9531,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv10-190",
@@ -8768,7 +9554,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv10-191",
@@ -8789,7 +9577,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv10-192",
@@ -8810,7 +9600,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv10-193",
@@ -8831,7 +9623,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv10-194",
@@ -8852,7 +9646,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv10-195",
@@ -8873,7 +9669,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv10-196",
@@ -8894,7 +9692,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Hoenn"
   },
   {
     "id": "sv10-197",
@@ -8915,7 +9715,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Sinnoh"
   },
   {
     "id": "sv10-198",
@@ -8936,7 +9738,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv10-199",
@@ -8957,7 +9761,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv10-200",
@@ -8978,7 +9784,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Johto"
   },
   {
     "id": "sv10-201",
@@ -8999,7 +9807,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Galar"
   },
   {
     "id": "sv10-202",
@@ -9020,7 +9830,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv10-203",
@@ -9041,7 +9853,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv10-204",
@@ -9062,7 +9876,9 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Kanto"
   },
   {
     "id": "sv10-205",
@@ -9083,6 +9899,3205 @@
     },
     "categories": [
       "Trainer Gallery Holofoil"
-    ]
+    ],
+    "setName": "Destined Rivals",
+    "speciesRegion": "Galar"
+  },
+  {
+    "id": "sv10.5b-087",
+    "set": "sv10.5b",
+    "name": "Snivy",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "087",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/087/high.webp",
+      "upscaled": "cards-4x/sv10.5b-087.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-088",
+    "set": "sv10.5b",
+    "name": "Servine",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "088",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/088/high.webp",
+      "upscaled": "cards-4x/sv10.5b-088.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-089",
+    "set": "sv10.5b",
+    "name": "Pansage",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "089",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/089/high.webp",
+      "upscaled": "cards-4x/sv10.5b-089.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-090",
+    "set": "sv10.5b",
+    "name": "Simisage",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "090",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/090/high.webp",
+      "upscaled": "cards-4x/sv10.5b-090.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-091",
+    "set": "sv10.5b",
+    "name": "Petilil",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "091",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/091/high.webp",
+      "upscaled": "cards-4x/sv10.5b-091.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-092",
+    "set": "sv10.5b",
+    "name": "Lilligant",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "092",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/092/high.webp",
+      "upscaled": "cards-4x/sv10.5b-092.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-093",
+    "set": "sv10.5b",
+    "name": "Maractus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "093",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/093/high.webp",
+      "upscaled": "cards-4x/sv10.5b-093.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-094",
+    "set": "sv10.5b",
+    "name": "Karrablast",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "094",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/094/high.webp",
+      "upscaled": "cards-4x/sv10.5b-094.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-095",
+    "set": "sv10.5b",
+    "name": "Foongus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "095",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/095/high.webp",
+      "upscaled": "cards-4x/sv10.5b-095.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-096",
+    "set": "sv10.5b",
+    "name": "Amoonguss",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "096",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/096/high.webp",
+      "upscaled": "cards-4x/sv10.5b-096.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-097",
+    "set": "sv10.5b",
+    "name": "Darumaka",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "097",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/097/high.webp",
+      "upscaled": "cards-4x/sv10.5b-097.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-098",
+    "set": "sv10.5b",
+    "name": "Darmanitan",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "098",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/098/high.webp",
+      "upscaled": "cards-4x/sv10.5b-098.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-099",
+    "set": "sv10.5b",
+    "name": "Larvesta",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "099",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/099/high.webp",
+      "upscaled": "cards-4x/sv10.5b-099.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-100",
+    "set": "sv10.5b",
+    "name": "Volcarona",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "100",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/100/high.webp",
+      "upscaled": "cards-4x/sv10.5b-100.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-101",
+    "set": "sv10.5b",
+    "name": "Panpour",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "101",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/101/high.webp",
+      "upscaled": "cards-4x/sv10.5b-101.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-102",
+    "set": "sv10.5b",
+    "name": "Simipour",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "102",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/102/high.webp",
+      "upscaled": "cards-4x/sv10.5b-102.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-103",
+    "set": "sv10.5b",
+    "name": "Tympole",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "103",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/103/high.webp",
+      "upscaled": "cards-4x/sv10.5b-103.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-104",
+    "set": "sv10.5b",
+    "name": "Palpitoad",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "104",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/104/high.webp",
+      "upscaled": "cards-4x/sv10.5b-104.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-105",
+    "set": "sv10.5b",
+    "name": "Seismitoad",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "105",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/105/high.webp",
+      "upscaled": "cards-4x/sv10.5b-105.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-106",
+    "set": "sv10.5b",
+    "name": "Tirtouga",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "106",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/106/high.webp",
+      "upscaled": "cards-4x/sv10.5b-106.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-107",
+    "set": "sv10.5b",
+    "name": "Carracosta",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "107",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/107/high.webp",
+      "upscaled": "cards-4x/sv10.5b-107.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-108",
+    "set": "sv10.5b",
+    "name": "Alomomola",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "108",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/108/high.webp",
+      "upscaled": "cards-4x/sv10.5b-108.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-109",
+    "set": "sv10.5b",
+    "name": "Cubchoo",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "109",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/109/high.webp",
+      "upscaled": "cards-4x/sv10.5b-109.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-110",
+    "set": "sv10.5b",
+    "name": "Beartic",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "110",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/110/high.webp",
+      "upscaled": "cards-4x/sv10.5b-110.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-111",
+    "set": "sv10.5b",
+    "name": "Cryogonal",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "111",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/111/high.webp",
+      "upscaled": "cards-4x/sv10.5b-111.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-112",
+    "set": "sv10.5b",
+    "name": "Emolga",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "112",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/112/high.webp",
+      "upscaled": "cards-4x/sv10.5b-112.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-113",
+    "set": "sv10.5b",
+    "name": "Tynamo",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "113",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/113/high.webp",
+      "upscaled": "cards-4x/sv10.5b-113.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-114",
+    "set": "sv10.5b",
+    "name": "Eelektrik",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "114",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/114/high.webp",
+      "upscaled": "cards-4x/sv10.5b-114.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-115",
+    "set": "sv10.5b",
+    "name": "Eelektross",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "115",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/115/high.webp",
+      "upscaled": "cards-4x/sv10.5b-115.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-116",
+    "set": "sv10.5b",
+    "name": "Munna",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "116",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/116/high.webp",
+      "upscaled": "cards-4x/sv10.5b-116.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-117",
+    "set": "sv10.5b",
+    "name": "Musharna",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "117",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/117/high.webp",
+      "upscaled": "cards-4x/sv10.5b-117.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-118",
+    "set": "sv10.5b",
+    "name": "Solosis",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "118",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/118/high.webp",
+      "upscaled": "cards-4x/sv10.5b-118.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-119",
+    "set": "sv10.5b",
+    "name": "Duosion",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "119",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/119/high.webp",
+      "upscaled": "cards-4x/sv10.5b-119.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-120",
+    "set": "sv10.5b",
+    "name": "Elgyem",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "120",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/120/high.webp",
+      "upscaled": "cards-4x/sv10.5b-120.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-121",
+    "set": "sv10.5b",
+    "name": "Beheeyem",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "121",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/121/high.webp",
+      "upscaled": "cards-4x/sv10.5b-121.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-122",
+    "set": "sv10.5b",
+    "name": "Golett",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "122",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/122/high.webp",
+      "upscaled": "cards-4x/sv10.5b-122.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-123",
+    "set": "sv10.5b",
+    "name": "Golurk",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "123",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/123/high.webp",
+      "upscaled": "cards-4x/sv10.5b-123.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-124",
+    "set": "sv10.5b",
+    "name": "Drilbur",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "124",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/124/high.webp",
+      "upscaled": "cards-4x/sv10.5b-124.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-125",
+    "set": "sv10.5b",
+    "name": "Timburr",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "125",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/125/high.webp",
+      "upscaled": "cards-4x/sv10.5b-125.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-126",
+    "set": "sv10.5b",
+    "name": "Gurdurr",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "126",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/126/high.webp",
+      "upscaled": "cards-4x/sv10.5b-126.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-127",
+    "set": "sv10.5b",
+    "name": "Conkeldurr",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "127",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/127/high.webp",
+      "upscaled": "cards-4x/sv10.5b-127.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-128",
+    "set": "sv10.5b",
+    "name": "Throh",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "128",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/128/high.webp",
+      "upscaled": "cards-4x/sv10.5b-128.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-129",
+    "set": "sv10.5b",
+    "name": "Dwebble",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "129",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/129/high.webp",
+      "upscaled": "cards-4x/sv10.5b-129.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-130",
+    "set": "sv10.5b",
+    "name": "Crustle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "130",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/130/high.webp",
+      "upscaled": "cards-4x/sv10.5b-130.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-131",
+    "set": "sv10.5b",
+    "name": "Landorus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "131",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/131/high.webp",
+      "upscaled": "cards-4x/sv10.5b-131.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-132",
+    "set": "sv10.5b",
+    "name": "Venipede",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "132",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/132/high.webp",
+      "upscaled": "cards-4x/sv10.5b-132.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-133",
+    "set": "sv10.5b",
+    "name": "Whirlipede",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "133",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/133/high.webp",
+      "upscaled": "cards-4x/sv10.5b-133.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-134",
+    "set": "sv10.5b",
+    "name": "Scolipede",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "134",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/134/high.webp",
+      "upscaled": "cards-4x/sv10.5b-134.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-135",
+    "set": "sv10.5b",
+    "name": "Sandile",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "135",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/135/high.webp",
+      "upscaled": "cards-4x/sv10.5b-135.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-136",
+    "set": "sv10.5b",
+    "name": "Krokorok",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "136",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/136/high.webp",
+      "upscaled": "cards-4x/sv10.5b-136.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-137",
+    "set": "sv10.5b",
+    "name": "Krookodile",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "137",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/137/high.webp",
+      "upscaled": "cards-4x/sv10.5b-137.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-138",
+    "set": "sv10.5b",
+    "name": "Escavalier",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "138",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/138/high.webp",
+      "upscaled": "cards-4x/sv10.5b-138.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-139",
+    "set": "sv10.5b",
+    "name": "Klink",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "139",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/139/high.webp",
+      "upscaled": "cards-4x/sv10.5b-139.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-140",
+    "set": "sv10.5b",
+    "name": "Klang",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "140",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/140/high.webp",
+      "upscaled": "cards-4x/sv10.5b-140.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-141",
+    "set": "sv10.5b",
+    "name": "Klinklang",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "141",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/141/high.webp",
+      "upscaled": "cards-4x/sv10.5b-141.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-142",
+    "set": "sv10.5b",
+    "name": "Pawniard",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "142",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/142/high.webp",
+      "upscaled": "cards-4x/sv10.5b-142.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-143",
+    "set": "sv10.5b",
+    "name": "Bisharp",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "143",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/143/high.webp",
+      "upscaled": "cards-4x/sv10.5b-143.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-144",
+    "set": "sv10.5b",
+    "name": "Cobalion",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "144",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/144/high.webp",
+      "upscaled": "cards-4x/sv10.5b-144.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-145",
+    "set": "sv10.5b",
+    "name": "Axew",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "145",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/145/high.webp",
+      "upscaled": "cards-4x/sv10.5b-145.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-146",
+    "set": "sv10.5b",
+    "name": "Fraxure",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "146",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/146/high.webp",
+      "upscaled": "cards-4x/sv10.5b-146.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-147",
+    "set": "sv10.5b",
+    "name": "Haxorus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "147",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/147/high.webp",
+      "upscaled": "cards-4x/sv10.5b-147.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-148",
+    "set": "sv10.5b",
+    "name": "Pidove",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "148",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/148/high.webp",
+      "upscaled": "cards-4x/sv10.5b-148.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-149",
+    "set": "sv10.5b",
+    "name": "Tranquill",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "149",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/149/high.webp",
+      "upscaled": "cards-4x/sv10.5b-149.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-150",
+    "set": "sv10.5b",
+    "name": "Unfezant",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "150",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/150/high.webp",
+      "upscaled": "cards-4x/sv10.5b-150.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-151",
+    "set": "sv10.5b",
+    "name": "Audino",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "151",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/151/high.webp",
+      "upscaled": "cards-4x/sv10.5b-151.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-152",
+    "set": "sv10.5b",
+    "name": "Minccino",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "152",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/152/high.webp",
+      "upscaled": "cards-4x/sv10.5b-152.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-153",
+    "set": "sv10.5b",
+    "name": "Cinccino",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "153",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/153/high.webp",
+      "upscaled": "cards-4x/sv10.5b-153.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-154",
+    "set": "sv10.5b",
+    "name": "Rufflet",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "154",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/154/high.webp",
+      "upscaled": "cards-4x/sv10.5b-154.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5b-155",
+    "set": "sv10.5b",
+    "name": "Braviary",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "155",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5b/155/high.webp",
+      "upscaled": "cards-4x/sv10.5b-155.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "Black Bolt",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-087",
+    "set": "sv10.5w",
+    "name": "Sewaddle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "087",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/087/high.webp",
+      "upscaled": "cards-4x/sv10.5w-087.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-088",
+    "set": "sv10.5w",
+    "name": "Swadloon",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "088",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/088/high.webp",
+      "upscaled": "cards-4x/sv10.5w-088.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-089",
+    "set": "sv10.5w",
+    "name": "Leavanny",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "089",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/089/high.webp",
+      "upscaled": "cards-4x/sv10.5w-089.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-090",
+    "set": "sv10.5w",
+    "name": "Cottonee",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "090",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/090/high.webp",
+      "upscaled": "cards-4x/sv10.5w-090.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-091",
+    "set": "sv10.5w",
+    "name": "Deerling",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "091",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/091/high.webp",
+      "upscaled": "cards-4x/sv10.5w-091.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-092",
+    "set": "sv10.5w",
+    "name": "Sawsbuck",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "092",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/092/high.webp",
+      "upscaled": "cards-4x/sv10.5w-092.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-093",
+    "set": "sv10.5w",
+    "name": "Shelmet",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "093",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/093/high.webp",
+      "upscaled": "cards-4x/sv10.5w-093.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-094",
+    "set": "sv10.5w",
+    "name": "Accelgor",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "094",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/094/high.webp",
+      "upscaled": "cards-4x/sv10.5w-094.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-095",
+    "set": "sv10.5w",
+    "name": "Virizion",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Grass"
+    ],
+    "number": "095",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/095/high.webp",
+      "upscaled": "cards-4x/sv10.5w-095.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-096",
+    "set": "sv10.5w",
+    "name": "Tepig",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "096",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/096/high.webp",
+      "upscaled": "cards-4x/sv10.5w-096.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-097",
+    "set": "sv10.5w",
+    "name": "Pignite",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "097",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/097/high.webp",
+      "upscaled": "cards-4x/sv10.5w-097.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-098",
+    "set": "sv10.5w",
+    "name": "Emboar",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "098",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/098/high.webp",
+      "upscaled": "cards-4x/sv10.5w-098.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-099",
+    "set": "sv10.5w",
+    "name": "Pansear",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "099",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/099/high.webp",
+      "upscaled": "cards-4x/sv10.5w-099.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-100",
+    "set": "sv10.5w",
+    "name": "Simisear",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "100",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/100/high.webp",
+      "upscaled": "cards-4x/sv10.5w-100.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-101",
+    "set": "sv10.5w",
+    "name": "Litwick",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "101",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/101/high.webp",
+      "upscaled": "cards-4x/sv10.5w-101.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-102",
+    "set": "sv10.5w",
+    "name": "Lampent",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "102",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/102/high.webp",
+      "upscaled": "cards-4x/sv10.5w-102.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-103",
+    "set": "sv10.5w",
+    "name": "Chandelure",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "103",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/103/high.webp",
+      "upscaled": "cards-4x/sv10.5w-103.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-104",
+    "set": "sv10.5w",
+    "name": "Heatmor",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fire"
+    ],
+    "number": "104",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/104/high.webp",
+      "upscaled": "cards-4x/sv10.5w-104.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-105",
+    "set": "sv10.5w",
+    "name": "Oshawott",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "105",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/105/high.webp",
+      "upscaled": "cards-4x/sv10.5w-105.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-106",
+    "set": "sv10.5w",
+    "name": "Dewott",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "106",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/106/high.webp",
+      "upscaled": "cards-4x/sv10.5w-106.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-107",
+    "set": "sv10.5w",
+    "name": "Samurott",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "107",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/107/high.webp",
+      "upscaled": "cards-4x/sv10.5w-107.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-108",
+    "set": "sv10.5w",
+    "name": "Basculin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "108",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/108/high.webp",
+      "upscaled": "cards-4x/sv10.5w-108.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-109",
+    "set": "sv10.5w",
+    "name": "Ducklett",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "109",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/109/high.webp",
+      "upscaled": "cards-4x/sv10.5w-109.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-110",
+    "set": "sv10.5w",
+    "name": "Swanna",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "110",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/110/high.webp",
+      "upscaled": "cards-4x/sv10.5w-110.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-111",
+    "set": "sv10.5w",
+    "name": "Vanillite",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "111",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/111/high.webp",
+      "upscaled": "cards-4x/sv10.5w-111.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-112",
+    "set": "sv10.5w",
+    "name": "Vanillish",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "112",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/112/high.webp",
+      "upscaled": "cards-4x/sv10.5w-112.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-113",
+    "set": "sv10.5w",
+    "name": "Vanilluxe",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Water"
+    ],
+    "number": "113",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/113/high.webp",
+      "upscaled": "cards-4x/sv10.5w-113.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-114",
+    "set": "sv10.5w",
+    "name": "Blitzle",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "114",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/114/high.webp",
+      "upscaled": "cards-4x/sv10.5w-114.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-115",
+    "set": "sv10.5w",
+    "name": "Zebstrika",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "115",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/115/high.webp",
+      "upscaled": "cards-4x/sv10.5w-115.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-116",
+    "set": "sv10.5w",
+    "name": "Joltik",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "116",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/116/high.webp",
+      "upscaled": "cards-4x/sv10.5w-116.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-117",
+    "set": "sv10.5w",
+    "name": "Galvantula",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "117",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/117/high.webp",
+      "upscaled": "cards-4x/sv10.5w-117.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-118",
+    "set": "sv10.5w",
+    "name": "Stunfisk",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Lightning"
+    ],
+    "number": "118",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/118/high.webp",
+      "upscaled": "cards-4x/sv10.5w-118.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-119",
+    "set": "sv10.5w",
+    "name": "Woobat",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "119",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/119/high.webp",
+      "upscaled": "cards-4x/sv10.5w-119.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-120",
+    "set": "sv10.5w",
+    "name": "Swoobat",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "120",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/120/high.webp",
+      "upscaled": "cards-4x/sv10.5w-120.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-121",
+    "set": "sv10.5w",
+    "name": "Sigilyph",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "121",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/121/high.webp",
+      "upscaled": "cards-4x/sv10.5w-121.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-122",
+    "set": "sv10.5w",
+    "name": "Yamask",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "122",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/122/high.webp",
+      "upscaled": "cards-4x/sv10.5w-122.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-123",
+    "set": "sv10.5w",
+    "name": "Cofagrigus",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "123",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/123/high.webp",
+      "upscaled": "cards-4x/sv10.5w-123.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-124",
+    "set": "sv10.5w",
+    "name": "Gothita",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "124",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/124/high.webp",
+      "upscaled": "cards-4x/sv10.5w-124.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-125",
+    "set": "sv10.5w",
+    "name": "Gothorita",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "125",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/125/high.webp",
+      "upscaled": "cards-4x/sv10.5w-125.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-126",
+    "set": "sv10.5w",
+    "name": "Frillish",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Psychic"
+    ],
+    "number": "126",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/126/high.webp",
+      "upscaled": "cards-4x/sv10.5w-126.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-127",
+    "set": "sv10.5w",
+    "name": "Roggenrola",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "127",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/127/high.webp",
+      "upscaled": "cards-4x/sv10.5w-127.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-128",
+    "set": "sv10.5w",
+    "name": "Boldore",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "128",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/128/high.webp",
+      "upscaled": "cards-4x/sv10.5w-128.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-129",
+    "set": "sv10.5w",
+    "name": "Gigalith",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "129",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/129/high.webp",
+      "upscaled": "cards-4x/sv10.5w-129.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-130",
+    "set": "sv10.5w",
+    "name": "Sawk",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "130",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/130/high.webp",
+      "upscaled": "cards-4x/sv10.5w-130.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-131",
+    "set": "sv10.5w",
+    "name": "Archen",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "131",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/131/high.webp",
+      "upscaled": "cards-4x/sv10.5w-131.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-132",
+    "set": "sv10.5w",
+    "name": "Archeops",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "132",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/132/high.webp",
+      "upscaled": "cards-4x/sv10.5w-132.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-133",
+    "set": "sv10.5w",
+    "name": "Mienfoo",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "133",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/133/high.webp",
+      "upscaled": "cards-4x/sv10.5w-133.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-134",
+    "set": "sv10.5w",
+    "name": "Mienshao",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "134",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/134/high.webp",
+      "upscaled": "cards-4x/sv10.5w-134.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-135",
+    "set": "sv10.5w",
+    "name": "Terrakion",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Fighting"
+    ],
+    "number": "135",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/135/high.webp",
+      "upscaled": "cards-4x/sv10.5w-135.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-136",
+    "set": "sv10.5w",
+    "name": "Purrloin",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "136",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/136/high.webp",
+      "upscaled": "cards-4x/sv10.5w-136.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-137",
+    "set": "sv10.5w",
+    "name": "Liepard",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "137",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/137/high.webp",
+      "upscaled": "cards-4x/sv10.5w-137.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-138",
+    "set": "sv10.5w",
+    "name": "Scraggy",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "138",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/138/high.webp",
+      "upscaled": "cards-4x/sv10.5w-138.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-139",
+    "set": "sv10.5w",
+    "name": "Scrafty",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "139",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/139/high.webp",
+      "upscaled": "cards-4x/sv10.5w-139.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-140",
+    "set": "sv10.5w",
+    "name": "Trubbish",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "140",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/140/high.webp",
+      "upscaled": "cards-4x/sv10.5w-140.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-141",
+    "set": "sv10.5w",
+    "name": "Garbodor",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "141",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/141/high.webp",
+      "upscaled": "cards-4x/sv10.5w-141.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-142",
+    "set": "sv10.5w",
+    "name": "Zorua",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "142",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/142/high.webp",
+      "upscaled": "cards-4x/sv10.5w-142.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-143",
+    "set": "sv10.5w",
+    "name": "Zoroark",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "143",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/143/high.webp",
+      "upscaled": "cards-4x/sv10.5w-143.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-144",
+    "set": "sv10.5w",
+    "name": "Vullaby",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "144",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/144/high.webp",
+      "upscaled": "cards-4x/sv10.5w-144.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-145",
+    "set": "sv10.5w",
+    "name": "Mandibuzz",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "145",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/145/high.webp",
+      "upscaled": "cards-4x/sv10.5w-145.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-146",
+    "set": "sv10.5w",
+    "name": "Deino",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "146",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/146/high.webp",
+      "upscaled": "cards-4x/sv10.5w-146.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-147",
+    "set": "sv10.5w",
+    "name": "Zweilous",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Darkness"
+    ],
+    "number": "147",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/147/high.webp",
+      "upscaled": "cards-4x/sv10.5w-147.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-148",
+    "set": "sv10.5w",
+    "name": "Ferroseed",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "148",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/148/high.webp",
+      "upscaled": "cards-4x/sv10.5w-148.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-149",
+    "set": "sv10.5w",
+    "name": "Ferrothorn",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "149",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/149/high.webp",
+      "upscaled": "cards-4x/sv10.5w-149.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-150",
+    "set": "sv10.5w",
+    "name": "Durant",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Metal"
+    ],
+    "number": "150",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/150/high.webp",
+      "upscaled": "cards-4x/sv10.5w-150.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-151",
+    "set": "sv10.5w",
+    "name": "Druddigon",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Dragon"
+    ],
+    "number": "151",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/151/high.webp",
+      "upscaled": "cards-4x/sv10.5w-151.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-152",
+    "set": "sv10.5w",
+    "name": "Patrat",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "152",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/152/high.webp",
+      "upscaled": "cards-4x/sv10.5w-152.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-153",
+    "set": "sv10.5w",
+    "name": "Watchog",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "153",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/153/high.webp",
+      "upscaled": "cards-4x/sv10.5w-153.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-154",
+    "set": "sv10.5w",
+    "name": "Lillipup",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Basic"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "154",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/154/high.webp",
+      "upscaled": "cards-4x/sv10.5w-154.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-155",
+    "set": "sv10.5w",
+    "name": "Herdier",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "155",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/155/high.webp",
+      "upscaled": "cards-4x/sv10.5w-155.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
+  },
+  {
+    "id": "sv10.5w-156",
+    "set": "sv10.5w",
+    "name": "Stoutland",
+    "supertype": "Pokémon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "types": [
+      "Colorless"
+    ],
+    "number": "156",
+    "rarity": "Illustration Rare",
+    "images": {
+      "large": "https://assets.tcgdex.net/en/sv/sv10.5w/156/high.webp",
+      "upscaled": "cards-4x/sv10.5w-156.webp"
+    },
+    "categories": [
+      "Trainer Gallery Holofoil"
+    ],
+    "setName": "White Flare",
+    "speciesRegion": "Unova"
   }
 ]

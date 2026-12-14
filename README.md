@@ -2,11 +2,11 @@
 
 A **WebGPU / WGSL** port of the holographic card effects from [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css) by [@simeydotme](https://github.com/simeydotme).
 
-The library includes **419 cards across 19 effects**. Development starts with CSS and WebGPU side by side. Production starts with WebGPU alone. Toggle **Card Library > Show CSS** to switch views.
+The library includes **558 cards across 19 effects**. Development starts with CSS and WebGPU side by side. Production starts with WebGPU alone. Toggle **Card Library > Show CSS** to switch views.
 
-Open **Card Library** to search across all categories by name, ID, rarity or effect. Try `Magikarp`, `sv3pt5-173` or `Eevee reverse`. Use the arrow keys to browse matches, Enter to select and Escape to clear the query. Selecting a result updates the effect and the shareable URL.
+Open **Card Library** to search across all categories by name, ID, expansion, species region, rarity or effect. Try `Unova`, `Black Bolt`, `White Flare Zorua` or `Eevee reverse`. Use the arrow keys to browse matches, Enter to select and Escape to clear the query. Selecting a result updates the effect and the shareable URL.
 
-The [latest expansion](docs/card-expansion.md) adds 250 Scarlet & Violet Illustration Rares to **Trainer Gallery Holofoil**. That category now includes 261 cards. See the [gallery measurements](docs/gallery-parity.csv) for card-face comparisons at ten poses each.
+The [latest expansion](docs/card-expansion.md) adds 139 Illustration Rares from Black Bolt and White Flare to **Trainer Gallery Holofoil**. That category now includes 400 cards. See the [quality 90 measurements](docs/quality-90-parity.csv) for card-face comparisons at ten poses each.
 
 Both renderers automatically use 4× card artwork. The original card images stay in the source repository for regeneration and comparison. Small print and fine lines can change during enhancement.
 

@@ -1,10 +1,31 @@
 # Expanding the card library
 
+## Black Bolt and White Flare
+
+The library now includes 558 cards in 19 categories, with 562 selectable card and effect combinations. The 69 Black Bolt cards and 70 White Flare cards are all Illustration Rares. They use the existing unmasked Trainer Gallery Holofoil effect. The card records and original images come from [TCGdex](https://tcgdex.dev/rest/card), including [Snivy](https://api.tcgdex.net/v2/en/cards/sv10.5b-087) and [Tepig](https://api.tcgdex.net/v2/en/cards/sv10.5w-096).
+
+Search for `Black Bolt` or `White Flare` to isolate a set. Searching `Unova` finds 169 cards representing 143 species across all sets. Region refers to the species' debut in [National Pokédex order](https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_National_Pok%C3%A9dex_number), so Galarian Darumaka appears under Unova.
+
+### WebP quality 90
+
+Re-encoding the first 419 enhanced cards at quality 90 reduced their size from 758.5 MB to 610.1 MB. Resolution and alpha values were preserved. Compared with the prior quality 94 files, the average absolute difference per RGB channel was 1.193 at full size and 0.463 after area downsampling to 360 by 501 pixels. The new cards were encoded directly at quality 90 and add 203.9 MB. All sizes use decimal MB.
+
+### Renderer comparison
+
+The [full measurements](quality-90-parity.csv) cover the card face in Chrome with a 1000 by 600 viewport at DPR 1. The error is the mean absolute difference per RGB channel on a 0 to 255 scale, excluding the edge and shadow. Active views cover the center and eight tilt directions. These measurements compare the renderers using the same compressed artwork.
+
+| Scope           | Idle mean | Active mean | Active views over 1 |              Highest active error |
+| --------------- | --------: | ----------: | ------------------: | --------------------------------: |
+| 139 additions   |     0.068 |       0.545 |          0 of 1,251 | 0.840 (sv10.5w-152, bottom right) |
+| All 562 entries |     0.229 |       0.623 |        151 of 5,058 |         1.304 (swsh4-138, center) |
+
+Two idle views exceeded 1. The highest idle error was 2.800 for swsh45sv-SV022. For a full rerun, follow the gallery comparison instructions below with `PARITY_CATEGORY` unset and a new `PARITY_OUT` directory.
+
 ## Scarlet & Violet Illustration Rares
 
 The second expansion adds 250 distinct cards from 13 English sets, bringing the library to 419 cards and 423 menu entries across the existing 19 effects. All 261 cards in Trainer Gallery Holofoil are searchable by name, ID, rarity or effect. The 253 Illustration Rares keep their printed rarity and share the gallery effect without a dedicated foil mask. The remaining eight gallery cards retain their masks.
 
-Each new [English card record](https://github.com/PokemonTCG/pokemon-tcg-data/tree/master/cards/en) was matched to [TCGdex artwork](https://tcgdex.dev/assets) by set, number and name. The 600 by 825 originals and 2400 by 3300 WebP enhancements are both available locally. The 250 enhanced images add 476 MB in total. Only the selected card is loaded.
+Each new [English card record](https://github.com/PokemonTCG/pokemon-tcg-data/tree/master/cards/en) was matched to [TCGdex artwork](https://tcgdex.dev/assets) by set, number and name. The 600 by 825 originals and 2400 by 3300 WebP enhancements are both available locally. The initial quality 94 exports of these 250 images totaled 476 MB. Only the selected card is loaded.
 
 | Expansion           | New cards |
 | ------------------- | --------: |
@@ -51,7 +72,7 @@ Bulbasaur (`sv3pt5-166`), Charmander (`sv3pt5-168`) and Squirtle (`sv3pt5-170`) 
 
 ## 4× card art
 
-The original images remain in `public/cards`. The local Image Studio pipeline runs Kandinsky ImageSR 2.0 at creativity 0. Each output uses four times the source width and height, with the source alpha channel scaled separately. The WebP exports in `public/cards-4x` use quality 94. Foils, masks and repeating textures keep their original sampling scale.
+The original images remain in `public/cards`. The local Image Studio pipeline runs Kandinsky ImageSR 2.0 at creativity 0. Each output uses four times the source width and height, with the source alpha channel scaled separately. The WebP exports in `public/cards-4x` use quality 90. Foils, masks and repeating textures keep their original sampling scale.
 
 The enhancement can alter lettering and invent fine details. Production builds require a 4× export for every card and omit the original artwork directory.
 

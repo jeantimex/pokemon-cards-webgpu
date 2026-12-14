@@ -45,7 +45,7 @@ def encode(path, result, alpha):
         raise ValueError(f"Unexpected output size for {path}")
     result.putalpha(alpha.resize(result.size, Image.Resampling.LANCZOS))
     tmp = path.with_suffix(".partial")
-    result.save(tmp, "WEBP", quality=94, method=4)
+    result.save(tmp, "WEBP", quality=90, method=4)
     with Image.open(tmp) as check:
         check.load()
         if check.size != result.size:

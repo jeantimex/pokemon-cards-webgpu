@@ -21,8 +21,7 @@ export function createCardSearch(
         category,
         name: normalize(card.name),
         id: normalize(card.id),
-        effect: normalize(category),
-        rarity: normalize(card.rarity),
+        tags: [category, card.rarity, card.setName ?? '', card.speciesRegion ?? ''].map(normalize),
       })),
     )
     .sort((a, b) => a.card.name.localeCompare(b.card.name));
@@ -31,7 +30,7 @@ export function createCardSearch(
   element.className = 'card-search';
   const input = document.createElement('input');
   input.type = 'search';
-  input.placeholder = 'Search all cards by name, ID or effect';
+  input.placeholder = 'Search name, ID, set, region or effect';
   input.setAttribute('aria-label', 'Search all cards');
   const status = document.createElement('div');
   status.setAttribute('role', 'status');
@@ -52,14 +51,11 @@ export function createCardSearch(
     results.replaceChildren();
     if (!query) return clear();
     const matches = entries.filter(
-      ({ name, id, effect, rarity }) =>
+      ({ name, id, tags }) =>
         terms.length &&
         terms.every(
           (term) =>
-            name.includes(term) ||
-            id.includes(term) ||
-            effect.includes(term) ||
-            rarity.includes(term),
+            name.includes(term) || id.includes(term) || tags.some((tag) => tag.includes(term)),
         ),
     );
     const priority = (item: (typeof entries)[number]) =>
